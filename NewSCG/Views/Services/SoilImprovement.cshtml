@@ -1,0 +1,186 @@
+﻿@{
+    ViewData["Title"] = "Soil Improvement";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="py-5 text-white"
+         style="background: linear-gradient(
+    135deg, #b71c1c, #c62828, #ef5350);">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Services"
+                               asp-action="Index"
+                               class="text-white-50
+                                text-decoration-none">
+                                Services
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item
+                            text-white active">
+                            Soil Improvement
+                        </li>
+                    </ol>
+                </nav>
+                <span class="badge bg-white text-danger
+                    rounded-pill px-3 py-2 mb-3">
+                    <i class="fas fa-mountain me-1"></i>
+                    Soil Science
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Soil Health & Improvement
+                </h1>
+                <p class="lead opacity-75">
+                    Healthy soil is the foundation of every
+                    successful farm. Our soil scientists help
+                    you build and maintain fertile, productive
+                    land.
+                </p>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div style="font-size:140px;opacity:0.2;">
+                    🪨
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Soil Testing Process -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Our Soil Analysis Process</h2>
+            <p class="text-muted">
+                Scientific approach to understanding
+                and improving your soil
+            </p>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="row g-4 mb-5">
+            @{
+                var steps = new[]
+                {
+                    new { Step="1", Color="danger",
+                          Icon="fa-vial", Title="Soil Sampling",
+                          Desc="We collect representative soil samples from multiple locations across your farm for accurate analysis." },
+                    new { Step="2", Color="warning",
+                          Icon="fa-microscope", Title="Lab Analysis",
+                          Desc="Comprehensive testing for pH, NPK levels, organic matter, micronutrients and soil texture." },
+                    new { Step="3", Color="info",
+                          Icon="fa-clipboard-list", Title="Diagnosis Report",
+                          Desc="Detailed report identifying deficiencies, toxicities, and structural issues in your soil." },
+                    new { Step="4", Color="success",
+                          Icon="fa-prescription", Title="Treatment Plan",
+                          Desc="Customized amendment plan with specific products, quantities and application schedules." }
+                };
+            }
+
+            @foreach (var step in steps)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4 card border-0
+                        rounded-4 shadow-sm h-100
+                        service-card">
+                        <div class="bg-@step.Color bg-opacity-10
+                            rounded-circle d-flex
+                            align-items-center
+                            justify-content-center
+                            mx-auto mb-3"
+                             style="width:70px;height:70px;">
+                            <i class="fas @step.Icon
+                            text-@step.Color fa-2x"></i>
+                        </div>
+                        <div class="badge bg-@step.Color
+                            rounded-pill mb-3">
+                            Step @step.Step
+                        </div>
+                        <h6 class="fw-bold mb-2">@step.Title</h6>
+                        <p class="text-muted small mb-0">
+                            @step.Desc
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Soil Parameters -->
+        <div class="card border-0 rounded-4 shadow-sm p-4 p-md-5">
+            <h4 class="fw-bold text-center mb-4">
+                What We Test & Improve
+            </h4>
+            <div class="row g-4">
+                @foreach (var param in new[] {
+                    new { Name="Soil pH", Ideal="6.0-7.0",
+                          Icon="fa-tachometer-alt",
+                          Color="success",
+                          Desc="Controls nutrient availability" },
+                    new { Name="Nitrogen (N)", Ideal="High",
+                          Icon="fa-atom", Color="info",
+                          Desc="Essential for leaf growth" },
+                    new { Name="Phosphorus (P)", Ideal="Medium",
+                          Icon="fa-circle", Color="warning",
+                          Desc="Root development & flowering" },
+                    new { Name="Potassium (K)", Ideal="Medium",
+                          Icon="fa-bolt", Color="danger",
+                          Desc="Drought resistance & immunity" },
+                    new { Name="Organic Matter", Ideal=">3%",
+                          Icon="fa-leaf", Color="success",
+                          Desc="Soil structure & water retention" },
+                    new { Name="Micronutrients", Ideal="Balanced",
+                          Icon="fa-balance-scale", Color="primary",
+                          Desc="Zinc, Iron, Manganese levels" }
+                })
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex gap-3
+                            align-items-start">
+                            <div class="bg-@param.Color
+                                bg-opacity-10
+                                rounded-2 d-flex
+                                align-items-center
+                                justify-content-center
+                                flex-shrink-0"
+                                 style="width:42px;height:42px;">
+                                <i class="fas @param.Icon
+                                text-@param.Color
+                                small"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold small">
+                                    @param.Name
+                                </div>
+                                <div class="text-muted small">
+                                    @param.Desc
+                                </div>
+                                <span class="badge bg-light
+                                    text-dark border
+                                    small mt-1">
+                                    Ideal: @param.Ideal
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .service-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .service-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+            }
+    </style>
+}

@@ -1,0 +1,655 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<NewSCG.Models.ApplicationUser> SignInManager
+@inject UserManager<NewSCG.Models.ApplicationUser> UserManager
+
+@{
+    var controller = ViewContext.RouteData
+        .Values["controller"]?.ToString();
+    var action = ViewContext.RouteData
+        .Values["action"]?.ToString();
+}
+
+<nav class="navbar navbar-expand-lg sticky-top"
+     style="background:linear-gradient(
+    135deg,#0d2818 0%,#1a4731 50%,
+    #1e5c3a 100%);
+    border-bottom:2px solid
+    rgba(76,175,80,0.25);
+    box-shadow:0 2px 20px
+    rgba(0,0,0,0.35);
+    padding:0 1rem;">
+    <div class="container">
+
+        <!-- ── Brand Logo ────────────────────────── -->
+        <a class="navbar-brand d-flex
+            align-items-center gap-2"
+           asp-controller="Home"
+           asp-action="Index">
+            <div class="brand-icon rounded-2 d-flex
+                align-items-center
+                justify-content-center"
+                 style="width:38px;height:38px;
+                background:linear-gradient(
+                135deg,#4caf50,#81c784);
+                box-shadow:0 2px 8px
+                rgba(76,175,80,0.4);">
+                <i class="fas fa-seedling
+                text-white"></i>
+            </div>
+            <span class="fw-bold fs-5 text-white">
+                New<span style="color:#81c784">
+                SCG
+            </span>
+        </span>
+    </a>
+
+    <!-- ── Mobile Toggle ────────────────────── -->
+    <button class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMain"
+            aria-controls="navbarMain"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            style="filter:invert(1)">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- ── Nav Links ─────────────────────────── -->
+    <div class="collapse navbar-collapse"
+         id="navbarMain">
+
+        <!-- Center Nav Links -->
+        <ul class="navbar-nav mx-auto
+            align-items-center
+            mb-2 mb-lg-0 gap-1">
+
+            <!-- Home -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "Home"
+                     ? "active" : "")"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    <i class="fas fa-home
+                    me-1 small"></i>
+                    Home
+                </a>
+            </li>
+
+            <!-- Services Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link-custom
+                    dropdown-toggle
+                    @(controller == "Services"
+                     ? "active" : "")"
+                   href="#"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    <i class="fas fa-leaf
+                    me-1 small"></i>
+                    Services
+                </a>
+                <ul class="dropdown-menu
+                    dropdown-menu-dark-custom
+                    shadow border-0
+                    rounded-3 mt-2 p-2"
+                    style="min-width:220px;
+                    background:#1a2e1f;
+                    border:1px solid
+                    rgba(76,175,80,0.2)
+                    !important;">
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="Index">
+                            <i class="fas fa-th-large
+                            me-2
+                            text-success
+                            small"></i>
+                            All Services
+                        </a>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider
+                        mx-2"
+                            style="border-color:
+                        rgba(76,175,80,0.2)" />
+                    </li>
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="OrganicFarming">
+                            <i class="fas fa-leaf
+                            me-2
+                            text-success
+                            small"></i>
+                            Organic Farming
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="CropProduction">
+                            <i class="fas fa-seedling
+                            me-2
+                            text-warning
+                            small"></i>
+                            Crop Production
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="FarmManagement">
+                            <i class="fas fa-tractor
+                            me-2 text-info
+                            small"></i>
+                            Farm Management
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="SoilImprovement">
+                            <i class="fas fa-mountain
+                            me-2
+                            text-danger
+                            small"></i>
+                            Soil Improvement
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item-custom"
+                           asp-controller="Services"
+                           asp-action="IrrigationSystems">
+                            <i class="fas fa-tint
+                            me-2 text-info
+                            small"></i>
+                            Irrigation Systems
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Diseases -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "Disease"
+                     ? "active" : "")"
+                   asp-controller="Disease"
+                   asp-action="Index">
+                    <i class="fas fa-bacteria
+                    me-1 small"></i>
+                    Diseases
+                </a>
+            </li>
+
+            <!-- Crops -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "Crop"
+                     && action == "Search"
+                     ? "active" : "")"
+                   asp-controller="Crop"
+                   asp-action="Search">
+                    <i class="fas fa-seedling
+                    me-1 small"></i>
+                    Crops
+                </a>
+            </li>
+
+            <!-- Projects -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "Projects"
+                     ? "active" : "")"
+                   asp-controller="Projects"
+                   asp-action="Index">
+                    <i class="fas fa-folder-open
+                    me-1 small"></i>
+                    Projects
+                </a>
+            </li>
+
+            <!-- About -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "About"
+                     ? "active" : "")"
+                   asp-controller="About"
+                   asp-action="Index">
+                    <i class="fas fa-info-circle
+                    me-1 small"></i>
+                    About
+                </a>
+            </li>
+
+            <!-- Contact -->
+            <li class="nav-item">
+                <a class="nav-link-custom
+                    @(controller == "Contact"
+                     ? "active" : "")"
+                   asp-controller="Contact"
+                   asp-action="Index">
+                    <i class="fas fa-envelope
+                    me-1 small"></i>
+                    Contact
+                </a>
+            </li>
+
+            <!-- My Reports (logged-in only) -->
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <li class="nav-item">
+                    <a class="nav-link-custom
+                        @(controller == "Report"
+                         ? "active" : "")"
+                       asp-controller="Report"
+                       asp-action="History">
+                        <i class="fas fa-history
+                        me-1 small"></i>
+                        My Reports
+                    </a>
+                </li>
+            }
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <!-- Analytics Link -->
+                <li class="nav-item">
+                    <a class="nav-link-custom
+                        @(controller == "Analytics"
+                         ? "active" : "")"
+                       asp-controller="Analytics"
+                       asp-action="Index">
+                        <i class="fas fa-chart-line
+                        me-1 small"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <!-- Schedule Link -->
+                <li class="nav-item">
+                    <a class="nav-link-custom
+                        @(controller == "Schedule"
+                         ? "active" : "")"
+                       asp-controller="Schedule"
+                       asp-action="Index">
+                        <i class="fas fa-calendar-check
+                        me-1 small"></i>
+                        Schedule
+                    </a>
+                </li>
+            }
+
+        </ul>
+
+        <!-- ── Right Side Actions ──────────────── -->
+        <ul class="navbar-nav ms-auto
+            align-items-center gap-2">
+
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <!-- Analyze Crop Button -->
+                <li class="nav-item">
+                    <a asp-controller="Crop"
+                       asp-action="UploadIssue"
+                       class="btn fw-semibold
+                        px-3 py-2 rounded-3"
+                       style="background:linear-gradient(
+                        135deg,#4caf50,
+                        #66bb6a);
+                        color:white;border:none;
+                        box-shadow:0 2px 10px
+                        rgba(76,175,80,0.4);
+                        font-size:0.875rem;">
+                        <i class="fas fa-microscope
+                        me-2"></i>
+                        Analyze Crop
+                    </a>
+                </li>
+
+                <!-- User Dropdown -->
+                <li class="nav-item dropdown">
+                    @{
+                        var currentUser = await
+                            UserManager.GetUserAsync(User);
+                        var isAdmin =
+                            User.IsInRole("Admin");
+                    }
+
+                    <a class="nav-link dropdown-toggle
+                        d-flex align-items-center
+                        gap-2 text-white"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        <div class="user-avatar"
+                             style="width:34px;
+                            height:34px;
+                            border-radius:50%;
+                            background:linear-gradient(
+                            135deg,#4caf50,
+                            #81c784);
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            color:#fff;
+                            font-weight:700;
+                            font-size:14px;
+                            flex-shrink:0;">
+                            @(currentUser?.FullName
+                                .Substring(0, 1)
+                                .ToUpper() ?? "U")
+                        </div>
+                        <span class="d-none d-lg-inline
+                            small fw-semibold
+                            text-white">
+                            @(currentUser?.FullName
+                                ?.Split(' ')[0]
+                                ?? "User")
+                        </span>
+                    </a>
+
+                    <ul class="dropdown-menu
+                        dropdown-menu-end
+                        shadow border-0
+                        rounded-3 mt-2 p-2"
+                        style="min-width:210px;
+                        background:#1a2e1f;
+                        border:1px solid
+                        rgba(76,175,80,0.2)
+                        !important;">
+
+                        <!-- User Info -->
+                        <li class="px-3 py-2
+                            border-bottom mb-1"
+                            style="border-color:
+                            rgba(76,175,80,0.2)
+                            !important;">
+                            <div class="fw-semibold
+                                small
+                                text-white">
+                                @currentUser?.FullName
+                            </div>
+                            <div style="font-size:11px;
+                                color:rgba(
+                                255,255,255,0.5)">
+                                @currentUser?.Email
+                            </div>
+                            @if (isAdmin)
+                            {
+                                <span class="badge mt-1"
+                                      style="background:
+                                    rgba(244,67,54,0.2);
+                                    color:#ef9a9a;
+                                    border:1px solid
+                                    rgba(244,67,54,0.3)">
+                                    Admin
+                                </span>
+                            }
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item-custom"
+                               asp-controller="Account"
+                               asp-action="Profile">
+                                <i class="fas fa-user
+                                me-2 text-success
+                                small"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item-custom"
+                               asp-controller="Report"
+                               asp-action="History">
+                                <i class="fas fa-history
+                                me-2 text-success
+                                small"></i>
+                                My Reports
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item-custom"
+                               asp-controller="Account"
+                               asp-action="ChangePassword">
+                                <i class="fas fa-key
+                                me-2 text-success
+                                small"></i>
+                                Change Password
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item-custom"
+                               asp-controller="About"
+                               asp-action="Index">
+                                <i class="fas fa-info-circle
+                                me-2 text-success
+                                small"></i>
+                                About NewSCG
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item-custom"
+                               asp-controller="Contact"
+                               asp-action="Index">
+                                <i class="fas fa-envelope
+                                me-2 text-success
+                                small"></i>
+                                Contact Us
+                            </a>
+                        </li>
+
+                        @if (isAdmin)
+                        {
+                            <li>
+                                <hr class="dropdown-divider
+                                mx-2"
+                                    style="border-color:
+                                rgba(76,175,80,0.2)" />
+                            </li>
+                            <li>
+                                <a class="dropdown-item-custom"
+                                   asp-controller="Admin"
+                                   asp-action="Dashboard"
+                                   style="color:
+                                    #ef9a9a !important;">
+                                    <i class="fas
+                                    fa-tachometer-alt
+                                    me-2 small"></i>
+                                    Admin Panel
+                                </a>
+                            </li>
+                        }
+
+                        <li>
+                            <hr class="dropdown-divider
+                            mx-2"
+                                style="border-color:
+                            rgba(76,175,80,0.2)" />
+                        </li>
+                        <li>
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="px-1">
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="dropdown-item-custom
+                                    w-100 text-start"
+                                        data-no-loading="true"
+                                        style="color:
+                                    #ef9a9a !important;
+                                    background:none;
+                                    border:none;
+                                    cursor:pointer;">
+                                    <i class="fas
+                                    fa-sign-out-alt
+                                    me-2 small"></i>
+                                    Sign Out
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            }
+            else
+            {
+                <!-- Login Button -->
+                <li class="nav-item">
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn px-3 py-2 rounded-3
+                        fw-medium"
+                       style="border:1.5px solid
+                        rgba(129,199,132,0.45);
+                        color:#a5d6a7;
+                        background:transparent;
+                        font-size:0.875rem;
+                        transition:all 0.2s;">
+                        <i class="fas fa-sign-in-alt
+                        me-1"></i>
+                        Login
+                    </a>
+                </li>
+
+                <!-- Register Button -->
+                <li class="nav-item">
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn px-3 py-2 rounded-3
+                        fw-semibold"
+                       style="background:linear-gradient(
+                        135deg,#4caf50,
+                        #66bb6a);
+                        color:white;border:none;
+                        font-size:0.875rem;
+                        box-shadow:0 2px 10px
+                        rgba(76,175,80,0.35);">
+                        <i class="fas fa-user-plus
+                        me-1"></i>
+                        Register
+                    </a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+</nav>
+
+<!-- ── Navbar Styles ──────────────────────────────── -->
+<style>
+    /* Nav link base style */
+    .nav-link-custom {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 9px;
+        color: rgba(255,255,255,0.8) !important;
+        font-weight: 500;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        /* Hover state */
+        .nav-link-custom:hover {
+            background: rgba(76,175,80,0.15);
+            color: #a5d6a7 !important;
+        }
+
+        /* Active state */
+        .nav-link-custom.active {
+            background: rgba(76,175,80,0.2);
+            color: #a5d6a7 !important;
+            font-weight: 600;
+            border-bottom: 2px solid #4caf50;
+        }
+
+        /* Dropdown toggle arrow */
+        .nav-link-custom.dropdown-toggle::after {
+            border-top-color: rgba(255,255,255,0.7);
+            margin-left: 6px;
+        }
+
+    /* Dropdown item style */
+    .dropdown-item-custom {
+        display: flex;
+        align-items: center;
+        padding: 9px 12px;
+        border-radius: 8px;
+        color: rgba(255,255,255,0.65) !important;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        text-decoration: none;
+    }
+
+        .dropdown-item-custom:hover {
+            background: rgba(76,175,80,0.15);
+            color: #a5d6a7 !important;
+        }
+
+    /* Mobile collapse background */
+    @@media (max-width: 991px) {
+        .navbar-collapse {
+            background: #1a4731;
+            border-top: 1px solid rgba(76,175,80,0.2);
+            padding: 1rem;
+            margin-top: 0.5rem;
+            border-radius: 0 0 14px 14px;
+        }
+
+        .navbar-nav.mx-auto {
+            align-items: flex-start !important;
+        }
+
+        .nav-link-custom {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 2px;
+        }
+
+        .dropdown-menu {
+            background: #152b1e !important;
+            border: 1px solid rgba(76,175,80,0.15) !important;
+            margin-top: 4px !important;
+        }
+
+        .navbar-nav.ms-auto {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(76,175,80,0.15);
+            flex-direction: column;
+            gap: 8px;
+        }
+
+            .navbar-nav.ms-auto .btn {
+                width: 100%;
+                justify-content: center;
+            }
+    }
+
+    /* Scroll shadow enhancement */
+    .navbar.scrolled {
+        box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+    }
+</style>
+
+<!-- ── Scroll Shadow Script ───────────────────────── -->
+<script>
+    window.addEventListener('scroll', function () {
+        const nav = document.querySelector('.navbar');
+        if (nav) {
+            nav.classList.toggle(
+                'scrolled', window.scrollY > 10);
+        }
+    });
+</script>

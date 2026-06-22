@@ -1,0 +1,162 @@
+﻿@model NewSCG.ViewModels.CropSearchViewModel
+@{
+    ViewData["Title"] = "Search Crops";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="crop-search-section py-5">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2 class="fw-bold">
+                    <i class="fas fa-seedling text-success me-2"></i>
+                    Crop Library
+                </h2>
+                <p class="text-muted">
+                    Search for crops to learn about common diseases and growing tips.
+                </p>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-7">
+                <form asp-action="Search" asp-controller="Crop"
+                      method="get" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text"
+                               name="term"
+                               value="@Model.SearchTerm"
+                               class="form-control form-control-lg border-start-0"
+                               placeholder="Search by crop name, region..." />
+                    </div>
+                    <button type="submit"
+                            class="btn btn-success btn-lg px-4 rounded-3">
+                        Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Results -->
+        @if (Model.NoResults)
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">
+                    No crops found for "@Model.SearchTerm"
+                </h5>
+                <a asp-action="Search" class="btn btn-outline-success mt-2">
+                    View All Crops
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Result count -->
+            <div class="d-flex justify-content-between
+                align-items-center mb-3">
+                <p class="text-muted mb-0">
+                    Showing <strong>@Model.ResultCount</strong> crop(s)
+                    @if (Model.HasSearched)
+                    {
+                        <span>for "<strong>@Model.SearchTerm</strong>"</span>
+                    }
+                </p>
+                @if (Model.HasSearched)
+                {
+                    <a asp-action="Search"
+                       class="btn btn-sm btn-outline-secondary">
+                        Clear
+                    </a>
+                }
+            </div>
+
+            <!-- Crop Cards Grid -->
+            <div class="row g-4">
+                @foreach (var crop in Model.Results)
+                {
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <div class="card h-100 shadow-sm
+                            border-0 rounded-4 crop-card">
+
+                            <!-- Crop Image -->
+                            @if (!string.IsNullOrWhiteSpace(crop.ImagePath))
+                            {
+                                <img src="@crop.ImagePath"
+                                     class="card-img-top rounded-top-4"
+                                     alt="@crop.Name"
+                                     style="height: 160px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-success bg-opacity-10
+                                    rounded-top-4 d-flex
+                                    align-items-center
+                                    justify-content-center"
+                                     style="height: 160px;">
+                                    <i class="fas fa-seedling
+                                    fa-3x text-success"></i>
+                                </div>
+                            }
+
+                            <div class="card-body">
+                                <h6 class="card-title fw-bold">@crop.Name</h6>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    crop.ScientificName))
+                                {
+                                    <p class="text-muted small fst-italic mb-1">
+                                        @crop.ScientificName
+                                    </p>
+                                }
+
+                                <div class="d-flex gap-1 flex-wrap mt-2">
+                                    @if (!string.IsNullOrWhiteSpace(crop.Season))
+                                    {
+                                        <span class="badge bg-success
+                                            bg-opacity-10
+                                            text-success border
+                                            border-success
+                                            border-opacity-25">
+                                            <i class="fas fa-sun me-1"></i>
+                                            @crop.Season
+                                        </span>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(crop.Region))
+                                    {
+                                        <span class="badge bg-secondary
+                                            bg-opacity-10
+                                            text-secondary border">
+                                            <i class="fas fa-map-marker-alt
+                                            me-1"></i>
+                                            @crop.Region
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-transparent border-0 pb-3">
+                                <a asp-action="UploadIssue"
+                                   asp-controller="Crop"
+                                   asp-route-cropName="@crop.Name"
+                                   class="btn btn-sm btn-success
+                                    w-100 rounded-3">
+                                    <i class="fas fa-microscope me-1"></i>
+                                    Analyze This Crop
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

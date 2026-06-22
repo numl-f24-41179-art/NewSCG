@@ -1,0 +1,160 @@
+﻿@model NewSCG.ViewModels.DiseaseListViewModel
+@{
+    ViewData["Title"] = "Disease Library";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="disease-section py-5">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <i class="fas fa-bacteria fa-3x text-danger mb-3"></i>
+            <h2 class="fw-bold">Disease Library</h2>
+            <p class="text-muted lead">
+                Browse all known crop diseases, symptoms, and treatments.
+            </p>
+        </div>
+
+        <!-- Search + Filter Bar -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-9">
+                <form asp-action="Index" asp-controller="Disease"
+                      method="get"
+                      class="row g-2 align-items-end">
+
+                    <!-- Search -->
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="fas fa-search text-muted"></i>
+                            </span>
+                            <input type="text"
+                                   name="searchTerm"
+                                   value="@Model.SearchTerm"
+                                   class="form-control border-start-0"
+                                   placeholder="Search diseases..." />
+                        </div>
+                    </div>
+
+                    <!-- Severity Filter -->
+                    <div class="col-md-3">
+                        <select name="severity" class="form-select">
+                            <option value="">All Severities</option>
+                            @foreach (var sev in Model.SeverityOptions)
+                            {
+                                <option value="@sev"
+                                        selected="@(Model.SelectedSeverity == sev)">
+                                    @sev
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit"
+                                class="btn btn-danger flex-fill rounded-3">
+                            Filter
+                        </button>
+                        @if (Model.HasSearched)
+                        {
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary rounded-3">
+                                Clear
+                            </a>
+                        }
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- No Results -->
+        @if (Model.NoResults)
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-virus-slash fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No diseases found matching your search.</h5>
+                <a asp-action="Index" class="btn btn-outline-danger mt-2">
+                    View All Diseases
+                </a>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-3">
+                Showing <strong>@Model.TotalCount</strong> disease(s)
+            </p>
+
+            <div class="row g-4">
+                @foreach (var disease in Model.Diseases)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm
+                            border-0 rounded-4 disease-card">
+                            <div class="card-body p-4">
+
+                                <!-- Severity Badge -->
+                                <div class="d-flex justify-content-between
+                                    align-items-start mb-3">
+                                    <span class="@(disease.Severity switch
+                                          {
+                                              "Critical" => "badge bg-danger",
+                                              "High" => "badge bg-warning text-dark",
+                                              "Medium" => "badge bg-info text-dark",
+                                              "Low" => "badge bg-secondary",
+                                              _ => "badge bg-success"
+                                          })">
+                                        @(disease.Severity ?? "Unknown")
+                                    </span>
+                                    <i class="fas fa-bacteria text-danger
+                                    opacity-25 fa-2x"></i>
+                                </div>
+
+                                <!-- Disease Name -->
+                                <h5 class="card-title fw-bold">
+                                    @disease.Name
+                                </h5>
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    disease.ScientificName))
+                                {
+                                    <p class="text-muted small
+                                        fst-italic mb-2">
+                                        @disease.ScientificName
+                                    </p>
+                                }
+
+                                <!-- Description Preview -->
+                                @if (!string.IsNullOrWhiteSpace(
+                                    disease.Description))
+                                {
+                                    <p class="card-text text-muted small">
+                                        @(disease.Description.Length > 100
+                                            ? disease.Description[..100] + "..."
+                                            : disease.Description)
+                                    </p>
+                                }
+
+                            </div>
+
+                            <div class="card-footer bg-transparent
+                                border-0 pb-3 px-4">
+                                <a asp-action="Details"
+                                   asp-controller="Disease"
+                                   asp-route-id="@disease.Id"
+                                   class="btn btn-sm btn-outline-danger
+                                    w-100 rounded-3">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

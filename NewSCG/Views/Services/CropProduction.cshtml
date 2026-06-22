@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Crop Production";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="py-5 text-white"
+         style="background: linear-gradient(
+    135deg, #e65100, #f57c00, #ffa726);">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Services"
+                               asp-action="Index"
+                               class="text-white-50
+                                text-decoration-none">
+                                Services
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item
+                            text-white active">
+                            Crop Production
+                        </li>
+                    </ol>
+                </nav>
+                <span class="badge bg-white text-warning
+                    rounded-pill px-3 py-2 mb-3">
+                    <i class="fas fa-seedling me-1"></i>
+                    High Yield
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Crop Production Excellence
+                </h1>
+                <p class="lead opacity-75">
+                    Science-backed cultivation techniques that
+                    maximize your harvest quality and quantity
+                    season after season.
+                </p>
+                <a asp-controller="Crop"
+                   asp-action="Search"
+                   class="btn btn-white btn-lg rounded-3
+                    fw-semibold mt-3"
+                   style="background:white;
+                    color:#e65100;">
+                    <i class="fas fa-search me-2"></i>
+                    Browse Crop Library
+                </a>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div style="font-size:140px;opacity:0.2;">
+                    🌾
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Crop Stages -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">
+                Complete Crop Production Cycle
+            </h2>
+            <p class="text-muted">
+                We support you at every stage of production
+            </p>
+        </div>
+
+        <div class="row g-0">
+            @{
+                var stages = new[]
+                {
+                    new { Step="1", Icon="fa-flask",
+                          Color="success", Title="Soil Preparation",
+                          Desc="Test and prepare your soil with the right nutrients and pH for optimal seed germination." },
+                    new { Step="2", Icon="fa-seedling",
+                          Color="warning", Title="Seed Selection",
+                          Desc="Choose certified, high-yield seed varieties suited to your region and climate." },
+                    new { Step="3", Icon="fa-tint",
+                          Color="info", Title="Irrigation & Nutrition",
+                          Desc="Precise water and fertilizer management throughout the growth cycle." },
+                    new { Step="4", Icon="fa-shield-alt",
+                          Color="danger", Title="Disease Protection",
+                          Desc="AI-powered early disease detection and timely treatment recommendations." },
+                    new { Step="5", Icon="fa-wheat",
+                          Color="primary", Title="Harvest Timing",
+                          Desc="Data-driven harvest timing to maximize yield quality and shelf life." },
+                    new { Step="6", Icon="fa-warehouse",
+                          Color="secondary", Title="Post-Harvest",
+                          Desc="Storage and handling best practices to preserve your crop value." }
+                };
+            }
+
+            @foreach (var stage in stages)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="d-flex gap-3 p-4 h-100
+                        card border-0 rounded-4
+                        shadow-sm service-card">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle
+                                bg-@stage.Color
+                                bg-opacity-10
+                                d-flex align-items-center
+                                justify-content-center
+                                fw-bold text-@stage.Color"
+                                 style="width:48px;height:48px;">
+                                @stage.Step
+                            </div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                @stage.Title
+                            </h6>
+                            <p class="text-muted small mb-0">
+                                @stage.Desc
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Key Crops -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Crops We Specialize In</h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+            @foreach (var crop in new[]
+            {
+                new { Name="Wheat", Icon="🌾", Color="warning" },
+                new { Name="Rice",  Icon="🍚", Color="success" },
+                new { Name="Maize", Icon="🌽", Color="warning" },
+                new { Name="Cotton",Icon="🌿", Color="info" },
+                new { Name="Tomato",Icon="🍅", Color="danger" },
+                new { Name="Potato",Icon="🥔", Color="secondary" }
+            })
+            {
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="card border-0 rounded-4
+                        shadow-sm text-center p-3
+                        h-100 service-card">
+                        <div class="fs-1 mb-2">@crop.Icon</div>
+                        <div class="fw-semibold small">
+                            @crop.Name
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Crop"
+               asp-action="Search"
+               class="btn btn-warning text-dark
+                btn-lg rounded-3 px-5">
+                <i class="fas fa-seedling me-2"></i>
+                Browse All Crops
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .service-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .service-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+            }
+    </style>
+}

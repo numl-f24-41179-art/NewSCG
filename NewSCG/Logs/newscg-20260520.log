@@ -1,0 +1,20 @@
+2026-05-20 21:02:16 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-20 21:02:21 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-20 21:02:21 [INF] No migrations were applied. The database is already up to date.
+2026-05-20 21:02:22 [INF] Database migration and seeding completed.
+2026-05-20 21:02:23 [INF] NewSCG application started successfully.
+2026-05-20 21:02:24 [INF] Now listening on: https://localhost:7246
+2026-05-20 21:02:24 [INF] Now listening on: http://localhost:5297
+2026-05-20 21:02:24 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-20 21:02:24 [INF] Hosting environment: Development
+2026-05-20 21:02:24 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-20 21:02:27 [INF] HTTP GET / responded 200 in 873.0046 ms
+2026-05-20 21:02:53 [INF] HTTP GET /Account/Register responded 200 in 256.2936 ms
+2026-05-20 21:02:56 [INF] HTTP GET /Account/Login responded 200 in 89.2345 ms
+2026-05-20 21:03:04 [INF] HTTP GET /Account/Register responded 200 in 12.5907 ms
+2026-05-20 21:03:09 [INF] HTTP GET /Account/Login responded 200 in 7.4530 ms
+2026-05-20 21:03:12 [INF] HTTP GET /Account/Register responded 200 in 8.7540 ms
+2026-05-20 21:03:25 [INF] HTTP GET /Account/Login responded 200 in 6.3450 ms
+2026-05-20 21:03:28 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-20 21:03:29 [INF] HTTP GET /Crop/Search responded 200 in 1127.3497 ms
+2026-05-20 21:03:32 [INF] HTTP GET /Contact responded 200 in 52.6530 ms

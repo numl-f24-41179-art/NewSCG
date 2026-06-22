@@ -1,0 +1,843 @@
+﻿@model NewSCG.ViewModels.DiseaseResultViewModel
+@{
+    ViewData["Title"] = "Analysis Result";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // ── Safe null checks at top ──────────────────────
+    bool isHealthy = Model?.IsHealthy ?? true;
+    string diseaseName = Model?.DisplayDiseaseName
+        ?? "Unknown";
+    string confPct = Model?.ConfidencePercent ?? "0%";
+    string imagePath = Model?.ImagePath ?? "";
+    var disease = Model?.DetectedDisease;
+    var altScores = Model?.AlternativeScores
+        ?? new Dictionary<string, double>();
+
+    // ── Safe list reads ──────────────────────────────
+    var symptomsList = disease != null
+        && !string.IsNullOrWhiteSpace(
+            disease.VisualSymptoms)
+        ? disease.VisualSymptoms
+            .Split('|',
+                StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim())
+            .Where(s => s.Length > 0)
+            .ToList()
+        : new List<string>();
+
+    var treatmentList = disease != null
+        && !string.IsNullOrWhiteSpace(
+            disease.TreatmentSteps)
+        ? disease.TreatmentSteps
+            .Split('|',
+                StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim())
+            .Where(s => s.Length > 0)
+            .ToList()
+        : new List<string>();
+
+    var preventionList = disease != null
+        && !string.IsNullOrWhiteSpace(
+            disease.PreventionMethods)
+        ? disease.PreventionMethods
+            .Split('|',
+                StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim())
+            .Where(s => s.Length > 0)
+            .ToList()
+        : new List<string>();
+
+    // ── Severity styling ─────────────────────────────
+    string severityColor = (disease?.Severity) switch
+    {
+        "Critical" => "#e53935",
+        "High" => "#f9a825",
+        "Medium" => "#0288d1",
+        "Low" => "#4caf50",
+        _ => "#9e9e9e"
+    };
+
+    string severityBg = (disease?.Severity) switch
+    {
+        "Critical" => "rgba(229,57,53,0.1)",
+        "High" => "rgba(249,168,37,0.1)",
+        "Medium" => "rgba(2,136,209,0.1)",
+        "Low" => "rgba(76,175,80,0.1)",
+        _ => "rgba(158,158,158,0.1)"
+    };
+
+    string spreadColor = (disease?.SpreadRate) switch
+    {
+        "Rapid" => "#e53935",
+        "Moderate" => "#f9a825",
+        "Slow" => "#2d8a4e",
+        _ => "#9e9e9e"
+    };
+
+    float confVal = Model?.ConfidenceValue ?? 0f;
+    int confInt = (int)(confVal * 100);
+}
+
+<!-- ══════════════════════════════════════════
+     PAGE HERO
+══════════════════════════════════════════ -->
+<section class="result-hero @(isHealthy
+             ? "result-hero-healthy" : "result-hero-disease")">
+    <div class="container text-center py-4">
+        <div class="result-hero-icon">
+            @if (isHealthy)
+            {
+                <i class="fas fa-check-circle
+                text-white"></i>
+            }
+            else
+            {
+                <i class="fas fa-exclamation-triangle
+                text-white"></i>
+            }
+        </div>
+        <h2 class="result-hero-title text-white">
+            @(isHealthy
+                ? "Great News — Crop is Healthy!"
+                : "Disease Detected")
+        </h2>
+        <p class="text-white opacity-75 mb-0">
+            @(isHealthy
+                ? "Your crop shows no signs of disease"
+                : $"We detected {diseaseName} in your crop")
+        </p>
+
+        <!-- Share Button -->
+        <div class="mt-3">
+            <button onclick="shareOnWhatsApp()"
+                    class="btn btn-sm rounded-pill px-3"
+                    style="background:rgba(255,255,255,0.2);
+                color:#fff;border:1px solid
+                rgba(255,255,255,0.35)">
+                <i class="fab fa-whatsapp me-2"></i>
+                Share via WhatsApp
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- ── LEFT COLUMN ─────────────────────────── -->
+        <div class="col-lg-5">
+
+            <!-- Uploaded Image -->
+            @if (!string.IsNullOrWhiteSpace(imagePath))
+            {
+                <div class="result-card mb-4">
+                    <img src="@imagePath"
+                         alt="Analyzed Crop"
+                         class="result-crop-img" />
+                </div>
+            }
+
+            <!-- Confidence Score Card -->
+            <div class="result-card mb-4">
+                <div class="result-card-header">
+                    <h6 class="result-card-title">
+                        <i class="fas fa-chart-bar
+                        text-success me-2"></i>
+                        AI Confidence Score
+                    </h6>
+                </div>
+                <div class="result-card-body">
+
+                    <!-- Top prediction bar -->
+                    <div class="conf-row mb-3">
+                        <div class="d-flex justify-content-between
+                            mb-1">
+                            <span class="small fw-semibold">
+                                @diseaseName
+                            </span>
+                            <strong class="text-success">
+                                @confPct
+                            </strong>
+                        </div>
+                        <div class="conf-bar-track">
+                            <div class="conf-bar-fill"
+                                 id="topConfBar"
+                                 style="width:0%;
+                                background:
+                                @(confInt >= 70
+                                   ? "#2d8a4e"
+                                   : "#f9a825")">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confidence description -->
+                    <div class="conf-badge mb-3"
+                         id="confBadge">
+                    </div>
+
+                    <!-- Alternative scores -->
+                    @if (altScores.Any())
+                    {
+                        <div class="border-top pt-3">
+                            <p class="small fw-semibold
+                                text-muted mb-2">
+                                Other Possibilities
+                            </p>
+                            @foreach (var alt in altScores
+                                .OrderByDescending(x => x.Value)
+                                .Take(4))
+                            {
+                                var altPct =
+                                    (int)(alt.Value * 100);
+                                var altLabel = alt.Key
+                                    .Replace("_", " ");
+                                <div class="mb-2">
+                                    <div class="d-flex
+                                        justify-content-between
+                                        mb-1">
+                                        <small class="text-muted
+                                            text-capitalize">
+                                            @altLabel
+                                        </small>
+                                        <small class="text-muted">
+                                            @altPct%
+                                        </small>
+                                    </div>
+                                    <div class="conf-bar-track"
+                                         style="height:4px">
+                                        <div class="conf-bar-fill"
+                                             style="width:@altPct%;
+                                            background:#adb5bd">
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2">
+                <a asp-controller="Crop"
+                   asp-action="UploadIssue"
+                   class="btn btn-success rounded-3 fw-semibold">
+                    <i class="fas fa-redo me-2"></i>
+                    Analyze Another Crop
+                </a>
+                @if (User.Identity?.IsAuthenticated == true
+                     && Model?.ReportId > 0)
+                {
+                    <a asp-controller="Report"
+                       asp-action="Details"
+                       asp-route-id="@Model.ReportId"
+                       class="btn btn-outline-secondary
+                        rounded-3">
+                        <i class="fas fa-history me-2"></i>
+                        View Full Report
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn btn-outline-success rounded-3">
+                        <i class="fas fa-user-plus me-2"></i>
+                        Save Results — Create Free Account
+                    </a>
+                }
+                @if (disease != null)
+                {
+                    <a asp-controller="Disease"
+                       asp-action="Details"
+                       asp-route-id="@disease.Id"
+                       class="btn btn-outline-primary rounded-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Full Disease Info
+                    </a>
+                }
+            </div>
+        </div>
+
+        <!-- ── RIGHT COLUMN ────────────────────────── -->
+        <div class="col-lg-7">
+
+            @if (isHealthy)
+            {
+                <!-- Healthy Result -->
+                <div class="result-card mb-4"
+                     style="border-left:4px solid
+                    #2d8a4e !important">
+                    <div class="result-card-body text-center
+                        py-5">
+                        <i class="fas fa-leaf fa-3x
+                        text-success mb-3"></i>
+                        <h4 class="fw-bold text-success mb-3">
+                            Your Crop is Healthy!
+                        </h4>
+                        @if (disease != null
+                             && !string.IsNullOrWhiteSpace(
+                                disease.DetailedDescription))
+                        {
+                            <p class="text-muted">
+                                @disease.DetailedDescription
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="text-muted">
+                                No signs of disease, pest
+                                damage, or nutritional
+                                deficiency detected.
+                                Continue with your regular
+                                farm management practices.
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                @if (preventionList.Any())
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title">
+                                <i class="fas fa-clipboard-check
+                                text-success me-2"></i>
+                                Maintenance Tips
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            @foreach (var tip in preventionList)
+                            {
+                                <div class="detail-item">
+                                    <div class="detail-dot"
+                                         style="background:
+                                        rgba(76,175,80,0.15)">
+                                        <i class="fas fa-check
+                                        text-success
+                                        small"></i>
+                                    </div>
+                                    <span class="small">
+                                        @tip
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- Disease Info -->
+                <!-- Overview Card -->
+                <div class="result-card mb-4">
+                    <div class="result-card-header">
+                        <div class="d-flex justify-content-between
+                            align-items-start
+                            flex-wrap gap-2">
+                            <div>
+                                <h4 class="fw-bold mb-1">
+                                    @(disease?.Name
+                                      ?? diseaseName)
+                                </h4>
+                                @if (!string.IsNullOrWhiteSpace(
+                                    disease?.ScientificName))
+                                {
+                                    <p class="fst-italic
+                                        text-muted
+                                        small mb-2">
+                                        @disease!.ScientificName
+                                    </p>
+                                }
+                                <span class="sev-badge"
+                                      style="background:
+                                    @severityBg;
+                                    color:@severityColor;
+                                    border:1px solid
+                                    @severityColor">
+                                    @(disease?.Severity
+                                      ?? "Unknown")
+                                    Severity
+                                </span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(
+                                disease?.SpreadRate)
+                                && disease!.SpreadRate != "N/A")
+                            {
+                                <div class="text-end">
+                                    <div class="small
+                                        text-muted">
+                                        Spread Rate
+                                    </div>
+                                    <span class="fw-bold"
+                                          style="color:
+                                        @spreadColor">
+                                        <i class="fas fa-wind
+                                        me-1"></i>
+                                        @disease.SpreadRate
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="result-card-body">
+                        @if (!string.IsNullOrWhiteSpace(
+                            disease?.DetailedDescription))
+                        {
+                            <div class="detail-info-box mb-0">
+                                <i class="fas fa-info-circle
+                                me-2"></i>
+                                @disease!.DetailedDescription
+                            </div>
+                        }
+                        else if (!string.IsNullOrWhiteSpace(
+                            disease?.Description))
+                        {
+                            <p class="text-muted small mb-0">
+                                @disease!.Description
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Economic Impact -->
+                @if (!string.IsNullOrWhiteSpace(
+                    disease?.EconomicImpact))
+                {
+                    <div class="impact-alert mb-4">
+                        <i class="fas fa-exclamation-triangle
+                        text-danger flex-shrink-0
+                        mt-1"></i>
+                        <div>
+                            <strong class="text-danger
+                                d-block small mb-1">
+                                Economic Impact if Untreated
+                            </strong>
+                            <span class="small text-muted">
+                                @disease!.EconomicImpact
+                            </span>
+                        </div>
+                    </div>
+                }
+
+                <!-- Visual Symptoms -->
+                @if (symptomsList.Any())
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title">
+                                <i class="fas fa-eye
+                                    text-warning me-2">
+                                </i>
+                                Visual Symptoms to Look For
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            @foreach (var sym in symptomsList)
+                            {
+                                <div class="detail-item">
+                                    <div class="detail-dot"
+                                         style="background:
+                                        rgba(249,168,37,0.12)">
+                                        <i class="fas fa-eye
+                                        text-warning
+                                        small"></i>
+                                    </div>
+                                    <span class="small">
+                                        @sym
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Step-by-Step Treatment -->
+                @if (treatmentList.Any())
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title">
+                                <i class="fas fa-prescription-bottle
+                                    text-success me-2">
+                                </i>
+                                Step-by-Step Treatment Plan
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            @{
+                                int stepNum = 1;
+                            }
+                            @foreach (var step in treatmentList)
+                            {
+                                <div class="treatment-step">
+                                    <div class="step-num">
+                                        @stepNum
+                                    </div>
+                                    <div class="step-content">
+                                        <p class="mb-0 small">
+                                            @step
+                                        </p>
+                                    </div>
+                                </div>
+                                stepNum++;
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Prevention Methods -->
+                @if (preventionList.Any())
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title">
+                                <i class="fas fa-shield-alt
+                                    text-info me-2">
+                                </i>
+                                Prevention for Next Season
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            @foreach (var prev in preventionList)
+                            {
+                                <div class="detail-item">
+                                    <div class="detail-dot"
+                                         style="background:
+                                        rgba(2,136,209,0.1)">
+                                        <i class="fas fa-check-circle
+                                        text-info
+                                        small"></i>
+                                    </div>
+                                    <span class="small">
+                                        @prev
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <!-- Favourable Conditions -->
+                @if (!string.IsNullOrWhiteSpace(
+                    disease?.FavorableConditions)
+                    && disease!.FavorableConditions
+                       != "Not applicable — no disease detected")
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title">
+                                <i class="fas fa-cloud-sun
+                                    text-primary me-2">
+                                </i>
+                                Conditions That Favour
+                                This Disease
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            <p class="small text-muted mb-0">
+                                <i class="fas fa-info-circle
+                                    text-primary me-2">
+                                </i>
+                                @disease!.FavorableConditions
+                            </p>
+                        </div>
+                    </div>
+                }
+
+                <!-- When to Consult Expert -->
+                @if (!string.IsNullOrWhiteSpace(
+                    disease?.WhenToConsultExpert))
+                {
+                    <div class="result-card mb-4"
+                         style="border:1px solid
+                        rgba(229,57,53,0.2)
+                        !important">
+                        <div class="result-card-header">
+                            <h6 class="result-card-title
+                                text-danger">
+                                <i class="fas fa-user-md me-2">
+                                </i>
+                                When to Consult an Agronomist
+                            </h6>
+                        </div>
+                        <div class="result-card-body">
+                            <p class="small text-muted mb-0">
+                                @disease!.WhenToConsultExpert
+                            </p>
+                        </div>
+                    </div>
+                }
+
+                <!-- Fallback if no detailed data seeded yet -->
+                @if (!symptomsList.Any()
+                     && !treatmentList.Any()
+                     && !preventionList.Any()
+                     && disease != null)
+                {
+                    <div class="result-card mb-4">
+                        <div class="result-card-body
+                            text-center py-4">
+                            <i class="fas fa-database
+                            fa-2x text-muted
+                            mb-3 d-block
+                            opacity-50"></i>
+                            <p class="text-muted small mb-1">
+                                Detailed information for
+                                <strong>@disease.Name</strong>
+                                is being updated.
+                            </p>
+                            <p class="text-muted small mb-0">
+                                Check the
+                                <a asp-controller="Disease"
+                                   asp-action="Details"
+                                   asp-route-id="@disease.Id">
+                                    Disease Library
+                                </a>
+                                for more information.
+                            </p>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Animate confidence bar
+        document.addEventListener('DOMContentLoaded', () => {
+            const bar = document.getElementById('topConfBar');
+            if (bar) {
+                setTimeout(() => {
+                    bar.style.transition =
+                        'width 1.2s cubic-bezier(0.4,0,0.2,1)';
+                    bar.style.width = '@confInt%';
+                }, 300);
+            }
+
+            // Confidence description badge
+            const badge = document.getElementById('confBadge');
+            const conf  = @confInt;
+            if (badge) {
+                let msg, color;
+                if (conf >= 90) {
+                    msg = '🎯 Very High Confidence';
+                    color = '#2d8a4e';
+                } else if (conf >= 75) {
+                    msg = '✅ High Confidence';
+                    color = '#0288d1';
+                } else if (conf >= 55) {
+                    msg = '⚠️ Moderate — consider retesting';
+                    color = '#f9a825';
+                } else {
+                    msg = '🔄 Low — upload a clearer photo';
+                    color = '#e53935';
+                }
+                badge.innerHTML =
+                    `<span style="display:inline-flex;
+                     align-items:center;gap:6px;
+                     padding:6px 14px;border-radius:99px;
+                     background:${color}18;color:${color};
+                     font-size:0.82rem;font-weight:600;
+                     border:1px solid ${color}33">
+                     ${msg}</span>`;
+            }
+        });
+
+        // WhatsApp share
+        function shareOnWhatsApp() {
+            const disease = `@diseaseName`;
+            const conf    = `@confPct`;
+            const text    =
+                `🌿 *NewSCG Crop Analysis*\n\n` +
+                `🔬 Diagnosis: *${disease}*\n` +
+                `📊 Confidence: ${conf}\n\n` +
+                `Analyzed using NewSCG — Smart Crop Guardian`;
+            window.open(
+                'https://wa.me/?text=' +
+                encodeURIComponent(text), '_blank');
+        }
+    </script>
+
+    <style>
+        /* ── Hero ──────────────────────────────────────── */
+        .result-hero {
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+        }
+
+        .result-hero-healthy {
+            background: linear-gradient( 135deg,#0d2818,#1a4731,#2d8a4e);
+        }
+
+        .result-hero-disease {
+            background: linear-gradient( 135deg,#7f0000,#b71c1c,#e53935);
+        }
+
+        .result-hero-icon {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .result-hero-title {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ── Cards ─────────────────────────────────────── */
+        .result-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(13,40,24,0.07);
+            border: 1px solid rgba(76,175,80,0.1);
+            overflow: hidden;
+        }
+
+        .result-card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(76,175,80,0.08);
+            background: linear-gradient( 135deg,#fafffe,#f8fdf9);
+        }
+
+        .result-card-title {
+            font-weight: 800;
+            font-size: 0.875rem;
+            color: #0d2818;
+            margin: 0;
+        }
+
+        .result-card-body {
+            padding: 1.25rem;
+        }
+
+        .result-crop-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ── Severity Badge ─────────────────────────────── */
+        .sev-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* ── Confidence Bar ─────────────────────────────── */
+        .conf-bar-track {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .conf-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            width: 0%;
+        }
+
+        /* ── Detail Items ───────────────────────────────── */
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(76,175,80,0.07);
+        }
+
+            .detail-item:last-child {
+                border-bottom: none;
+            }
+
+        .detail-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ── Treatment Steps ────────────────────────────── */
+        .treatment-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+            .treatment-step:last-child {
+                margin-bottom: 0;
+            }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient( 135deg,#2d8a4e,#4caf50);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            background: rgba(76,175,80,0.05);
+            border: 1px solid rgba(76,175,80,0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }
+
+        /* ── Impact Alert ───────────────────────────────── */
+        .impact-alert {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: rgba(229,57,53,0.06);
+            border-left: 3px solid #e53935;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 1rem;
+        }
+
+        /* ── Info Box ───────────────────────────────────── */
+        .detail-info-box {
+            background: rgba(249,168,37,0.06);
+            border-left: 3px solid #f9a825;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.875rem;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* ── Responsive ─────────────────────────────────── */
+        @@media (max-width: 768px) {
+            .result-hero-title {
+                font-size: 1.4rem
+            }
+
+            .result-hero {
+                padding: 2rem 1rem
+            }
+        }
+    </style>
+}

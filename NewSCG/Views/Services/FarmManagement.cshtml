@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Farm Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="py-5 text-white"
+         style="background: linear-gradient(
+    135deg, #1565c0, #1976d2, #42a5f5);">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Services"
+                               asp-action="Index"
+                               class="text-white-50
+                                text-decoration-none">
+                                Services
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item
+                            text-white active">
+                            Farm Management
+                        </li>
+                    </ol>
+                </nav>
+                <span class="badge bg-white text-primary
+                    rounded-pill px-3 py-2 mb-3">
+                    <i class="fas fa-tractor me-1"></i>
+                    Smart Management
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Intelligent Farm Management
+                </h1>
+                <p class="lead opacity-75">
+                    Streamline your farming operations with
+                    data-driven management tools and expert
+                    agronomic support.
+                </p>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div style="font-size:140px;opacity:0.2;">
+                    🚜
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Management Features -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Management Solutions</h2>
+            <p class="text-muted">
+                Tools and expertise to run your farm efficiently
+            </p>
+        </div>
+
+        <!-- Feature Rows -->
+        <div class="row align-items-center g-5 mb-5">
+            <div class="col-lg-6">
+                <h3 class="fw-bold mb-3">
+                    <i class="fas fa-calendar-alt
+                    text-primary me-2"></i>
+                    Crop Season Planning
+                </h3>
+                <p class="text-muted mb-4">
+                    Our experts help you plan your entire
+                    cropping calendar — from planting schedules
+                    to harvest timelines — ensuring you
+                    maximize every season.
+                </p>
+                <ul class="list-unstyled">
+                    @foreach (var item in new[] {
+                        "Multi-season crop calendar",
+                        "Weather-based adjustments",
+                        "Market timing optimization",
+                        "Inter-cropping scheduling"
+                    })
+                    {
+                        <li class="mb-2 d-flex gap-2">
+                            <i class="fas fa-check-circle
+                            text-primary mt-1"></i>
+                            <span class="text-muted small">
+                                @item
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-primary bg-opacity-10
+                    rounded-4 p-4">
+                    <div class="row g-3 text-center">
+                        @foreach (var stat in new[] {
+                            new { Value="35%", Label="Cost Reduction" },
+                            new { Value="2x", Label="Yield Increase" },
+                            new { Value="500+", Label="Farms Managed" },
+                            new { Value="98%", Label="Satisfaction" }
+                        })
+                        {
+                            <div class="col-6">
+                                <div class="bg-white rounded-3 p-3">
+                                    <div class="fw-bold fs-3
+                                        text-primary">
+                                        @stat.Value
+                                    </div>
+                                    <small class="text-muted">
+                                        @stat.Label
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Cards -->
+        <div class="row g-4">
+            @foreach (var service in new[] {
+                new { Icon="fa-money-bill-wave", Color="success",
+                      Title="Budget Management",
+                      Desc="Track farm expenses, income and ROI with detailed financial reporting tools." },
+                new { Icon="fa-users", Color="primary",
+                      Title="Labor Coordination",
+                      Desc="Efficiently manage seasonal workers, task assignments and productivity tracking." },
+                new { Icon="fa-truck", Color="warning",
+                      Title="Supply Chain",
+                      Desc="Manage inputs procurement and output distribution for maximum profitability." },
+                new { Icon="fa-chart-line", Color="info",
+                      Title="Performance Analytics",
+                      Desc="Data dashboards that track your farm's key performance indicators over time." }
+            })
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 rounded-4
+                        shadow-sm p-4 h-100
+                        service-card">
+                        <div class="d-flex gap-3">
+                            <div class="flex-shrink-0
+                                bg-@service.Color
+                                bg-opacity-10
+                                rounded-3 d-flex
+                                align-items-center
+                                justify-content-center"
+                                 style="width:52px;height:52px;">
+                                <i class="fas @service.Icon
+                                text-@service.Color
+                                fa-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-2">
+                                    @service.Title
+                                </h6>
+                                <p class="text-muted small mb-0">
+                                    @service.Desc
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .service-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .service-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+            }
+    </style>
+}

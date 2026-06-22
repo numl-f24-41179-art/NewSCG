@@ -1,0 +1,27 @@
+2026-05-23 00:46:49 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-23 00:46:55 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-23 00:46:56 [INF] No migrations were applied. The database is already up to date.
+2026-05-23 00:46:57 [INF] Database migration and seeding completed.
+2026-05-23 00:46:57 [INF] NewSCG application started successfully.
+2026-05-23 00:46:58 [INF] Now listening on: https://localhost:7246
+2026-05-23 00:46:58 [INF] Now listening on: http://localhost:5297
+2026-05-23 00:46:58 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-23 00:46:58 [INF] Hosting environment: Development
+2026-05-23 00:46:58 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-23 00:47:03 [INF] HTTP GET / responded 200 in 1085.6287 ms
+2026-05-23 00:47:17 [INF] HTTP GET /Account/Register responded 200 in 281.8479 ms
+2026-05-23 00:47:21 [INF] HTTP GET /Account/Login responded 200 in 138.2768 ms
+2026-05-23 00:47:25 [INF] User logged in: admin@newscg.com at "2026-05-22T19:47:25.4022597Z"
+2026-05-23 00:47:25 [INF] HTTP POST /Account/Login responded 302 in 555.4472 ms
+2026-05-23 00:47:25 [INF] HTTP GET / responded 200 in 103.1397 ms
+2026-05-23 00:47:29 [INF] HTTP GET /Report/History responded 200 in 279.7040 ms
+2026-05-23 00:47:33 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-23 00:47:33 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1175.4238 ms
+2026-05-23 00:47:34 [INF] HTTP GET /Crop/UploadIssue responded 200 in 28.5024 ms
+2026-05-23 00:48:20 [INF] Starting crop disease analysis. User: admin@newscg.com
+2026-05-23 00:48:20 [INF] Running ONNX pipeline for: /uploads/crops/bf4c003bfbfd4c7a8e5e4701a27c3792.jpeg
+2026-05-23 00:48:21 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 39.00 % | Threshold met: false
+2026-05-23 00:48:21 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-23 00:48:22 [INF] Report saved. ID: 1 | Label: tomato_septoria_spot | Confidence: 39.00 %
+2026-05-23 00:48:22 [INF] HTTP POST /Crop/UploadIssue responded 302 in 1650.5174 ms
+2026-05-23 00:48:22 [INF] HTTP GET /Crop/Result/1 responded 200 in 147.6657 ms

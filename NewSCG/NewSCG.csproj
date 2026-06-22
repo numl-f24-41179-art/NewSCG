@@ -1,0 +1,436 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Pages\OurFarmer.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="obj\Debug\net10.0\.NETCoreApp,Version=v10.0.AssemblyAttributes.cs" />
+    <Compile Include="obj\Debug\net10.0\NewSCG.AssemblyInfo.cs" />
+    <Compile Include="obj\Debug\net10.0\NewSCG.GlobalUsings.g.cs" />
+    <Compile Include="obj\Debug\net10.0\NewSCG.MvcApplicationPartsAssemblyInfo.cs" />
+    <Compile Include="obj\Debug\net10.0\NewSCG.RazorAssemblyInfo.cs" />
+    <Compile Include="Views\Pages\OurFarmer.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="bin\Debug\net10.0\AI\Models\labels.json" />
+    <Content Include="bin\Debug\net10.0\appsettings.Development.json" />
+    <Content Include="bin\Debug\net10.0\appsettings.json" />
+    <Content Include="bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.deps.json" />
+    <Content Include="bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.runtimeconfig.json" />
+    <Content Include="bin\Debug\net10.0\NewSCG.deps.json" />
+    <Content Include="bin\Debug\net10.0\NewSCG.runtimeconfig.json" />
+    <Content Include="bin\Debug\net10.0\NewSCG.staticwebassets.endpoints.json" />
+    <Content Include="bin\Debug\net10.0\NewSCG.staticwebassets.runtime.json" />
+    <Content Include="obj\Debug\net10.0\ApiEndpoints.json" />
+    <Content Include="obj\Debug\net10.0\NewSCG.csproj.FileListAbsolute.txt" />
+    <Content Include="obj\Debug\net10.0\rbcswa.dswa.cache.json" />
+    <Content Include="obj\Debug\net10.0\rjimswa.dswa.cache.json" />
+    <Content Include="obj\Debug\net10.0\rjsmcshtml.dswa.cache.json" />
+    <Content Include="obj\Debug\net10.0\rjsmrazor.dswa.cache.json" />
+    <Content Include="obj\Debug\net10.0\rpswa.dswa.cache.json" />
+    <Content Include="obj\Debug\net10.0\scopedcss\bundle\NewSCG.styles.css" />
+    <Content Include="obj\Debug\net10.0\scopedcss\projectbundle\NewSCG.bundle.scp.css" />
+    <Content Include="obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.build.endpoints.json" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.build.json" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.development.json" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.references.upToDateCheck.txt" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.removed.txt" />
+    <Content Include="obj\Debug\net10.0\staticwebassets.upToDateCheck.txt" />
+    <Content Include="obj\NewSCG.csproj.nuget.dgspec.json" />
+    <Content Include="obj\project.assets.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DinkToPdf" Version="1.0.8" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.7" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.25.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="AI\PythonAPI\" />
+    <Folder Include="obj\Debug\net10.0\staticwebassets\" />
+    <Folder Include="wwwroot\images\" />
+    <Folder Include="wwwroot\NewFolder\" />
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="bin\Debug\net10.0\Azure.Core.dll" />
+    <None Include="bin\Debug\net10.0\Azure.Identity.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\cs\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\de\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\es\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\fr\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\it\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\ja\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\ko\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\Microsoft.Build.Locator.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.exe.config" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\Microsoft.IO.Redist.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\Newtonsoft.Json.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\pl\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\pt-BR\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\ru\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Buffers.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Collections.Immutable.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.CommandLine.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Memory.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Numerics.Vectors.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Runtime.CompilerServices.Unsafe.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\System.Threading.Tasks.Extensions.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\tr\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\zh-Hans\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-net472\zh-Hant\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\cs\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\de\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\es\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\fr\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\it\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\ja\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\ko\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\Microsoft.Build.Locator.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\Newtonsoft.Json.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\pl\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\pt-BR\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\ru\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\System.Collections.Immutable.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\System.CommandLine.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\tr\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\zh-Hans\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\cs\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\de\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\es\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\FluentValidation.AspNetCore.dll" />
+    <None Include="bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll" />
+    <None Include="bin\Debug\net10.0\FluentValidation.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\fr\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\Humanizer.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\it\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ja\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ko\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.AspNetCore.Identity.UI.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Build.Framework.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.ExternalAccess.RazorCompiler.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.EntityFrameworkCore.SqlServer.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Extensions.FileProviders.Embedded.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Identity.Client.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.Identity.Client.Extensions.Msal.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.ML.OnnxRuntime.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.SqlServer.Server.dll" />
+    <None Include="bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll" />
+    <None Include="bin\Debug\net10.0\Mono.TextTemplating.dll" />
+    <None Include="bin\Debug\net10.0\NewSCG.dll" />
+    <None Include="bin\Debug\net10.0\NewSCG.exe" />
+    <None Include="bin\Debug\net10.0\NewSCG.pdb" />
+    <None Include="bin\Debug\net10.0\Newtonsoft.Json.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\pl\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\pt-BR\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\android\native\onnxruntime.aar" />
+    <None Include="bin\Debug\net10.0\runtimes\ios\native\onnxruntime.xcframework.zip" />
+    <None Include="bin\Debug\net10.0\runtimes\linux-arm64\native\libonnxruntime.so" />
+    <None Include="bin\Debug\net10.0\runtimes\linux-arm64\native\libonnxruntime_providers_shared.so" />
+    <None Include="bin\Debug\net10.0\runtimes\linux-x64\native\libonnxruntime.so" />
+    <None Include="bin\Debug\net10.0\runtimes\linux-x64\native\libonnxruntime_providers_shared.so" />
+    <None Include="bin\Debug\net10.0\runtimes\osx-arm64\native\libonnxruntime.dylib" />
+    <None Include="bin\Debug\net10.0\runtimes\unix\lib\net9.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-arm64\native\onnxruntime.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-arm64\native\onnxruntime.lib" />
+    <None Include="bin\Debug\net10.0\runtimes\win-arm64\native\onnxruntime_providers_shared.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-arm64\native\onnxruntime_providers_shared.lib" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x64\native\onnxruntime.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x64\native\onnxruntime.lib" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x64\native\onnxruntime_providers_shared.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x64\native\onnxruntime_providers_shared.lib" />
+    <None Include="bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll" />
+    <None Include="bin\Debug\net10.0\runtimes\win\lib\net9.0\Microsoft.Data.SqlClient.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\ru\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.AspNetCore.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Extensions.Hosting.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Extensions.Logging.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Formatting.Compact.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Settings.Configuration.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Sinks.Console.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Sinks.Debug.dll" />
+    <None Include="bin\Debug\net10.0\Serilog.Sinks.File.dll" />
+    <None Include="bin\Debug\net10.0\SixLabors.ImageSharp.dll" />
+    <None Include="bin\Debug\net10.0\System.ClientModel.dll" />
+    <None Include="bin\Debug\net10.0\System.CodeDom.dll" />
+    <None Include="bin\Debug\net10.0\System.Composition.AttributedModel.dll" />
+    <None Include="bin\Debug\net10.0\System.Composition.Convention.dll" />
+    <None Include="bin\Debug\net10.0\System.Composition.Hosting.dll" />
+    <None Include="bin\Debug\net10.0\System.Composition.Runtime.dll" />
+    <None Include="bin\Debug\net10.0\System.Composition.TypedParts.dll" />
+    <None Include="bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll" />
+    <None Include="bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll" />
+    <None Include="bin\Debug\net10.0\System.Memory.Data.dll" />
+    <None Include="bin\Debug\net10.0\System.Numerics.Tensors.dll" />
+    <None Include="bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\tr\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll" />
+    <None Include="bin\Debug\net10.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll" />
+    <None Include="obj\Debug\net10.0\apphost.exe" />
+    <None Include="obj\Debug\net10.0\compressed\06g9n1ynm1-{0}-ttgo8qnofa-ttgo8qnofa.gz" />
+    <None Include="obj\Debug\net10.0\compressed\0k1i85ntyh-{0}-6cfz1n2cew-6cfz1n2cew.gz" />
+    <None Include="obj\Debug\net10.0\compressed\14ipv7q33s-{0}-bqjiyaj88i-bqjiyaj88i.gz" />
+    <None Include="obj\Debug\net10.0\compressed\1fc4q00scq-{0}-khv3u5hwcm-khv3u5hwcm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\2icoy14r2l-{0}-s35ty4nyc5-s35ty4nyc5.gz" />
+    <None Include="obj\Debug\net10.0\compressed\2tikzqlmtu-{0}-ag7o75518u-ag7o75518u.gz" />
+    <None Include="obj\Debug\net10.0\compressed\30183446bm-{0}-v0zj4ognzu-v0zj4ognzu.gz" />
+    <None Include="obj\Debug\net10.0\compressed\3s58quhjhw-{0}-64sktvxtkl-64sktvxtkl.gz" />
+    <None Include="obj\Debug\net10.0\compressed\3tzsqhslk9-{0}-ub07r2b239-ub07r2b239.gz" />
+    <None Include="obj\Debug\net10.0\compressed\458su7pz90-{0}-ub07r2b239-ub07r2b239.gz" />
+    <None Include="obj\Debug\net10.0\compressed\45znfhnsdq-{0}-o1o13a6vjx-o1o13a6vjx.gz" />
+    <None Include="obj\Debug\net10.0\compressed\47012z8l2l-{0}-pj5nd1wqec-pj5nd1wqec.gz" />
+    <None Include="obj\Debug\net10.0\compressed\4vzefxwp2m-{0}-46ein0sx1k-46ein0sx1k.gz" />
+    <None Include="obj\Debug\net10.0\compressed\6lyiowf3ki-{0}-cosvhxvwiu-cosvhxvwiu.gz" />
+    <None Include="obj\Debug\net10.0\compressed\6zcp9tako3-{0}-hrwsygsryq-hrwsygsryq.gz" />
+    <None Include="obj\Debug\net10.0\compressed\7o8oyvng68-{0}-tdbxkamptv-tdbxkamptv.gz" />
+    <None Include="obj\Debug\net10.0\compressed\7qjyxxa7xj-{0}-kbrnm935zg-kbrnm935zg.gz" />
+    <None Include="obj\Debug\net10.0\compressed\827bpy7eat-{0}-mlv21k5csn-mlv21k5csn.gz" />
+    <None Include="obj\Debug\net10.0\compressed\8axix7wldr-{0}-fsbi9cje9m-fsbi9cje9m.gz" />
+    <None Include="obj\Debug\net10.0\compressed\8xykfy6qmd-{0}-r4e9w2rdcm-r4e9w2rdcm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\92nvxy0exl-{0}-jj8uyg4cgr-jj8uyg4cgr.gz" />
+    <None Include="obj\Debug\net10.0\compressed\9glsckmvxo-{0}-aexeepp0ev-aexeepp0ev.gz" />
+    <None Include="obj\Debug\net10.0\compressed\9muusbdg0a-{0}-x0q3zqp4vz-x0q3zqp4vz.gz" />
+    <None Include="obj\Debug\net10.0\compressed\a3ygkwa5zy-{0}-2z0ns9nrw6-2z0ns9nrw6.gz" />
+    <None Include="obj\Debug\net10.0\compressed\a6k61aynbn-{0}-k8d9w2qqmf-k8d9w2qqmf.gz" />
+    <None Include="obj\Debug\net10.0\compressed\atoe58hkv1-{0}-46ein0sx1k-46ein0sx1k.gz" />
+    <None Include="obj\Debug\net10.0\compressed\aw4szjj6t7-{0}-bqjiyaj88i-bqjiyaj88i.gz" />
+    <None Include="obj\Debug\net10.0\compressed\b9lhb08218-{0}-ttgo8qnofa-ttgo8qnofa.gz" />
+    <None Include="obj\Debug\net10.0\compressed\bh4v3mdph9-{0}-v0zj4ognzu-v0zj4ognzu.gz" />
+    <None Include="obj\Debug\net10.0\compressed\bww8ud00yd-{0}-ausgxo2sd3-ausgxo2sd3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\c26fmvmlxu-{0}-cehbkk8ekm-cehbkk8ekm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\cy773n4m1g-{0}-6pdc2jztkx-6pdc2jztkx.gz" />
+    <None Include="obj\Debug\net10.0\compressed\cynp17w084-{0}-c2oey78nd0-c2oey78nd0.gz" />
+    <None Include="obj\Debug\net10.0\compressed\d2j1zx239h-{0}-47otxtyo56-47otxtyo56.gz" />
+    <None Include="obj\Debug\net10.0\compressed\d5z9sfpxbi-{0}-rzd6atqjts-rzd6atqjts.gz" />
+    <None Include="obj\Debug\net10.0\compressed\e180rdorbx-{0}-lzl9nlhx6b-lzl9nlhx6b.gz" />
+    <None Include="obj\Debug\net10.0\compressed\e5ps07tcau-{0}-aexeepp0ev-aexeepp0ev.gz" />
+    <None Include="obj\Debug\net10.0\compressed\eb27mqwgz2-{0}-erw9l3u2r3-erw9l3u2r3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\edcrak57d7-{0}-k8d9w2qqmf-k8d9w2qqmf.gz" />
+    <None Include="obj\Debug\net10.0\compressed\emo65e8hyr-{0}-ausgxo2sd3-ausgxo2sd3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\eyb4fq1ysl-{0}-d7shbmvgxk-d7shbmvgxk.gz" />
+    <None Include="obj\Debug\net10.0\compressed\eyzo6wgxzy-{0}-iovd86k7lj-iovd86k7lj.gz" />
+    <None Include="obj\Debug\net10.0\compressed\h1wytucsn2-{0}-r4e9w2rdcm-r4e9w2rdcm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\h9vwtoirpy-{0}-j5mq2jizvt-j5mq2jizvt.gz" />
+    <None Include="obj\Debug\net10.0\compressed\hh8ihyobdx-{0}-d7shbmvgxk-d7shbmvgxk.gz" />
+    <None Include="obj\Debug\net10.0\compressed\hhwl7s9cjr-{0}-493y06b0oq-493y06b0oq.gz" />
+    <None Include="obj\Debug\net10.0\compressed\higufxz8op-{0}-vr1egmr9el-vr1egmr9el.gz" />
+    <None Include="obj\Debug\net10.0\compressed\hvl9n8e4y7-{0}-c2oey78nd0-c2oey78nd0.gz" />
+    <None Include="obj\Debug\net10.0\compressed\igscs4x0yk-{0}-h1s4sie4z3-h1s4sie4z3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ioadu5nzlt-{0}-cehbkk8ekm-cehbkk8ekm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ivy2s9gwh5-{0}-iovd86k7lj-iovd86k7lj.gz" />
+    <None Include="obj\Debug\net10.0\compressed\iznc766avz-{0}-nvvlpmu67g-nvvlpmu67g.gz" />
+    <None Include="obj\Debug\net10.0\compressed\j2akob7mhq-{0}-tdbxkamptv-tdbxkamptv.gz" />
+    <None Include="obj\Debug\net10.0\compressed\j3hwsq15kh-{0}-47otxtyo56-47otxtyo56.gz" />
+    <None Include="obj\Debug\net10.0\compressed\j9swiz3yzq-{0}-90yqlj465b-90yqlj465b.gz" />
+    <None Include="obj\Debug\net10.0\compressed\jrnydkppyy-{0}-06098lyss8-06098lyss8.gz" />
+    <None Include="obj\Debug\net10.0\compressed\k8b25g0zwc-{0}-b7pk76d08c-b7pk76d08c.gz" />
+    <None Include="obj\Debug\net10.0\compressed\k9yw8ejrrr-{0}-83jwlth58m-83jwlth58m.gz" />
+    <None Include="obj\Debug\net10.0\compressed\kdlbhwfpeu-{0}-2z0ns9nrw6-2z0ns9nrw6.gz" />
+    <None Include="obj\Debug\net10.0\compressed\kl7qlpfzul-{0}-jd9uben2k1-jd9uben2k1.gz" />
+    <None Include="obj\Debug\net10.0\compressed\kox961zt7l-{0}-nvvlpmu67g-nvvlpmu67g.gz" />
+    <None Include="obj\Debug\net10.0\compressed\kty8z9d97c-{0}-4v8eqarkd7-4v8eqarkd7.gz" />
+    <None Include="obj\Debug\net10.0\compressed\kvt5y5u8pg-{0}-erw9l3u2r3-erw9l3u2r3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\l186vlgaag-{0}-37tfw0ft22-37tfw0ft22.gz" />
+    <None Include="obj\Debug\net10.0\compressed\l2l7hja4dj-{0}-ft3s53vfgj-ft3s53vfgj.gz" />
+    <None Include="obj\Debug\net10.0\compressed\l404upw0wm-{0}-63fj8s7r0e-63fj8s7r0e.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ldxy2n3w6q-{0}-356vix0kms-356vix0kms.gz" />
+    <None Include="obj\Debug\net10.0\compressed\lhy4k9vm6g-{0}-x0q3zqp4vz-x0q3zqp4vz.gz" />
+    <None Include="obj\Debug\net10.0\compressed\llup6j9qyb-{0}-vr1egmr9el-vr1egmr9el.gz" />
+    <None Include="obj\Debug\net10.0\compressed\lr5hmrr0j7-{0}-493y06b0oq-493y06b0oq.gz" />
+    <None Include="obj\Debug\net10.0\compressed\m34tao7fyw-{0}-6cfz1n2cew-6cfz1n2cew.gz" />
+    <None Include="obj\Debug\net10.0\compressed\mu5up5hfl6-{0}-b7pk76d08c-b7pk76d08c.gz" />
+    <None Include="obj\Debug\net10.0\compressed\n0nu6k9fer-{0}-fvhpjtyr6v-fvhpjtyr6v.gz" />
+    <None Include="obj\Debug\net10.0\compressed\n6ihlyxexm-{0}-khv3u5hwcm-khv3u5hwcm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\nezrqnk58p-{0}-muycvpuwrr-muycvpuwrr.gz" />
+    <None Include="obj\Debug\net10.0\compressed\nlrl0f3xs3-{0}-jd9uben2k1-jd9uben2k1.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ns4583i71s-{0}-s35ty4nyc5-s35ty4nyc5.gz" />
+    <None Include="obj\Debug\net10.0\compressed\nwm3gao6f1-{0}-w7etazt2im-w7etazt2im.gz" />
+    <None Include="obj\Debug\net10.0\compressed\nz4234myi3-{0}-mrlpezrjn3-mrlpezrjn3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\o5k23vqhrk-{0}-06098lyss8-06098lyss8.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ofa40bqe71-{0}-b9sayid5wm-b9sayid5wm.gz" />
+    <None Include="obj\Debug\net10.0\compressed\oxk5o6czdw-{0}-fvhpjtyr6v-fvhpjtyr6v.gz" />
+    <None Include="obj\Debug\net10.0\compressed\p6sbnsvjtp-{0}-uq7aphk4a2-uq7aphk4a2.gz" />
+    <None Include="obj\Debug\net10.0\compressed\pogzkicjpz-{0}-0j3bgjxly4-0j3bgjxly4.gz" />
+    <None Include="obj\Debug\net10.0\compressed\q3naettu8c-{0}-4v8eqarkd7-4v8eqarkd7.gz" />
+    <None Include="obj\Debug\net10.0\compressed\q64ugob95x-{0}-dxx9fxp4il-dxx9fxp4il.gz" />
+    <None Include="obj\Debug\net10.0\compressed\qfr28sqcy1-{0}-ft3s53vfgj-ft3s53vfgj.gz" />
+    <None Include="obj\Debug\net10.0\compressed\qnjcssiwk8-{0}-fsbi9cje9m-fsbi9cje9m.gz" />
+    <None Include="obj\Debug\net10.0\compressed\rh65p086id-{0}-c2jlpeoesf-c2jlpeoesf.gz" />
+    <None Include="obj\Debug\net10.0\compressed\rj2844dnuw-{0}-ee0r1s7dh0-ee0r1s7dh0.gz" />
+    <None Include="obj\Debug\net10.0\compressed\rqet3grl1c-{0}-lcd1t2u6c8-lcd1t2u6c8.gz" />
+    <None Include="obj\Debug\net10.0\compressed\rsc7qacj1u-{0}-hrwsygsryq-hrwsygsryq.gz" />
+    <None Include="obj\Debug\net10.0\compressed\rwg7zhvhmw-{0}-notf2xhcfb-notf2xhcfb.gz" />
+    <None Include="obj\Debug\net10.0\compressed\s2kjt63cgf-{0}-0j3bgjxly4-0j3bgjxly4.gz" />
+    <None Include="obj\Debug\net10.0\compressed\s3tglgz8hr-{0}-kbrnm935zg-kbrnm935zg.gz" />
+    <None Include="obj\Debug\net10.0\compressed\sf8kf2lula-{0}-cosvhxvwiu-cosvhxvwiu.gz" />
+    <None Include="obj\Debug\net10.0\compressed\slrantukkl-{0}-0i3buxo5is-0i3buxo5is.gz" />
+    <None Include="obj\Debug\net10.0\compressed\sub5f1gwvj-{0}-pj5nd1wqec-pj5nd1wqec.gz" />
+    <None Include="obj\Debug\net10.0\compressed\t0qo7o574p-{0}-o1o13a6vjx-o1o13a6vjx.gz" />
+    <None Include="obj\Debug\net10.0\compressed\t6e3b82hrf-{0}-mrlpezrjn3-mrlpezrjn3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\tfg4e9yaqt-{0}-pk9g2wxc8p-pk9g2wxc8p.gz" />
+    <None Include="obj\Debug\net10.0\compressed\tg53r17ghy-{0}-dxx9fxp4il-dxx9fxp4il.gz" />
+    <None Include="obj\Debug\net10.0\compressed\tpip69ncm7-{0}-356vix0kms-356vix0kms.gz" />
+    <None Include="obj\Debug\net10.0\compressed\tpsq5dibur-{0}-0i3buxo5is-0i3buxo5is.gz" />
+    <None Include="obj\Debug\net10.0\compressed\tvkcbjrjrb-{0}-37tfw0ft22-37tfw0ft22.gz" />
+    <None Include="obj\Debug\net10.0\compressed\u8428c4e9i-{0}-ee0r1s7dh0-ee0r1s7dh0.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ukk40k1a68-{0}-61n19gt1b8-61n19gt1b8.gz" />
+    <None Include="obj\Debug\net10.0\compressed\uocis9wxbx-{0}-lzl9nlhx6b-lzl9nlhx6b.gz" />
+    <None Include="obj\Debug\net10.0\compressed\uz9mvqblb2-{0}-c2jlpeoesf-c2jlpeoesf.gz" />
+    <None Include="obj\Debug\net10.0\compressed\v0zgfp0y55-{0}-87fc7y1x7t-87fc7y1x7t.gz" />
+    <None Include="obj\Debug\net10.0\compressed\v41vxmatpo-{0}-kmkcnw4b7i-kmkcnw4b7i.gz" />
+    <None Include="obj\Debug\net10.0\compressed\vltxs1u3vm-{0}-xtxxf3hu2r-xtxxf3hu2r.gz" />
+    <None Include="obj\Debug\net10.0\compressed\vsrbd71spn-{0}-lcd1t2u6c8-lcd1t2u6c8.gz" />
+    <None Include="obj\Debug\net10.0\compressed\vum5h8jj82-{0}-ag7o75518u-ag7o75518u.gz" />
+    <None Include="obj\Debug\net10.0\compressed\vw9sls9bhj-{0}-jj8uyg4cgr-jj8uyg4cgr.gz" />
+    <None Include="obj\Debug\net10.0\compressed\wsldgkrn09-{0}-h1s4sie4z3-h1s4sie4z3.gz" />
+    <None Include="obj\Debug\net10.0\compressed\wugvezxc34-{0}-87fc7y1x7t-87fc7y1x7t.gz" />
+    <None Include="obj\Debug\net10.0\compressed\x7456q10v9-{0}-muycvpuwrr-muycvpuwrr.gz" />
+    <None Include="obj\Debug\net10.0\compressed\xa379ftczi-{0}-6pdc2jztkx-6pdc2jztkx.gz" />
+    <None Include="obj\Debug\net10.0\compressed\xxvtkjue6d-{0}-y7v9cxd14o-y7v9cxd14o.gz" />
+    <None Include="obj\Debug\net10.0\compressed\yepuj08c8f-{0}-j5mq2jizvt-j5mq2jizvt.gz" />
+    <None Include="obj\Debug\net10.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ym8tkpcl2i-{0}-y7v9cxd14o-y7v9cxd14o.gz" />
+    <None Include="obj\Debug\net10.0\compressed\ypthv7q62w-{0}-83jwlth58m-83jwlth58m.gz" />
+    <None Include="obj\Debug\net10.0\compressed\z408qb6q7a-{0}-pk9g2wxc8p-pk9g2wxc8p.gz" />
+    <None Include="obj\Debug\net10.0\compressed\zap00c0tb5-{0}-63fj8s7r0e-63fj8s7r0e.gz" />
+    <None Include="obj\Debug\net10.0\compressed\zo7hmvo2g8-{0}-rzd6atqjts-rzd6atqjts.gz" />
+    <None Include="obj\Debug\net10.0\compressed\zzna4nrm5w-{0}-notf2xhcfb-notf2xhcfb.gz" />
+    <None Include="obj\Debug\net10.0\NewSCG.AssemblyInfoInputs.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.assets.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.csproj.AssemblyReference.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.csproj.BuildWithSkipAnalyzers" />
+    <None Include="obj\Debug\net10.0\NewSCG.csproj.CoreCompileInputs.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.csproj.Up2Date" />
+    <None Include="obj\Debug\net10.0\NewSCG.dll" />
+    <None Include="obj\Debug\net10.0\NewSCG.GeneratedMSBuildEditorConfig.editorconfig" />
+    <None Include="obj\Debug\net10.0\NewSCG.genruntimeconfig.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.MvcApplicationPartsAssemblyInfo.cache" />
+    <None Include="obj\Debug\net10.0\NewSCG.pdb" />
+    <None Include="obj\Debug\net10.0\NewSCG.RazorAssemblyInfo.cache" />
+    <None Include="obj\Debug\net10.0\refint\NewSCG.dll" />
+    <None Include="obj\Debug\net10.0\ref\NewSCG.dll" />
+    <None Include="obj\Debug\net10.0\staticwebassets.build.json.cache" />
+    <None Include="obj\Debug\net10.0\swae.build.ex.cache" />
+    <None Include="obj\NewSCG.csproj.nuget.g.props" />
+    <None Include="obj\NewSCG.csproj.nuget.g.targets" />
+    <None Include="obj\project.nuget.cache" />
+  </ItemGroup>
+
+</Project>

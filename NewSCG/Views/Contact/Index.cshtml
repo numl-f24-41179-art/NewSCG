@@ -1,0 +1,740 @@
+﻿@model NewSCG.Models.ContactViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ══════════════════════════════════
+     CONTACT HERO
+══════════════════════════════════ -->
+<section class="contact-hero py-5 text-white">
+    <div class="container text-center py-3">
+        <span class="contact-tag mb-3
+            d-inline-block">
+            Get In Touch
+        </span>
+        <h1 class="contact-hero-title mb-3">
+            We'd Love to Hear From You
+        </h1>
+        <p class="contact-hero-sub">
+            Have questions about NewSCG? Experiencing
+            an issue? Want to collaborate?
+            We respond within 24 hours.
+        </p>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT BODY
+══════════════════════════════════ -->
+<section class="contact-body py-6">
+    <div class="container">
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="contact-success mb-4"
+                 data-aos="zoom-in">
+                <div class="contact-success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <strong>Message Sent!</strong><br />
+                    <span style="font-size:0.9rem;
+                        opacity:0.85">
+                        @TempData["SuccessMessage"]
+                    </span>
+                </div>
+            </div>
+        }
+
+        <div class="row g-5">
+
+            <!-- Left: Info Cards -->
+            <div class="col-lg-5"
+                 data-aos="fade-right">
+                <h3 class="contact-info-title mb-2">
+                    Contact Information
+                </h3>
+                <p class="contact-info-sub mb-4">
+                    Reach out through any of these
+                    channels and our team will respond
+                    promptly.
+                </p>
+
+                @{
+                    var infos = new[]
+                    {
+                        new {
+                            Icon="fa-map-marker-alt",
+                            Color="#2d8a4e",Bg="#f0faf3",
+                            Title="Our Location",
+                            Line1="Rawalpindi, Punjab",
+                            Line2="Pakistan"
+                        },
+                        new {
+                            Icon="fa-envelope",
+                            Color="#0288d1",Bg="#e1f5fe",
+                            Title="Email Us",
+                            Line1="support@newscg.com",
+                            Line2="info@newscg.com"
+                        },
+                        new {
+                            Icon="fa-phone",
+                            Color="#e65100",Bg="#fff8e1",
+                            Title="Call Us",
+                            Line1="+92 300 0000000",
+                            Line2="Mon-Sat 9AM - 6PM"
+                        },
+                        new {
+                            Icon="fa-clock",
+                            Color="#7b1fa2",Bg="#f3e5f5",
+                            Title="Response Time",
+                            Line1="Within 24 Hours",
+                            Line2="Usually much faster"
+                        }
+                    };
+                }
+
+                <div class="contact-info-list">
+                    @foreach (var info in infos)
+                    {
+                        <div class="contact-info-card">
+                            <div class="ci-icon"
+                                 style="background:
+                                @info.Bg;
+                                color:@info.Color">
+                                <i class="fas
+                                    @info.Icon">
+                                </i>
+                            </div>
+                            <div>
+                                <div class="ci-title">
+                                    @info.Title
+                                </div>
+                                <div class="ci-line">
+                                    @info.Line1
+                                </div>
+                                <div class="ci-line"
+                                     style="opacity:0.6">
+                                    @info.Line2
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Social Links -->
+                <div class="contact-socials mt-4">
+                    <p class="ci-title mb-3">
+                        Follow Us
+                    </p>
+                    @{
+                        var socials = new[]
+                        {
+                            ("fa-github","GitHub",
+                             "#0d2818"),
+                            ("fa-linkedin","LinkedIn",
+                             "#0288d1"),
+                            ("fa-twitter","Twitter",
+                             "#1da1f2"),
+                            ("fa-facebook","Facebook",
+                             "#1877f2")
+                        };
+                    }
+                    <div class="social-row">
+                        @foreach (var s in socials)
+                        {
+                            <div class="social-btn"
+                                 style="background:
+                                @s.Item3;color:#fff"
+                                 title="@s.Item2">
+                                <i class="fab
+                                    @s.Item1">
+                                </i>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="col-lg-7"
+                 data-aos="fade-left">
+                <div class="contact-form-card">
+                    <h4 class="contact-form-title mb-4">
+                        <i class="fas fa-paper-plane
+                            me-2 text-success">
+                        </i>
+                        Send Us a Message
+                    </h4>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert
+                            alert-danger
+                            rounded-3
+                            border-0 mb-4">
+                            <i class="fas
+                            fa-exclamation-circle
+                            me-2"></i>
+                            @Html.ValidationSummary(
+                                false, "",
+                                new
+                                {
+                                    @class = "mb-0"
+                                })
+                        </div>
+                    }
+
+                    <form asp-action="Index"
+                          asp-controller="Contact"
+                          method="post"
+                          id="contactForm"
+                          novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div class="row g-3">
+                            <!-- Name -->
+                            <div class="col-md-6">
+                                <div class="cf-group">
+                                    <label asp-for="Name"
+                                           class="cf-label">
+                                    </label>
+                                    <div class="cf-input-wrap">
+                                        <i class="fas
+                                            fa-user
+                                            cf-icon">
+                                        </i>
+                                        <input asp-for="Name"
+                                               class="cf-input"
+                                               placeholder="Your full name" />
+                                    </div>
+                                    <span asp-validation-for="Name"
+                                          class="cf-error">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <div class="cf-group">
+                                    <label asp-for="Email"
+                                           class="cf-label">
+                                    </label>
+                                    <div class="cf-input-wrap">
+                                        <i class="fas
+                                            fa-envelope
+                                            cf-icon">
+                                        </i>
+                                        <input asp-for="Email"
+                                               class="cf-input"
+                                               placeholder="your@email.com" />
+                                    </div>
+                                    <span asp-validation-for="Email"
+                                          class="cf-error">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Subject -->
+                            <div class="col-12">
+                                <div class="cf-group">
+                                    <label asp-for="Subject"
+                                           class="cf-label">
+                                    </label>
+                                    <div class="cf-input-wrap">
+                                        <i class="fas
+                                            fa-tag
+                                            cf-icon">
+                                        </i>
+                                        <input asp-for="Subject"
+                                               class="cf-input"
+                                               placeholder="What is this about?" />
+                                    </div>
+                                    <span asp-validation-for="Subject"
+                                          class="cf-error">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="col-12">
+                                <div class="cf-group">
+                                    <label asp-for="Message"
+                                           class="cf-label">
+                                    </label>
+                                    <textarea asp-for="Message"
+                                              class="cf-input
+                                    cf-textarea"
+                                              rows="5"
+                                              placeholder="Tell us how we can help you...">
+                                    </textarea>
+                                    <span asp-validation-for="Message"
+                                          class="cf-error">
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="col-12">
+                                <button type="submit"
+                                        class="cf-submit"
+                                        id="submitBtn">
+                                    <span id="btnText">
+                                        <i class="fas
+                                        fa-paper-plane
+                                        me-2"></i>
+                                        Send Message
+                                    </span>
+                                    <span id="btnLoading"
+                                          style="display:none">
+                                        <span class="spinner-border
+                                        spinner-border-sm
+                                        me-2"></span>
+                                        Sending...
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════ -->
+<section class="py-6" style="background:#f8fdf9">
+    <div class="container">
+        <div class="text-center mb-5"
+             data-aos="fade-up">
+            <span class="section-tag">FAQ</span>
+            <h2 class="section-title mt-2">
+                Frequently Asked Questions
+            </h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                @{
+                    var faqs = new[]
+                    {
+                        new {
+                            Q="Is NewSCG free to use?",
+                            A="Yes! NewSCG is completely free "
+                            + "for farmers. You can analyze "
+                            + "unlimited crop images and access "
+                            + "the full disease library without "
+                            + "any subscription."
+                        },
+                        new {
+                            Q="Which crops does NewSCG support?",
+                            A="NewSCG currently supports wheat, "
+                            + "rice, maize, tomato, potato, "
+                            + "cotton, apple, and grape. We are "
+                            + "continuously adding more crops "
+                            + "based on user demand."
+                        },
+                        new {
+                            Q="How accurate is the AI model?",
+                            A="Our ResNet18 model trained on the "
+                            + "PlantVillage dataset achieves 95%+ "
+                            + "accuracy. For best results, upload "
+                            + "clear, well-lit images of the "
+                            + "affected plant parts."
+                        },
+                        new {
+                            Q="Does the app work on mobile?",
+                            A="Absolutely! NewSCG is fully "
+                            + "responsive and works on any device "
+                            + "— smartphone, tablet, or desktop. "
+                            + "Take a photo in the field and "
+                            + "get results instantly."
+                        },
+                        new {
+                            Q="Is my farm data kept private?",
+                            A="Yes. Your uploaded images and "
+                            + "analysis reports are only visible "
+                            + "to you when logged in. We do not "
+                            + "share or sell any user data to "
+                            + "third parties."
+                        }
+                    };
+
+                    int faqIdx = 0;
+                }
+
+                <div class="accordion faq-accordion"
+                     id="faqAccordion">
+                    @foreach (var faq in faqs)
+                    {
+                        <div class="faq-item"
+                             data-aos="fade-up"
+                             data-aos-delay="@(faqIdx * 100)">
+                            <button class="faq-question"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faq@(faqIdx)"
+                                    aria-expanded="@(faqIdx == 0
+                                                                           ? "true"
+                                                                           : "false")">
+                                <span>@faq.Q</span>
+                                <i class="fas fa-chevron-down
+                                faq-arrow"></i>
+                            </button>
+                            <div class="collapse
+                                @(faqIdx == 0
+                                   ? "show" : "")"
+                                 id="faq@(faqIdx)">
+                                <div class="faq-answer">
+                                    @faq.A
+                                </div>
+                            </div>
+                        </div>
+
+                        faqIdx++;
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+                "_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById('contactForm')
+            .addEventListener('submit', function (e) {
+                if (this.checkValidity()) {
+                    document.getElementById('btnText')
+                        .style.display = 'none';
+                    document.getElementById('btnLoading')
+                        .style.display = 'inline-flex';
+                    document.getElementById('submitBtn')
+                        .disabled = true;
+                }
+            });
+    </script>
+    <style>
+        .py-6 {
+            padding-top: 5rem;
+            padding-bottom: 5rem
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: rgba(76,175,80,0.1);
+            color: #2d8a4e;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0d2818;
+            letter-spacing: -0.02em
+        }
+
+        .contact-hero {
+            background: linear-gradient( 135deg,#0d2818,#1a4731,#2d8a4e);
+            padding-top: 3rem;
+            padding-bottom: 3rem
+        }
+
+        .contact-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase
+        }
+
+        .contact-hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em
+        }
+
+        .contact-hero-sub {
+            opacity: 0.75;
+            font-size: 1.05rem;
+            max-width: 580px;
+            margin: 0 auto
+        }
+
+        .contact-success {
+            background: rgba(76,175,80,0.1);
+            border: 1px solid rgba(76,175,80,0.25);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            color: #2d8a4e
+        }
+
+        .contact-success-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0
+        }
+
+        .contact-body {
+            background: #fff
+        }
+
+        .contact-info-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0d2818
+        }
+
+        .contact-info-sub {
+            color: #5a7a62;
+            font-size: 0.95rem
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem
+        }
+
+        .contact-info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 1.25rem;
+            border-radius: 14px;
+            background: #f8fdf9;
+            border: 1px solid rgba(76,175,80,0.1);
+            transition: transform 0.2s
+        }
+
+            .contact-info-card:hover {
+                transform: translateX(4px)
+            }
+
+        .ci-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0
+        }
+
+        .ci-title {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: #0d2818;
+            margin-bottom: 2px
+        }
+
+        .ci-line {
+            font-size: 0.82rem;
+            color: #5a7a62
+        }
+
+        .contact-socials .social-row {
+            display: flex;
+            gap: 10px
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem
+        }
+
+            .social-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 16px rgba(0,0,0,0.2)
+            }
+
+        .contact-form-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 40px rgba(13,40,24,0.08);
+            border: 1px solid rgba(76,175,80,0.1)
+        }
+
+        .contact-form-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0d2818
+        }
+
+        .cf-group {
+            margin-bottom: 0
+        }
+
+        .cf-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #0d2818;
+            margin-bottom: 6px;
+            display: block
+        }
+
+        .cf-input-wrap {
+            position: relative
+        }
+
+        .cf-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #5a7a62;
+            font-size: 0.85rem;
+            pointer-events: none
+        }
+
+        .cf-input {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            border: 1.5px solid rgba(45,138,78,0.2);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: #0d2818;
+            background: #fff;
+            transition: all 0.2s;
+            outline: none
+        }
+
+            .cf-input:focus {
+                border-color: #4caf50;
+                box-shadow: 0 0 0 3px rgba(76,175,80,0.1)
+            }
+
+        .cf-textarea {
+            padding: 12px 14px !important;
+            resize: vertical;
+            min-height: 120px
+        }
+
+            .cf-textarea + .cf-icon {
+                top: 14px;
+                transform: none
+            }
+
+        .cf-error {
+            color: #e53935;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            display: block
+        }
+
+        .cf-submit {
+            width: 100%;
+            padding: 14px 32px;
+            border-radius: 12px;
+            background: linear-gradient( 135deg,#2d8a4e,#4caf50);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(45,138,78,0.3)
+        }
+
+            .cf-submit:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(45,138,78,0.4)
+            }
+
+        .faq-item {
+            margin-bottom: 12px
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: #fff;
+            border: 1.5px solid rgba(76,175,80,0.15);
+            border-radius: 12px;
+            padding: 1.1rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0d2818;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.2s
+        }
+
+            .faq-question:hover {
+                border-color: #4caf50;
+                background: #f0faf3
+            }
+
+        .faq-arrow {
+            font-size: 0.8rem;
+            color: #2d8a4e;
+            transition: transform 0.3s;
+            flex-shrink: 0
+        }
+
+        .faq-question[aria-expanded="true"] {
+            background: #f0faf3;
+            border-color: #4caf50;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0
+        }
+
+            .faq-question[aria-expanded="true"] .faq-arrow {
+                transform: rotate(180deg)
+            }
+
+        .faq-answer {
+            padding: 1.1rem 1.25rem;
+            background: #f0faf3;
+            border: 1.5px solid #4caf50;
+            border-top: none;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            color: #5a7a62;
+            font-size: 0.9rem;
+            line-height: 1.8
+        }
+
+        @@media(max-width:768px) {
+            .contact-hero-title {
+                font-size: 1.8rem
+            }
+
+            .contact-form-card {
+                padding: 1.75rem
+            }
+        }
+    </style>
+}

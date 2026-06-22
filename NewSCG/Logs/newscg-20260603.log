@@ -1,0 +1,20 @@
+2026-06-03 10:03:31 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-06-03 10:03:38 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-06-03 10:03:39 [INF] No migrations were applied. The database is already up to date.
+2026-06-03 10:03:40 [INF] Database migration and seeding completed.
+2026-06-03 10:03:41 [INF] NewSCG application started successfully.
+2026-06-03 10:03:41 [INF] Now listening on: https://localhost:7246
+2026-06-03 10:03:41 [INF] Now listening on: http://localhost:5297
+2026-06-03 10:03:41 [INF] Application started. Press Ctrl+C to shut down.
+2026-06-03 10:03:41 [INF] Hosting environment: Development
+2026-06-03 10:03:41 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-06-03 10:03:46 [INF] HTTP GET / responded 200 in 890.8453 ms
+2026-06-03 10:04:03 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-06-03 10:04:03 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1262.3826 ms
+2026-06-03 10:04:04 [INF] HTTP GET /Crop/UploadIssue responded 200 in 51.0756 ms
+2026-06-03 10:04:33 [INF] Starting crop disease analysis. User: Guest
+2026-06-03 10:04:34 [INF] Inference complete. Label: wheat_yellow_rust | Confidence: 12.70 % | Threshold met: false
+2026-06-03 10:04:34 [INF] Raw prediction → Label: wheat_yellow_rust | Confidence: 12.70 %
+2026-06-03 10:04:34 [WRN] Prediction rejected — confidence 12.7 % below threshold 70.0 %
+2026-06-03 10:04:34 [INF] HTTP POST /Crop/UploadIssue responded 200 in 1651.9891 ms
+2026-06-03 10:04:34 [INF] HTTP GET /Crop/UploadIssue responded 200 in 31.3250 ms

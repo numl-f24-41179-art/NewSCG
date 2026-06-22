@@ -1,0 +1,105 @@
+﻿/* ═══════════════════════════════════════════════════════════
+   NewSCG — Responsive Styles
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Large screens (≥992px) ────────────────────────────────── */
+@media (min-width: 992px) {
+    .hero-section {
+        min-height: 88vh;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ── Medium screens (768px–991px) ──────────────────────────── */
+@media (max-width: 991px) {
+    .hero-section {
+        min-height: auto;
+        padding: 3rem 0;
+    }
+
+    .navbar-collapse {
+        padding: 1rem 0;
+        border-top: 1px solid rgba(0,0,0,0.06);
+        margin-top: 0.5rem;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 2px;
+    }
+
+    .navbar-nav .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: 4px;
+    }
+}
+
+/* ── Small screens (≤767px) ────────────────────────────────── */
+@media (max-width: 767px) {
+    h1.display-4 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem !important;
+    }
+
+    .hero-section {
+        padding: 2rem 0;
+        text-align: center;
+    }
+
+    .d-flex.gap-3 {
+        flex-direction: column;
+    }
+
+    .upload-dropzone {
+        min-height: 160px;
+    }
+
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+
+    .card-body.p-md-5 {
+        padding: 1.5rem !important;
+    }
+
+    footer .row > div {
+        text-align: center;
+    }
+
+    footer .d-flex.gap-2 {
+        justify-content: center;
+    }
+}
+
+/* ── Extra small (≤575px) ───────────────────────────────────── */
+@media (max-width: 575px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .btn-lg {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    .display-6 {
+        font-size: 1.5rem;
+    }
+
+    .step-icon {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}

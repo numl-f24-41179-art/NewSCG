@@ -1,0 +1,204 @@
+﻿@model NewSCG.ViewModels.Admin.DiseaseFormViewModel
+@{
+    ViewData["Title"] = Model.IsEdit ? "Edit Disease" : "Add Disease";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="py-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <!-- Header -->
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <a asp-action="ManageDiseases"
+                       class="btn btn-sm btn-outline-secondary rounded-3">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <h4 class="fw-bold mb-0">
+                        @(Model.IsEdit ? "Edit Disease" : "Add New Disease")
+                    </h4>
+                </div>
+
+                <!-- Form Card -->
+                <div class="card border-0 rounded-4 shadow-sm">
+                    <div class="card-body p-4 p-md-5">
+
+                        <form asp-action="@(Model.IsEdit
+                                                                ? "EditDisease" : "CreateDisease")"
+                              method="post"
+                              enctype="multipart/form-data"
+                              novalidate>
+
+                            @Html.AntiForgeryToken()
+
+                            @if (Model.IsEdit)
+                            {
+                                <input type="hidden" asp-for="Id" />
+                            }
+
+                            <!-- Validation Summary -->
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert alert-danger
+                                    rounded-3 border-0">
+                                    @Html.ValidationSummary(false, "",
+                                        new { @class = "mb-0" })
+                                </div>
+                            }
+
+                            <div class="row g-3">
+
+                                <!-- Disease Name -->
+                                <div class="col-md-6">
+                                    <label asp-for="Name"
+                                           class="form-label fw-semibold">
+                                    </label>
+                                    <input asp-for="Name"
+                                           class="form-control"
+                                           placeholder="e.g. Wheat Leaf Rust" />
+                                    <span asp-validation-for="Name"
+                                          class="text-danger small"></span>
+                                </div>
+
+                                <!-- Scientific Name -->
+                                <div class="col-md-6">
+                                    <label asp-for="ScientificName"
+                                           class="form-label fw-semibold">
+                                    </label>
+                                    <input asp-for="ScientificName"
+                                           class="form-control"
+                                           placeholder="e.g. Puccinia triticina" />
+                                </div>
+
+                                <!-- AI Model Label -->
+                                <div class="col-md-6">
+                                    <label asp-for="ModelLabel"
+                                           class="form-label fw-semibold">
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-robot
+                                            text-muted small"></i>
+                                        </span>
+                                        <input asp-for="ModelLabel"
+                                               class="form-control"
+                                               placeholder="e.g. wheat_leaf_rust" />
+                                    </div>
+                                    <small class="text-muted">
+                                        Must exactly match the key in
+                                        <code>labels.json</code>
+                                    </small>
+                                    <span asp-validation-for="ModelLabel"
+                                          class="text-danger small d-block">
+                                    </span>
+                                </div>
+
+                                <!-- Severity -->
+                                <div class="col-md-6">
+                                    <label asp-for="Severity"
+                                           class="form-label fw-semibold">
+                                    </label>
+                                    <select asp-for="Severity"
+                                            class="form-select">
+                                        <option value="">
+                                            -- Select Severity --
+                                        </option>
+                                        @foreach (var sev in Model.SeverityOptions)
+                                        {
+                                            <option value="@sev">@sev</option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-12">
+                                    <label asp-for="Description"
+                                           class="form-label fw-semibold">
+                                    </label>
+                                    <textarea asp-for="Description"
+                                              class="form-control"
+                                              rows="3"
+                                              placeholder="Describe the disease, how it spreads, and its impact...">
+                                    </textarea>
+                                </div>
+
+                                <!-- Image Upload -->
+                                <div class="col-12">
+                                    <label asp-for="ImageFile"
+                                           class="form-label fw-semibold">
+                                    </label>
+
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        Model.ExistingImagePath))
+                                    {
+                                        <div class="mb-2 d-flex
+                                            align-items-center gap-3">
+                                            <img src="@Model.ExistingImagePath"
+                                                 class="rounded-3"
+                                                 style="height:70px;
+                                            object-fit:cover;" />
+                                            <small class="text-muted">
+                                                Current image —
+                                                upload a new one to replace it
+                                            </small>
+                                        </div>
+                                    }
+
+                                    <input asp-for="ImageFile"
+                                           type="file"
+                                           class="form-control"
+                                           accept="image/*" />
+                                    <small class="text-muted">
+                                        JPG, PNG, WEBP — Max 10MB
+                                    </small>
+                                </div>
+
+                                <!-- Active Toggle -->
+                                <div class="col-12">
+                                    <div class="form-check form-switch">
+                                        <input asp-for="IsActive"
+                                               class="form-check-input"
+                                               type="checkbox"
+                                               role="switch" />
+                                        <label asp-for="IsActive"
+                                               class="form-check-label
+                                            fw-semibold">
+                                            Active
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">
+                                        Inactive diseases won't appear
+                                        in the public disease library.
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <!-- Submit Buttons -->
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="submit"
+                                        class="btn btn-danger rounded-3 px-4">
+                                    <i class="fas fa-save me-2"></i>
+                                    @(Model.IsEdit ? "Update" : "Create")
+                                </button>
+                                <a asp-action="ManageDiseases"
+                                   class="btn btn-outline-secondary rounded-3">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

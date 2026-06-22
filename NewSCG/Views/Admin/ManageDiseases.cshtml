@@ -1,0 +1,181 @@
+﻿@model NewSCG.ViewModels.Admin.ManageDiseasesViewModel
+@{
+    ViewData["Title"] = "Manage Diseases";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="py-4">
+    <div class="container-fluid px-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between
+            align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">
+                    <i class="fas fa-bacteria text-danger me-2"></i>
+                    Manage Diseases
+                </h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 small">
+                        <li class="breadcrumb-item">
+                            <a asp-action="Dashboard">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            Diseases
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <a asp-action="CreateDisease"
+               class="btn btn-danger rounded-3">
+                <i class="fas fa-plus me-2"></i>Add Disease
+            </a>
+        </div>
+
+        <!-- Alerts -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible
+                fade show rounded-3 border-0">
+                <i class="fas fa-check-circle me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- Search -->
+        <div class="card border-0 rounded-4 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <form asp-action="ManageDiseases"
+                      method="get" class="d-flex gap-2">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" name="search"
+                               value="@Model.SearchTerm"
+                               class="form-control border-start-0"
+                               placeholder="Search by name or AI label..." />
+                    </div>
+                    <button type="submit"
+                            class="btn btn-danger rounded-3 px-4">
+                        Search
+                    </button>
+                    @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+                    {
+                        <a asp-action="ManageDiseases"
+                           class="btn btn-outline-secondary rounded-3">
+                            Clear
+                        </a>
+                    }
+                </form>
+            </div>
+        </div>
+
+        <!-- Diseases Table -->
+        <div class="card border-0 rounded-4 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover
+                        align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Disease Name</th>
+                                <th>AI Label</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Diseases.Any())
+                            {
+                                <tr>
+                                    <td colspan="5"
+                                        class="text-center
+                                        text-muted py-5">
+                                        No diseases found.
+                                    </td>
+                                </tr>
+                            }
+                            @foreach (var d in Model.Diseases)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="fw-semibold">
+                                            @d.Name
+                                        </div>
+                                        @if (!string.IsNullOrWhiteSpace(
+                                            d.ScientificName))
+                                        {
+                                            <small class="text-muted
+                                                fst-italic">
+                                                @d.ScientificName
+                                            </small>
+                                        }
+                                    </td>
+                                    <td>
+                                        <code class="small
+                                            text-danger">
+                                            @d.ModelLabel
+                                        </code>
+                                    </td>
+                                    <td>
+                                        <span class="badge @(d.Severity switch
+                                              {
+                                                  "Critical" => "bg-danger",
+                                                  "High" => "bg-warning text-dark",
+                                                  "Medium" => "bg-info text-dark",
+                                                  "Low" => "bg-secondary",
+                                                  _ => "bg-success"
+                                              })">
+                                            @(d.Severity ?? "None")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge @(d.IsActive
+                                                                                          ? "bg-success"
+                                                                                          : "bg-secondary")">
+                                            @(d.IsActive
+                                                ? "Active"
+                                                : "Inactive")
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex gap-1
+                                            justify-content-end">
+                                            <a asp-action="EditDisease"
+                                               asp-route-id="@d.Id"
+                                               class="btn btn-sm
+                                                btn-outline-primary
+                                                rounded-2">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form asp-action="DeleteDisease"
+                                                  method="post"
+                                                  onsubmit="return confirm(
+                                                'Delete @d.Name?')">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@d.Id" />
+                                                <button type="submit"
+                                                        class="btn btn-sm
+                                                    btn-outline-danger
+                                                    rounded-2">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,8 @@
+﻿@model NewSCG.ViewModels.Admin.TreatmentFormViewModel
+@{
+    ViewData["Title"] = "Edit Treatment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync(
+    "~/Views/Admin/CreateTreatment.cshtml", Model)

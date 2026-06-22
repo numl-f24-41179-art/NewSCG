@@ -1,0 +1,697 @@
+2026-05-18 09:44:09 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 09:44:14 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 09:44:15 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 09:44:16 [INF] Database migration and seeding completed.
+2026-05-18 09:44:16 [INF] NewSCG application started successfully.
+2026-05-18 09:44:17 [INF] Now listening on: https://localhost:7246
+2026-05-18 09:44:17 [INF] Now listening on: http://localhost:5297
+2026-05-18 09:44:17 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 09:44:17 [INF] Hosting environment: Development
+2026-05-18 09:44:17 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 09:44:20 [INF] HTTP GET / responded 200 in 994.2841 ms
+2026-05-18 09:44:59 [INF] HTTP GET /Account/Login responded 200 in 273.3868 ms
+2026-05-18 09:45:02 [INF] HTTP GET /Account/Register responded 200 in 107.1627 ms
+2026-05-18 09:45:04 [INF] HTTP GET /Account/Login responded 200 in 8.6254 ms
+2026-05-18 09:47:14 [INF] User logged in: finetechgadgets1@gmail.com at "2026-05-18T04:47:14.5057808Z"
+2026-05-18 09:47:14 [INF] HTTP POST /Account/Login responded 302 in 791.2832 ms
+2026-05-18 09:47:14 [INF] HTTP GET / responded 200 in 164.0106 ms
+2026-05-18 09:47:19 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 09:47:19 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1330.9880 ms
+2026-05-18 09:47:19 [INF] HTTP GET /Crop/UploadIssue responded 200 in 34.4373 ms
+2026-05-18 09:47:44 [INF] Starting crop disease analysis. User: finetechgadgets1@gmail.com
+2026-05-18 09:47:44 [INF] Running ONNX pipeline for: /uploads/crops/e4dcffe122f54369ba95860cc1812daa.png
+2026-05-18 09:47:45 [INF] Inference complete. Label: wheat_yellow_rust | Confidence: 92.95 % | Threshold met: true
+2026-05-18 09:47:45 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 09:47:46 [INF] Report saved. ID: 9 | Label: wheat_yellow_rust | Confidence: 92.95 %
+2026-05-18 09:47:46 [INF] HTTP POST /Crop/UploadIssue responded 302 in 1958.1559 ms
+2026-05-18 09:47:46 [INF] HTTP GET /Crop/Result/9 responded 200 in 127.2027 ms
+2026-05-18 09:47:57 [INF] HTTP GET /Crop/UploadIssue responded 200 in 26.6596 ms
+2026-05-18 09:47:57 [INF] HTTP GET /Crop/UploadIssue responded 200 in 11.6836 ms
+2026-05-18 09:47:58 [INF] HTTP GET / responded 200 in 40.8506 ms
+2026-05-18 09:48:02 [INF] HTTP GET /Crop/UploadIssue responded 200 in 49.6898 ms
+2026-05-18 09:48:02 [INF] HTTP GET /Crop/UploadIssue responded 200 in 38.3224 ms
+2026-05-18 09:49:09 [INF] HTTP GET / responded 200 in 59.6584 ms
+2026-05-18 09:49:12 [INF] HTTP GET /Crop/UploadIssue responded 200 in 25.9104 ms
+2026-05-18 09:49:13 [INF] HTTP GET /Crop/UploadIssue responded 200 in 49.5657 ms
+2026-05-18 09:49:53 [INF] Starting crop disease analysis. User: finetechgadgets1@gmail.com
+2026-05-18 09:49:53 [INF] Running ONNX pipeline for: /uploads/crops/97a06272922f4695a2abb7c82a18077b.png
+2026-05-18 09:49:53 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 87.02 % | Threshold met: true
+2026-05-18 09:49:53 [INF] Report saved. ID: 10 | Label: tomato_septoria_spot | Confidence: 87.02 %
+2026-05-18 09:49:53 [INF] HTTP POST /Crop/UploadIssue responded 302 in 323.2969 ms
+2026-05-18 09:49:53 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 09:49:53 [INF] HTTP GET /Crop/Result/10 responded 200 in 225.6114 ms
+2026-05-18 09:50:05 [INF] HTTP GET /Disease/Details/20 responded 200 in 83.4329 ms
+2026-05-18 09:50:09 [INF] HTTP GET /Crop/Result/10 responded 200 in 22.8090 ms
+2026-05-18 09:50:14 [INF] HTTP GET /Crop/UploadIssue responded 200 in 28.9643 ms
+2026-05-18 09:50:14 [INF] HTTP GET /Crop/UploadIssue responded 200 in 11.7624 ms
+2026-05-18 09:51:54 [INF] Starting crop disease analysis. User: finetechgadgets1@gmail.com
+2026-05-18 09:51:54 [INF] Running ONNX pipeline for: /uploads/crops/10bb0a74ae104d4d85402d1702fb5a6d.png
+2026-05-18 09:51:54 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 91.69 % | Threshold met: true
+2026-05-18 09:51:54 [INF] Report saved. ID: 11 | Label: tomato_septoria_spot | Confidence: 91.69 %
+2026-05-18 09:51:54 [INF] HTTP POST /Crop/UploadIssue responded 302 in 218.6458 ms
+2026-05-18 09:51:54 [INF] HTTP GET /Crop/Result/11 responded 200 in 38.0940 ms
+2026-05-18 09:52:04 [INF] HTTP GET /Crop/UploadIssue responded 200 in 11.7999 ms
+2026-05-18 09:52:04 [INF] HTTP GET /Crop/UploadIssue responded 200 in 11.6036 ms
+2026-05-18 09:53:31 [INF] HTTP GET /Crop/UploadIssue responded 200 in 30.8451 ms
+2026-05-18 09:53:31 [INF] HTTP GET /Crop/UploadIssue responded 200 in 12.5894 ms
+2026-05-18 09:53:40 [INF] HTTP GET / responded 200 in 39.2512 ms
+2026-05-18 09:54:08 [INF] HTTP GET /Crop/UploadIssue responded 200 in 20.8693 ms
+2026-05-18 09:54:09 [INF] HTTP GET /Crop/UploadIssue responded 200 in 45.4287 ms
+2026-05-18 09:54:26 [INF] HTTP GET /Services/SoilImprovement responded 200 in 37.0756 ms
+2026-05-18 09:54:49 [INF] HTTP GET /Disease responded 200 in 120.1566 ms
+2026-05-18 09:55:40 [INF] HTTP GET /Crop/Search responded 200 in 75.6205 ms
+2026-05-18 09:55:43 [INF] HTTP GET /Disease responded 200 in 17.2542 ms
+2026-05-18 09:55:45 [INF] HTTP GET /Crop/Search responded 200 in 14.3147 ms
+2026-05-18 09:56:06 [INF] HTTP GET /Projects responded 200 in 48.5045 ms
+2026-05-18 09:56:40 [INF] HTTP GET /About responded 200 in 56.3002 ms
+2026-05-18 09:56:42 [INF] HTTP GET /Contact responded 200 in 97.6213 ms
+2026-05-18 09:56:47 [INF] HTTP GET /Report/History responded 200 in 331.2917 ms
+2026-05-18 10:00:40 [INF] HTTP GET /Crop/UploadIssue responded 200 in 210.8304 ms
+2026-05-18 10:00:40 [INF] HTTP GET /Crop/UploadIssue responded 200 in 58.9244 ms
+2026-05-18 10:01:52 [INF] Starting crop disease analysis. User: finetechgadgets1@gmail.com
+2026-05-18 10:01:52 [INF] Running ONNX pipeline for: /uploads/crops/3fe7200fbb9649be89edd8a5b3ac7d6f.png
+2026-05-18 10:01:52 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 93.17 % | Threshold met: true
+2026-05-18 10:01:52 [INF] Report saved. ID: 12 | Label: tomato_septoria_spot | Confidence: 93.17 %
+2026-05-18 10:01:52 [INF] HTTP POST /Crop/UploadIssue responded 302 in 163.0378 ms
+2026-05-18 10:01:52 [INF] HTTP GET /Crop/Result/12 responded 200 in 32.1814 ms
+2026-05-18 10:07:49 [INF] HTTP GET /Disease/Details/20 responded 200 in 173.8520 ms
+2026-05-18 10:23:52 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 10:23:57 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 10:23:57 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 10:23:58 [INF] Database migration and seeding completed.
+2026-05-18 10:23:59 [INF] NewSCG application started successfully.
+2026-05-18 10:23:59 [INF] Now listening on: https://localhost:7246
+2026-05-18 10:23:59 [INF] Now listening on: http://localhost:5297
+2026-05-18 10:23:59 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 10:23:59 [INF] Hosting environment: Development
+2026-05-18 10:23:59 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 10:24:03 [INF] HTTP GET / responded 200 in 1482.5274 ms
+2026-05-18 10:24:23 [INF] HTTP GET /Disease responded 200 in 386.8018 ms
+2026-05-18 10:24:29 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 10:24:29 [INF] HTTP GET /Crop/Search responded 200 in 1382.0275 ms
+2026-05-18 10:24:30 [INF] HTTP GET /Projects responded 200 in 36.6029 ms
+2026-05-18 11:11:20 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 11:11:21 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 11:11:21 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 11:11:22 [INF] Database migration and seeding completed.
+2026-05-18 11:11:22 [INF] NewSCG application started successfully.
+2026-05-18 11:11:23 [INF] Now listening on: https://localhost:7246
+2026-05-18 11:11:23 [INF] Now listening on: http://localhost:5297
+2026-05-18 11:11:23 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 11:11:23 [INF] Hosting environment: Development
+2026-05-18 11:11:23 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 11:11:25 [INF] HTTP GET / responded 200 in 787.4827 ms
+2026-05-18 11:11:32 [INF] User logged out: finetechgadgets1@gmail.com at "2026-05-18T06:11:32.7258354Z"
+2026-05-18 11:11:32 [INF] HTTP POST /Account/Logout responded 302 in 55.3229 ms
+2026-05-18 11:11:32 [INF] HTTP GET / responded 200 in 86.2326 ms
+2026-05-18 11:11:35 [INF] HTTP GET /Account/Login responded 200 in 282.0633 ms
+2026-05-18 11:11:48 [INF] User logged in: admin@newscg.com at "2026-05-18T06:11:48.7378242Z"
+2026-05-18 11:11:48 [INF] HTTP POST /Account/Login responded 302 in 148.2283 ms
+2026-05-18 11:11:48 [INF] HTTP GET / responded 200 in 18.8994 ms
+2026-05-18 11:12:21 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 11:12:21 [INF] HTTP GET /Crop/UploadIssue responded 200 in 825.6324 ms
+2026-05-18 11:12:21 [INF] HTTP GET /Crop/UploadIssue responded 200 in 14.4828 ms
+2026-05-18 11:12:32 [INF] HTTP GET / responded 200 in 13.1306 ms
+2026-05-18 11:12:43 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 2.5461 ms
+2026-05-18 11:12:48 [INF] HTTP GET /Crop/UploadIssue responded 200 in 16.1948 ms
+2026-05-18 11:12:48 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 3.0496 ms
+2026-05-18 11:12:48 [INF] HTTP GET /Crop/UploadIssue responded 200 in 8.6405 ms
+2026-05-18 11:12:52 [INF] HTTP GET / responded 200 in 12.1799 ms
+2026-05-18 11:13:09 [INF] HTTP GET /Services/FarmManagement responded 200 in 21.0471 ms
+2026-05-18 11:13:16 [INF] HTTP GET /Services/IrrigationSystems responded 200 in 20.6261 ms
+2026-05-18 11:13:20 [INF] HTTP GET /Admin/Dashboard responded 200 in 402.4087 ms
+2026-05-18 11:13:27 [INF] HTTP GET /Admin/ManageReports responded 200 in 86.0612 ms
+2026-05-18 11:13:30 [INF] HTTP GET /Admin/Dashboard responded 200 in 24.7367 ms
+2026-05-18 11:13:33 [INF] HTTP GET /Admin/ManageCrops responded 200 in 43.0378 ms
+2026-05-18 11:13:47 [INF] HTTP GET /Admin/Dashboard responded 200 in 13.1813 ms
+2026-05-18 11:14:12 [INF] HTTP GET /Admin/ManageCrops responded 200 in 12.8328 ms
+2026-05-18 11:14:15 [INF] HTTP GET /Admin/Dashboard responded 200 in 34.6152 ms
+2026-05-18 11:14:16 [INF] HTTP GET /Admin/ManageCrops responded 200 in 7.1629 ms
+2026-05-18 11:14:51 [INF] HTTP GET / responded 200 in 14.1062 ms
+2026-05-18 11:15:21 [INF] HTTP GET /Crop/UploadIssue responded 200 in 13.1849 ms
+2026-05-18 11:15:21 [INF] HTTP GET /Crop/UploadIssue responded 200 in 30.3854 ms
+2026-05-18 11:36:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 11:36:01 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 11:36:01 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 11:36:02 [INF] Database migration and seeding completed.
+2026-05-18 11:36:02 [INF] NewSCG application started successfully.
+2026-05-18 11:36:02 [INF] Now listening on: https://localhost:7246
+2026-05-18 11:36:02 [INF] Now listening on: http://localhost:5297
+2026-05-18 11:36:02 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 11:36:02 [INF] Hosting environment: Development
+2026-05-18 11:36:02 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 11:36:04 [INF] HTTP GET / responded 200 in 433.6959 ms
+2026-05-18 11:36:27 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 11:36:27 [INF] HTTP GET /Crop/UploadIssue responded 200 in 935.8729 ms
+2026-05-18 11:36:27 [INF] HTTP GET /Crop/UploadIssue responded 200 in 30.0576 ms
+2026-05-18 11:36:38 [INF] HTTP GET / responded 200 in 13.5882 ms
+2026-05-18 11:37:06 [INF] HTTP GET /Account/Register responded 302 in 16.6787 ms
+2026-05-18 11:37:06 [INF] HTTP GET /Report%2FHistory responded 404 in 1.4527 ms
+2026-05-18 11:37:10 [INF] HTTP GET / responded 200 in 23.5307 ms
+2026-05-18 11:37:12 [INF] HTTP GET /Account/Register responded 302 in 3.0679 ms
+2026-05-18 11:37:12 [INF] HTTP GET /Report%2FHistory responded 404 in 0.6675 ms
+2026-05-18 11:37:24 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 11:37:25 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 11:37:25 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 11:37:25 [INF] Database migration and seeding completed.
+2026-05-18 11:37:25 [INF] NewSCG application started successfully.
+2026-05-18 11:37:26 [INF] Now listening on: https://localhost:7246
+2026-05-18 11:37:26 [INF] Now listening on: http://localhost:5297
+2026-05-18 11:37:26 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 11:37:26 [INF] Hosting environment: Development
+2026-05-18 11:37:26 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 11:37:27 [INF] HTTP GET / responded 200 in 426.4729 ms
+2026-05-18 11:37:40 [INF] User logged out: admin@newscg.com at "2026-05-18T06:37:40.6546357Z"
+2026-05-18 11:37:40 [INF] HTTP POST /Account/Logout responded 302 in 39.6833 ms
+2026-05-18 11:37:40 [INF] HTTP GET / responded 200 in 85.5718 ms
+2026-05-18 11:37:48 [INF] HTTP GET /Account/Register responded 200 in 83.7929 ms
+2026-05-18 11:37:52 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 11:37:52 [INF] HTTP GET /Crop/UploadIssue responded 200 in 347.4448 ms
+2026-05-18 11:37:52 [INF] HTTP GET /Crop/UploadIssue responded 200 in 7.1617 ms
+2026-05-18 11:37:58 [INF] HTTP GET /Account/Login responded 200 in 22.5736 ms
+2026-05-18 11:39:02 [INF] HTTP GET /Projects responded 200 in 19.9739 ms
+2026-05-18 11:39:05 [INF] HTTP GET /Crop/Search responded 200 in 30.4116 ms
+2026-05-18 11:39:08 [INF] HTTP GET /Disease responded 200 in 40.4399 ms
+2026-05-18 11:39:18 [INF] HTTP GET /Services/IrrigationSystems responded 200 in 17.7880 ms
+2026-05-18 11:39:21 [INF] HTTP GET / responded 200 in 10.0651 ms
+2026-05-18 11:39:22 [INF] HTTP GET / responded 200 in 5.9003 ms
+2026-05-18 11:39:23 [INF] HTTP GET / responded 200 in 4.6265 ms
+2026-05-18 12:05:14 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 12:05:15 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 12:05:15 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 12:05:16 [INF] Database migration and seeding completed.
+2026-05-18 12:05:16 [INF] NewSCG application started successfully.
+2026-05-18 12:05:16 [INF] Now listening on: https://localhost:7246
+2026-05-18 12:05:16 [INF] Now listening on: http://localhost:5297
+2026-05-18 12:05:16 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 12:05:16 [INF] Hosting environment: Development
+2026-05-18 12:05:16 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 12:05:17 [INF] HTTP GET / responded 200 in 383.6322 ms
+2026-05-18 12:11:49 [INF] HTTP GET /Account/Login responded 200 in 103.6051 ms
+2026-05-18 12:27:29 [INF] HTTP GET /About responded 200 in 29.6785 ms
+2026-05-18 12:27:36 [INF] HTTP GET /Contact responded 200 in 48.1967 ms
+2026-05-18 12:27:53 [INF] HTTP GET /About responded 200 in 3.0398 ms
+2026-05-18 12:27:58 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 12:27:58 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1893.6972 ms
+2026-05-18 12:27:58 [INF] HTTP GET /Crop/UploadIssue responded 200 in 14.8412 ms
+2026-05-18 12:28:04 [INF] HTTP GET /Projects responded 200 in 15.4851 ms
+2026-05-18 12:28:09 [INF] HTTP GET /Contact responded 200 in 2.9872 ms
+2026-05-18 12:28:12 [INF] HTTP GET /About responded 200 in 2.4204 ms
+2026-05-18 12:32:42 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 12:32:43 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 12:32:43 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 12:32:44 [INF] Database migration and seeding completed.
+2026-05-18 12:32:44 [INF] NewSCG application started successfully.
+2026-05-18 12:32:44 [INF] Now listening on: https://localhost:7246
+2026-05-18 12:32:44 [INF] Now listening on: http://localhost:5297
+2026-05-18 12:32:44 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 12:32:44 [INF] Hosting environment: Development
+2026-05-18 12:32:44 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 12:32:46 [INF] HTTP GET / responded 200 in 368.3010 ms
+2026-05-18 12:32:49 [INF] HTTP GET /Account/Register responded 200 in 116.7243 ms
+2026-05-18 12:33:37 [INF] HTTP GET /Account/Login responded 200 in 46.6108 ms
+2026-05-18 12:33:42 [INF] HTTP GET / responded 200 in 68.8554 ms
+2026-05-18 12:36:22 [INF] HTTP GET /Account/Login responded 200 in 7.5711 ms
+2026-05-18 12:36:25 [INF] User logged in: admin@newscg.com at "2026-05-18T07:36:25.4191767Z"
+2026-05-18 12:36:25 [INF] HTTP POST /Account/Login responded 302 in 276.6452 ms
+2026-05-18 12:36:25 [INF] HTTP GET / responded 200 in 64.6095 ms
+2026-05-18 12:36:29 [INF] HTTP GET /Report/History responded 200 in 303.4736 ms
+2026-05-18 12:36:39 [INF] HTTP GET /Admin/Dashboard responded 200 in 247.9590 ms
+2026-05-18 12:36:59 [INF] HTTP GET /Admin/ManageUsers responded 200 in 58.3723 ms
+2026-05-18 12:37:12 [INF] HTTP GET /Admin/Dashboard responded 200 in 23.6232 ms
+2026-05-18 12:37:14 [INF] HTTP GET /Admin/ManageDiseases responded 200 in 41.6074 ms
+2026-05-18 12:37:19 [INF] HTTP GET /Admin/Dashboard responded 200 in 25.7256 ms
+2026-05-18 12:37:20 [INF] HTTP GET /Report/History responded 200 in 21.8879 ms
+2026-05-18 12:38:32 [INF] HTTP GET /Report/History responded 200 in 26.8407 ms
+2026-05-18 12:38:40 [INF] HTTP GET /Report/History responded 200 in 65.9394 ms
+2026-05-18 12:38:49 [INF] User logged out: admin@newscg.com at "2026-05-18T07:38:49.6038828Z"
+2026-05-18 12:38:49 [INF] HTTP POST /Account/Logout responded 302 in 13.6747 ms
+2026-05-18 12:38:49 [INF] HTTP GET / responded 200 in 6.0691 ms
+2026-05-18 12:38:52 [INF] HTTP GET /Account/Login responded 200 in 3.1848 ms
+2026-05-18 12:38:58 [INF] User logged in: finetechgadgets1@gmail.com at "2026-05-18T07:38:58.2940735Z"
+2026-05-18 12:38:58 [INF] HTTP POST /Account/Login responded 302 in 69.2889 ms
+2026-05-18 12:38:58 [INF] HTTP GET / responded 200 in 5.3906 ms
+2026-05-18 12:39:02 [INF] HTTP GET /Report/History responded 200 in 9.3531 ms
+2026-05-18 12:39:19 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 12:39:19 [INF] HTTP GET /Crop/Search responded 200 in 767.3199 ms
+2026-05-18 12:39:21 [INF] HTTP GET / responded 200 in 9.3145 ms
+2026-05-18 12:39:22 [INF] HTTP GET / responded 200 in 4.6067 ms
+2026-05-18 12:39:29 [INF] HTTP GET /Report/History responded 200 in 19.9654 ms
+2026-05-18 12:39:34 [INF] User logged out: finetechgadgets1@gmail.com at "2026-05-18T07:39:34.1718171Z"
+2026-05-18 12:39:34 [INF] HTTP POST /Account/Logout responded 302 in 3.0007 ms
+2026-05-18 12:39:34 [INF] HTTP GET / responded 200 in 8.8841 ms
+2026-05-18 13:11:40 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 13:11:42 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 13:11:42 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 13:11:43 [INF] Database migration and seeding completed.
+2026-05-18 13:11:43 [INF] NewSCG application started successfully.
+2026-05-18 13:11:44 [INF] Now listening on: https://localhost:7246
+2026-05-18 13:11:44 [INF] Now listening on: http://localhost:5297
+2026-05-18 13:11:44 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 13:11:44 [INF] Hosting environment: Development
+2026-05-18 13:11:44 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 13:11:51 [INF] HTTP GET / responded 200 in 1554.3703 ms
+2026-05-18 13:12:03 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 13:12:03 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1418.0183 ms
+2026-05-18 13:12:03 [INF] HTTP GET /Crop/UploadIssue responded 200 in 50.8196 ms
+2026-05-18 13:12:34 [INF] Starting crop disease analysis. User: Guest
+2026-05-18 13:12:34 [INF] Running ONNX pipeline for: /uploads/crops/4c0dabeb7d6949e3b7b55e745bce6656.png
+2026-05-18 13:12:35 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 87.02 % | Threshold met: true
+2026-05-18 13:12:35 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 13:12:36 [INF] Guest analysis complete. Label: tomato_septoria_spot | Confidence: 87.02 %
+2026-05-18 13:12:36 [INF] HTTP POST /Crop/UploadIssue responded 200 in 1945.3602 ms
+2026-05-18 13:12:57 [INF] HTTP GET /Crop/UploadIssue responded 200 in 20.3184 ms
+2026-05-18 13:12:57 [INF] HTTP GET /Crop/UploadIssue responded 200 in 18.4333 ms
+2026-05-18 13:13:33 [INF] Starting crop disease analysis. User: Guest
+2026-05-18 13:13:33 [INF] Running ONNX pipeline for: /uploads/crops/e4a699bda00345c0a2b191d278659f40.png
+2026-05-18 13:13:33 [INF] Inference complete. Label: grape_leaf_blight | Confidence: 25.21 % | Threshold met: false
+2026-05-18 13:13:33 [INF] Guest analysis complete. Label: grape_leaf_blight | Confidence: 25.21 %
+2026-05-18 13:13:33 [INF] HTTP POST /Crop/UploadIssue responded 200 in 317.5043 ms
+2026-05-18 13:13:52 [INF] HTTP GET /Crop/UploadIssue responded 200 in 22.2845 ms
+2026-05-18 13:13:52 [INF] HTTP GET /Crop/UploadIssue responded 200 in 7.1507 ms
+2026-05-18 13:14:03 [INF] Starting crop disease analysis. User: Guest
+2026-05-18 13:14:03 [INF] Running ONNX pipeline for: /uploads/crops/2bdef85090cb4cebacaa7270d592e6ab.png
+2026-05-18 13:14:03 [INF] Inference complete. Label: tomato_late_blight | Confidence: 35.20 % | Threshold met: false
+2026-05-18 13:14:03 [INF] Guest analysis complete. Label: tomato_late_blight | Confidence: 35.20 %
+2026-05-18 13:14:03 [INF] HTTP POST /Crop/UploadIssue responded 200 in 124.7312 ms
+2026-05-18 13:14:14 [INF] HTTP GET /Crop/UploadIssue responded 200 in 8.7499 ms
+2026-05-18 13:14:14 [INF] HTTP GET /Crop/UploadIssue responded 200 in 10.2092 ms
+2026-05-18 13:14:49 [INF] Starting crop disease analysis. User: Guest
+2026-05-18 13:14:49 [INF] Running ONNX pipeline for: /uploads/crops/361fd77de70a46dfaf3de9c0e272d415.jpg
+2026-05-18 13:14:50 [INF] Inference complete. Label: tomato_septoria_spot | Confidence: 45.37 % | Threshold met: false
+2026-05-18 13:14:50 [INF] Guest analysis complete. Label: tomato_septoria_spot | Confidence: 45.37 %
+2026-05-18 13:14:50 [INF] HTTP POST /Crop/UploadIssue responded 200 in 1446.1439 ms
+2026-05-18 13:14:59 [INF] HTTP GET /Crop/UploadIssue responded 200 in 7.6348 ms
+2026-05-18 13:15:00 [INF] HTTP GET /Crop/UploadIssue responded 200 in 7.2403 ms
+2026-05-18 13:15:30 [INF] Starting crop disease analysis. User: Guest
+2026-05-18 13:15:30 [INF] Running ONNX pipeline for: /uploads/crops/16aad8acf4484617ac62080faa2bfeb9.png
+2026-05-18 13:15:30 [INF] Inference complete. Label: corn_healthy | Confidence: 43.23 % | Threshold met: false
+2026-05-18 13:15:30 [INF] Guest analysis complete. Label: corn_healthy | Confidence: 43.23 %
+2026-05-18 13:15:30 [INF] HTTP POST /Crop/UploadIssue responded 200 in 93.9324 ms
+2026-05-18 13:15:41 [INF] HTTP GET / responded 200 in 37.1760 ms
+2026-05-18 13:15:50 [INF] HTTP GET /Crop/UploadIssue responded 200 in 12.3560 ms
+2026-05-18 13:15:50 [INF] HTTP GET /Crop/UploadIssue responded 200 in 9.4324 ms
+2026-05-18 13:16:24 [INF] HTTP GET /Account/Register responded 200 in 76.8253 ms
+2026-05-18 13:16:27 [INF] HTTP GET /Account/Login responded 200 in 59.7640 ms
+2026-05-18 13:16:34 [INF] User logged in: admin@newscg.com at "2026-05-18T08:16:34.8068200Z"
+2026-05-18 13:16:34 [INF] HTTP POST /Account/Login responded 302 in 389.5420 ms
+2026-05-18 13:16:34 [INF] HTTP GET / responded 200 in 104.4359 ms
+2026-05-18 13:16:39 [INF] User logged out: admin@newscg.com at "2026-05-18T08:16:39.0506700Z"
+2026-05-18 13:16:39 [INF] HTTP POST /Account/Logout responded 302 in 46.9927 ms
+2026-05-18 13:16:39 [INF] HTTP GET / responded 200 in 24.5128 ms
+2026-05-18 13:16:42 [INF] HTTP GET /Account/Login responded 200 in 5.1358 ms
+2026-05-18 13:16:45 [INF] User logged in: admin@newscg.com at "2026-05-18T08:16:45.0817184Z"
+2026-05-18 13:16:45 [INF] HTTP POST /Account/Login responded 302 in 157.2642 ms
+2026-05-18 13:16:45 [INF] HTTP GET / responded 200 in 42.2347 ms
+2026-05-18 13:16:48 [INF] HTTP GET /Admin/Dashboard responded 200 in 615.4867 ms
+2026-05-18 13:17:07 [INF] HTTP GET /Admin/ManageCrops responded 200 in 101.2891 ms
+2026-05-18 13:17:15 [INF] HTTP GET /Admin/Dashboard responded 200 in 48.5423 ms
+2026-05-18 13:17:17 [INF] HTTP GET /Admin/ManageDiseases responded 200 in 67.4042 ms
+2026-05-18 13:17:50 [INF] HTTP GET /Admin/Dashboard responded 200 in 72.7120 ms
+2026-05-18 13:17:54 [INF] HTTP GET /Admin/ManageUsers responded 200 in 95.6189 ms
+2026-05-18 13:17:58 [INF] HTTP GET /Admin/Dashboard responded 200 in 58.0934 ms
+2026-05-18 13:18:13 [INF] HTTP GET /Admin/ManageReports responded 200 in 143.9489 ms
+2026-05-18 13:19:16 [INF] HTTP GET /Admin/Dashboard responded 200 in 61.5015 ms
+2026-05-18 13:19:23 [INF] HTTP GET /Admin/ManageTreatments responded 200 in 56.5024 ms
+2026-05-18 13:19:25 [INF] HTTP GET /Admin/Dashboard responded 200 in 36.4530 ms
+2026-05-18 13:20:23 [INF] HTTP GET /Crop/UploadIssue responded 200 in 65.3681 ms
+2026-05-18 13:20:23 [INF] HTTP GET /Crop/UploadIssue responded 200 in 29.7155 ms
+2026-05-18 13:20:57 [INF] Starting crop disease analysis. User: admin@newscg.com
+2026-05-18 13:20:57 [INF] Running ONNX pipeline for: /uploads/crops/398c796001c84573a44e25fcee909734.png
+2026-05-18 13:20:57 [INF] Inference complete. Label: grape_leaf_blight | Confidence: 27.92 % | Threshold met: false
+2026-05-18 13:20:57 [INF] Report saved. ID: 13 | Label: grape_leaf_blight | Confidence: 27.92 %
+2026-05-18 13:20:57 [INF] HTTP POST /Crop/UploadIssue responded 302 in 505.2048 ms
+2026-05-18 13:20:57 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 13:20:57 [INF] HTTP GET /Crop/Result/13 responded 200 in 212.1568 ms
+2026-05-18 13:21:03 [INF] HTTP GET /Crop/UploadIssue responded 200 in 14.9766 ms
+2026-05-18 13:21:03 [INF] HTTP GET /Crop/UploadIssue responded 200 in 12.5096 ms
+2026-05-18 13:21:10 [INF] HTTP GET /Report/History responded 200 in 195.2225 ms
+2026-05-18 22:18:00 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-18 22:18:04 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-18 22:18:05 [INF] No migrations were applied. The database is already up to date.
+2026-05-18 22:18:06 [INF] Database migration and seeding completed.
+2026-05-18 22:18:06 [INF] NewSCG application started successfully.
+2026-05-18 22:18:07 [INF] Now listening on: https://localhost:7246
+2026-05-18 22:18:07 [INF] Now listening on: http://localhost:5297
+2026-05-18 22:18:07 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-18 22:18:07 [INF] Hosting environment: Development
+2026-05-18 22:18:07 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-18 22:18:12 [INF] HTTP GET / responded 200 in 1048.2201 ms
+2026-05-18 22:19:22 [INF] HTTP GET /Account/Login responded 200 in 248.2878 ms
+2026-05-18 22:19:25 [INF] User logged in: admin@newscg.com at "2026-05-18T17:19:25.7627536Z"
+2026-05-18 22:19:25 [INF] HTTP POST /Account/Login responded 302 in 595.9324 ms
+2026-05-18 22:19:25 [INF] HTTP GET / responded 200 in 106.5770 ms
+2026-05-18 22:19:29 [ERR] The view 'Index' was not found. Searched locations: ["/Views/Schedule/Index.cshtml","/Views/Shared/Index.cshtml"]
+2026-05-18 22:19:29 [ERR] HTTP GET /Schedule responded 500 in 329.7863 ms
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:19:29 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:19:33 [INF] HTTP GET / responded 200 in 33.2568 ms
+2026-05-18 22:19:35 [INF] HTTP GET /Analytics responded 200 in 168.3784 ms
+2026-05-18 22:19:46 [INF] HTTP GET /Report/History responded 200 in 260.7293 ms
+2026-05-18 22:19:48 [INF] HTTP GET /Analytics responded 200 in 32.5007 ms
+2026-05-18 22:19:49 [ERR] The view 'Index' was not found. Searched locations: ["/Views/Schedule/Index.cshtml","/Views/Shared/Index.cshtml"]
+2026-05-18 22:19:49 [ERR] HTTP GET /Schedule responded 500 in 15.1475 ms
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:19:49 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:19:53 [INF] HTTP GET /Analytics responded 200 in 12.1742 ms
+2026-05-18 22:19:59 [ERR] The view 'ChangePassword' was not found. Searched locations: ["/Views/Account/ChangePassword.cshtml","/Views/Shared/ChangePassword.cshtml"]
+2026-05-18 22:19:59 [ERR] HTTP GET /Account/ChangePassword responded 500 in 20.4910 ms
+System.InvalidOperationException: The view 'ChangePassword' was not found. The following locations were searched:
+/Views/Account/ChangePassword.cshtml
+/Views/Shared/ChangePassword.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:19:59 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'ChangePassword' was not found. The following locations were searched:
+/Views/Account/ChangePassword.cshtml
+/Views/Shared/ChangePassword.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:20:02 [INF] HTTP GET /Analytics responded 200 in 20.6366 ms
+2026-05-18 22:20:06 [INF] HTTP GET /Report/History responded 200 in 34.9453 ms
+2026-05-18 22:20:31 [ERR] The view 'Profile' was not found. Searched locations: ["/Views/Account/Profile.cshtml","/Views/Shared/Profile.cshtml"]
+2026-05-18 22:20:31 [ERR] HTTP GET /Account/Profile responded 500 in 50.1200 ms
+System.InvalidOperationException: The view 'Profile' was not found. The following locations were searched:
+/Views/Account/Profile.cshtml
+/Views/Shared/Profile.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:20:31 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Profile' was not found. The following locations were searched:
+/Views/Account/Profile.cshtml
+/Views/Shared/Profile.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:20:34 [INF] HTTP GET /Report/History responded 200 in 16.3384 ms
+2026-05-18 22:20:37 [INF] HTTP GET /About responded 200 in 37.1194 ms
+2026-05-18 22:20:41 [INF] HTTP GET /Report/History responded 200 in 15.6637 ms
+2026-05-18 22:20:45 [INF] HTTP GET /Contact responded 200 in 56.1355 ms
+2026-05-18 22:20:54 [INF] HTTP GET /Admin/Dashboard responded 200 in 458.4096 ms
+2026-05-18 22:21:02 [INF] HTTP GET /Analytics responded 200 in 12.1811 ms
+2026-05-18 22:21:03 [ERR] The view 'Index' was not found. Searched locations: ["/Views/Schedule/Index.cshtml","/Views/Shared/Index.cshtml"]
+2026-05-18 22:21:03 [ERR] HTTP GET /Schedule responded 500 in 12.6939 ms
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:21:03 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:21:06 [INF] HTTP GET /Analytics responded 200 in 7.8799 ms
+2026-05-18 22:21:13 [INF] HTTP GET /Report/History responded 200 in 17.6019 ms
+2026-05-18 22:21:15 [INF] HTTP GET /Contact responded 200 in 9.4697 ms
+2026-05-18 22:21:16 [INF] HTTP GET /About responded 200 in 7.9222 ms
+2026-05-18 22:21:18 [INF] HTTP GET / responded 200 in 24.1587 ms
+2026-05-18 22:21:28 [INF] User logged out: admin@newscg.com at "2026-05-18T17:21:28.7633636Z"
+2026-05-18 22:21:28 [INF] HTTP POST /Account/Logout responded 302 in 25.9859 ms
+2026-05-18 22:21:28 [INF] HTTP GET / responded 200 in 30.1359 ms
+2026-05-18 22:21:34 [INF] HTTP GET /Account/Login responded 200 in 6.2002 ms
+2026-05-18 22:21:36 [INF] User logged in: admin@newscg.com at "2026-05-18T17:21:36.4093249Z"
+2026-05-18 22:21:36 [INF] HTTP POST /Account/Login responded 302 in 115.7528 ms
+2026-05-18 22:21:36 [INF] HTTP GET / responded 200 in 8.7982 ms
+2026-05-18 22:21:40 [ERR] The view 'Index' was not found. Searched locations: ["/Views/Schedule/Index.cshtml","/Views/Shared/Index.cshtml"]
+2026-05-18 22:21:40 [ERR] HTTP GET /Schedule responded 500 in 12.2134 ms
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-18 22:21:40 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Index' was not found. The following locations were searched:
+/Views/Schedule/Index.cshtml
+/Views/Shared/Index.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-18 22:21:43 [INF] HTTP GET / responded 200 in 19.4252 ms
+2026-05-18 22:21:49 [INF] HTTP GET /Admin/Dashboard responded 200 in 55.2820 ms
+2026-05-18 22:22:02 [INF] HTTP GET /Admin/ManageUsers responded 200 in 91.3494 ms
+2026-05-18 22:22:07 [INF] HTTP GET /Admin/Dashboard responded 200 in 43.6825 ms
+2026-05-18 22:22:11 [INF] HTTP GET /Admin/ManageReports responded 200 in 136.3402 ms
+2026-05-18 22:22:19 [INF] HTTP GET /Admin/Dashboard responded 200 in 27.8910 ms
+2026-05-18 22:22:37 [INF] HTTP GET /Admin/ManageReports responded 200 in 10.0105 ms
+2026-05-18 22:22:50 [INF] HTTP GET /Admin/Dashboard responded 200 in 51.4054 ms
+2026-05-18 22:22:55 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-18 22:22:56 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1282.7350 ms
+2026-05-18 22:22:56 [INF] HTTP GET /Crop/UploadIssue responded 200 in 18.1364 ms
+2026-05-18 22:24:19 [INF] Starting crop disease analysis. User: admin@newscg.com
+2026-05-18 22:24:19 [INF] Running ONNX pipeline for: /uploads/crops/6a9e5fa91db84dd6b94a49a0c6775de5.jpg
+2026-05-18 22:24:20 [INF] Inference complete. Label: tomato_bacterial_spot | Confidence: 92.93 % | Threshold met: true
+2026-05-18 22:24:20 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 22:24:21 [INF] Report saved. ID: 14 | Label: tomato_bacterial_spot | Confidence: 92.93 %
+2026-05-18 22:24:21 [INF] HTTP POST /Crop/UploadIssue responded 302 in 1660.0839 ms
+2026-05-18 22:24:21 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-18 22:24:21 [INF] HTTP GET /Crop/Result/14 responded 200 in 247.7696 ms
+2026-05-18 22:24:28 [INF] HTTP GET /Disease/Details/16 responded 200 in 79.9142 ms
+2026-05-18 22:24:40 [INF] HTTP GET /Disease responded 200 in 67.0309 ms
+2026-05-18 22:24:50 [INF] HTTP GET /Disease/Details/16 responded 200 in 36.0772 ms
+2026-05-18 22:24:53 [INF] HTTP GET /Crop/Result/14 responded 200 in 33.6499 ms
+2026-05-18 22:25:03 [INF] HTTP GET /Report/History responded 200 in 35.8420 ms
+2026-05-18 22:25:08 [INF] HTTP GET /Report/Export/14 responded 200 in 94.2965 ms
+2026-05-18 22:25:35 [INF] HTTP GET /Report/Details/13 responded 200 in 115.0202 ms
+2026-05-18 22:25:56 [INF] Notes updated for report 13 by user eefc1528-32a0-4552-a498-f250cae8cc9e.
+2026-05-18 22:25:56 [INF] HTTP POST /Report/UpdateNotes responded 302 in 24.9009 ms
+2026-05-18 22:25:56 [INF] HTTP GET /Report/Details/13 responded 200 in 9.0773 ms
+2026-05-18 22:26:00 [INF] HTTP GET /Report/Export/13 responded 200 in 42.6808 ms
+2026-05-18 22:26:10 [INF] HTTP GET /Report/History responded 200 in 44.3893 ms
+2026-05-18 22:26:34 [INF] Report 4 deleted by user eefc1528-32a0-4552-a498-f250cae8cc9e.
+2026-05-18 22:26:34 [INF] HTTP POST /Report/Delete responded 302 in 77.2619 ms
+2026-05-18 22:26:34 [INF] HTTP GET /Report/History responded 200 in 14.4581 ms
+2026-05-18 22:26:44 [INF] HTTP GET / responded 200 in 22.5546 ms
+2026-05-18 22:26:49 [INF] HTTP GET /Analytics responded 200 in 16.6487 ms
+2026-05-18 22:27:10 [INF] HTTP GET /Crop/UploadIssue responded 200 in 36.7070 ms
+2026-05-18 22:27:10 [INF] HTTP GET /Crop/UploadIssue responded 200 in 10.9424 ms
+2026-05-18 22:27:13 [INF] HTTP GET / responded 200 in 25.9811 ms

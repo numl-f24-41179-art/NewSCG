@@ -1,0 +1,139 @@
+2026-05-16 11:44:24 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-16 11:44:29 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-16 11:44:29 [INF] No migrations were applied. The database is already up to date.
+2026-05-16 11:44:29 [INF] Database migration and seeding completed.
+2026-05-16 11:44:30 [INF] NewSCG application started successfully.
+2026-05-16 11:44:30 [INF] Now listening on: https://localhost:7246
+2026-05-16 11:44:30 [INF] Now listening on: http://localhost:5297
+2026-05-16 11:44:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-16 11:44:30 [INF] Hosting environment: Development
+2026-05-16 11:44:30 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-16 11:44:34 [INF] HTTP GET / responded 200 in 833.3922 ms
+2026-05-16 11:45:08 [INF] HTTP GET /Projects responded 200 in 91.6951 ms
+2026-05-16 11:45:36 [INF] HTTP GET /About responded 200 in 60.9891 ms
+2026-05-16 11:45:42 [INF] HTTP GET /Contact responded 200 in 114.1901 ms
+2026-05-16 11:45:51 [INF] HTTP GET /Disease responded 200 in 242.6892 ms
+2026-05-16 11:46:01 [INF] HTTP GET /Disease responded 200 in 21.9632 ms
+2026-05-16 11:46:09 [INF] HTTP GET /Services responded 200 in 34.6457 ms
+2026-05-16 11:46:13 [INF] HTTP GET / responded 200 in 23.4577 ms
+2026-05-16 11:46:23 [INF] HTTP GET /Services responded 200 in 3.9562 ms
+2026-05-16 11:46:30 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-16 11:46:30 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1066.7230 ms
+2026-05-16 11:46:30 [INF] HTTP GET /Crop/UploadIssue responded 200 in 18.3784 ms
+2026-05-16 11:47:04 [INF] Starting crop disease analysis. User: Guest
+2026-05-16 11:47:04 [INF] Running ONNX pipeline for: /uploads/crops/a7025621cfb84815ae5eb78a9e5ee64c.jpg
+2026-05-16 11:47:05 [INF] Inference complete. Label: pepper_healthy | Confidence: 90.84 % | Threshold met: true
+2026-05-16 11:47:05 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-16 11:47:05 [INF] Guest analysis complete. Label: pepper_healthy | Confidence: 90.84 %
+2026-05-16 11:47:05 [INF] HTTP POST /Crop/UploadIssue responded 200 in 1498.9492 ms
+2026-05-16 11:47:25 [INF] HTTP GET /Crop/UploadIssue responded 200 in 16.9456 ms
+2026-05-16 11:47:25 [INF] HTTP GET /Crop/UploadIssue responded 200 in 8.4279 ms
+2026-05-16 11:49:56 [INF] Starting crop disease analysis. User: Guest
+2026-05-16 11:49:56 [INF] Running ONNX pipeline for: /uploads/crops/abe6fe28419c46358e908b4b7675823d.jpg
+2026-05-16 11:49:56 [INF] Inference complete. Label: tomato_bacterial_spot | Confidence: 91.84 % | Threshold met: true
+2026-05-16 11:49:56 [INF] Guest analysis complete. Label: tomato_bacterial_spot | Confidence: 91.84 %
+2026-05-16 11:49:56 [INF] HTTP POST /Crop/UploadIssue responded 200 in 200.0622 ms
+2026-05-16 11:50:42 [INF] HTTP GET /Account/Register responded 200 in 68.7465 ms
+2026-05-16 11:50:48 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-16 11:50:49 [INF] HTTP GET /Disease/Details/16 responded 200 in 182.3438 ms
+2026-05-16 11:51:24 [INF] HTTP GET /Disease responded 200 in 25.6721 ms
+2026-05-16 11:51:33 [INF] HTTP GET /Account/Login responded 200 in 52.3957 ms
+2026-05-16 11:51:36 [INF] User logged in: admin@newscg.com at "2026-05-16T06:51:36.3100976Z"
+2026-05-16 11:51:36 [INF] HTTP POST /Account/Login responded 302 in 335.7505 ms
+2026-05-16 11:51:36 [INF] HTTP GET / responded 200 in 93.3399 ms
+2026-05-16 11:52:06 [INF] HTTP GET /Admin/Dashboard responded 200 in 630.7443 ms
+2026-05-16 11:52:24 [INF] HTTP GET /Report/History responded 200 in 233.0852 ms
+2026-05-16 11:52:52 [INF] HTTP GET /Report/History responded 200 in 103.9450 ms
+2026-05-16 11:52:57 [INF] HTTP GET /Report/History responded 200 in 19.0127 ms
+2026-05-16 11:54:26 [INF] HTTP GET /Crop/UploadIssue responded 200 in 21.0024 ms
+2026-05-16 11:54:26 [INF] HTTP GET /Crop/UploadIssue responded 200 in 22.9788 ms
+2026-05-16 11:54:28 [INF] HTTP GET /Report/History responded 200 in 13.0853 ms
+2026-05-16 11:54:35 [INF] User logged out: admin@newscg.com at "2026-05-16T06:54:35.6417722Z"
+2026-05-16 11:54:35 [INF] HTTP POST /Account/Logout responded 302 in 25.1700 ms
+2026-05-16 11:54:35 [INF] HTTP GET / responded 200 in 13.6333 ms
+2026-05-16 11:54:40 [INF] HTTP GET /Account/Login responded 200 in 6.4451 ms
+2026-05-16 12:15:35 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 11.7823 ms
+2026-05-16 12:16:30 [INF] HTTP GET /Services/OrganicFarming responded 200 in 95.5173 ms
+2026-05-16 12:16:30 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 3.6510 ms
+2026-05-16 12:16:36 [INF] HTTP GET /Crop/UploadIssue responded 200 in 2723.6793 ms
+2026-05-16 12:16:36 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 0.2296 ms
+2026-05-16 12:16:36 [INF] HTTP GET /Crop/UploadIssue responded 200 in 8.1299 ms
+2026-05-16 12:16:49 [INF] HTTP GET /About responded 200 in 9.5660 ms
+2026-05-16 12:16:49 [INF] HTTP GET /.well-known/appspecific/com.chrome.devtools.json responded 404 in 0.2920 ms
+2026-05-16 12:37:44 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-16 12:37:50 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-16 12:37:50 [INF] No migrations were applied. The database is already up to date.
+2026-05-16 12:37:51 [INF] Database migration and seeding completed.
+2026-05-16 12:37:51 [INF] NewSCG application started successfully.
+2026-05-16 12:37:52 [INF] Now listening on: https://localhost:7246
+2026-05-16 12:37:52 [INF] Now listening on: http://localhost:5297
+2026-05-16 12:37:52 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-16 12:37:52 [INF] Hosting environment: Development
+2026-05-16 12:37:52 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-16 12:39:21 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-16 12:39:22 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-16 12:39:23 [INF] No migrations were applied. The database is already up to date.
+2026-05-16 12:39:24 [INF] Database migration and seeding completed.
+2026-05-16 12:39:24 [INF] NewSCG application started successfully.
+2026-05-16 12:39:24 [INF] Now listening on: https://localhost:7246
+2026-05-16 12:39:24 [INF] Now listening on: http://localhost:5297
+2026-05-16 12:39:24 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-16 12:39:24 [INF] Hosting environment: Development
+2026-05-16 12:39:24 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-16 12:39:26 [INF] HTTP GET / responded 200 in 742.8216 ms
+2026-05-16 12:39:50 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-16 12:39:50 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1308.0349 ms
+2026-05-16 12:39:51 [INF] HTTP GET /Crop/UploadIssue responded 200 in 56.8794 ms
+2026-05-16 12:40:20 [INF] Starting crop disease analysis. User: Guest
+2026-05-16 12:40:20 [INF] Running ONNX pipeline for: /uploads/crops/bc8d738f89db476284b4d31c2262f74d.png
+2026-05-16 12:40:21 [INF] Inference complete. Label: grape_leaf_blight | Confidence: 84.55 % | Threshold met: true
+2026-05-16 12:40:21 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-16 12:40:22 [INF] Guest analysis complete. Label: grape_leaf_blight | Confidence: 84.55 %
+2026-05-16 12:40:22 [INF] HTTP POST /Crop/UploadIssue responded 200 in 1425.7816 ms
+2026-05-16 12:41:59 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-16 12:41:59 [INF] HTTP GET /Disease/Details/31 responded 200 in 245.6925 ms
+2026-05-16 12:46:33 [INF] HTTP GET /Disease responded 200 in 622.0930 ms
+2026-05-16 12:59:24 [INF] HTTP GET /Contact responded 200 in 288.0393 ms
+2026-05-16 13:00:15 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-16 13:00:21 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-16 13:00:21 [INF] No migrations were applied. The database is already up to date.
+2026-05-16 13:00:22 [INF] Database migration and seeding completed.
+2026-05-16 13:00:23 [INF] NewSCG application started successfully.
+2026-05-16 13:00:24 [INF] Now listening on: https://localhost:7246
+2026-05-16 13:00:24 [INF] Now listening on: http://localhost:5297
+2026-05-16 13:00:24 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-16 13:00:24 [INF] Hosting environment: Development
+2026-05-16 13:00:24 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-16 13:00:30 [INF] HTTP GET / responded 200 in 1537.2140 ms
+2026-05-16 13:00:37 [INF] HTTP GET /About responded 200 in 68.3819 ms
+2026-05-16 13:00:39 [INF] HTTP GET /Account/Login responded 200 in 151.8983 ms
+2026-05-16 13:00:43 [INF] HTTP GET /Account/Register responded 200 in 82.1726 ms
+2026-05-16 13:05:32 [INF] HTTP GET /Account/Login responded 200 in 71.4692 ms
+2026-05-16 13:05:52 [INF] User logged in: admin@newscg.com at "2026-05-16T08:05:52.5555412Z"
+2026-05-16 13:05:52 [INF] HTTP POST /Account/Login responded 302 in 951.6362 ms
+2026-05-16 13:05:52 [INF] HTTP GET / responded 200 in 165.6842 ms
+2026-05-16 13:05:58 [INF] User logged out: admin@newscg.com at "2026-05-16T08:05:58.9141189Z"
+2026-05-16 13:05:58 [INF] HTTP POST /Account/Logout responded 302 in 42.8514 ms
+2026-05-16 13:05:58 [INF] HTTP GET / responded 200 in 10.3105 ms
+2026-05-16 13:06:04 [INF] HTTP GET /Account/Login responded 200 in 7.2547 ms
+2026-05-16 13:06:10 [WRN] Failed login attempt for: admin@newscg.com
+2026-05-16 13:06:10 [INF] HTTP POST /Account/Login responded 200 in 409.7033 ms
+2026-05-16 13:06:15 [INF] User logged in: admin@newscg.com at "2026-05-16T08:06:15.0518722Z"
+2026-05-16 13:06:15 [INF] HTTP POST /Account/Login responded 302 in 112.1238 ms
+2026-05-16 13:06:15 [INF] HTTP GET / responded 200 in 15.8482 ms
+2026-05-16 13:06:20 [INF] User logged out: admin@newscg.com at "2026-05-16T08:06:20.0835319Z"
+2026-05-16 13:06:20 [INF] HTTP POST /Account/Logout responded 302 in 14.0077 ms
+2026-05-16 13:06:20 [INF] HTTP GET / responded 200 in 12.4771 ms
+2026-05-16 13:06:22 [INF] HTTP GET /Account/Login responded 200 in 6.4555 ms
+2026-05-16 13:06:28 [WRN] Failed login attempt for: admin@newscg.com
+2026-05-16 13:06:28 [INF] HTTP POST /Account/Login responded 200 in 132.6915 ms
+2026-05-16 13:06:36 [WRN] Failed login attempt for: admin@newscg.com
+2026-05-16 13:06:36 [INF] HTTP POST /Account/Login responded 200 in 118.5350 ms
+2026-05-16 13:06:49 [WRN] Failed login attempt for: admin@newscg.com
+2026-05-16 13:06:49 [INF] HTTP POST /Account/Login responded 200 in 127.0317 ms
+2026-05-16 13:06:56 [WRN] Failed login attempt for: admin@newscg.com
+2026-05-16 13:06:56 [INF] HTTP POST /Account/Login responded 200 in 104.1287 ms
+2026-05-16 13:07:01 [WRN] Account locked out for: admin@newscg.com
+2026-05-16 13:07:01 [INF] HTTP POST /Account/Login responded 200 in 108.6783 ms
+2026-05-16 13:07:12 [WRN] Account locked out for: admin@newscg.com
+2026-05-16 13:07:12 [INF] HTTP POST /Account/Login responded 200 in 16.9891 ms

@@ -1,0 +1,233 @@
+/* ═══════════════════════════════════════════════════════════
+   NewSCG — Main Stylesheet
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Base ──────────────────────────────────────────────────── */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #2c3e50;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.navbar-brand {
+    text-decoration: none;
+}
+
+.navbar-nav .nav-link {
+    color: #555;
+    font-size: 0.9rem;
+    transition: color 0.2s, background 0.2s;
+}
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+        color: #2d8a4e;
+        background: rgba(45,138,78,0.06);
+    }
+
+/* ── Dropdown ───────────────────────────────────────────────── */
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: background 0.15s;
+}
+
+    .dropdown-item:hover {
+        background: #f0faf3;
+        color: #2d8a4e;
+    }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #2d8a4e, #4caf50);
+    border: none;
+}
+
+    .btn-success:hover {
+        background: linear-gradient(135deg, #256b3e, #43a047);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(45,138,78,0.3);
+    }
+
+.btn-outline-success:hover {
+    transform: translateY(-1px);
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.crop-card:hover,
+.disease-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+/* ── Auth Cards ─────────────────────────────────────────────── */
+.auth-card {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* ── Upload Drop Zone ───────────────────────────────────────── */
+.upload-dropzone {
+    border: 2px dashed #4caf50 !important;
+    background: #f8fdf9;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: pointer;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+    .upload-dropzone:hover {
+        background: #f0faf3;
+        border-color: #2d8a4e !important;
+    }
+
+/* ── Hero Section ───────────────────────────────────────────── */
+.hero-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+/* ── Step Icons ─────────────────────────────────────────────── */
+.step-icon {
+    transition: transform 0.2s;
+}
+
+    .step-icon:hover {
+        transform: scale(1.08);
+    }
+
+/* ── Footer Links ───────────────────────────────────────────── */
+.footer-link:hover {
+    color: #4caf50 !important;
+    transition: color 0.2s;
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+.table > :not(caption) > * > * {
+    padding: 0.9rem 0.75rem;
+}
+
+.table thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    border-bottom: 2px solid #e9ecef;
+}
+
+/* ── Badges ─────────────────────────────────────────────────── */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* ── Progress Bars ──────────────────────────────────────────── */
+.progress {
+    border-radius: 99px;
+    background: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 99px;
+    transition: width 0.6s ease;
+}
+
+/* ── Alerts ─────────────────────────────────────────────────── */
+.alert {
+    border-radius: 12px !important;
+    border: none;
+}
+
+/* ── Admin Sidebar accent ───────────────────────────────────── */
+.admin-nav-link.active {
+    background: linear-gradient(135deg, #f0faf3, #e8f5e9);
+    color: #2d8a4e;
+    border-left: 3px solid #2d8a4e;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4caf50;
+    border-radius: 99px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #2d8a4e;
+    }
+
+/* ── Utility ────────────────────────────────────────────────── */
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+.rounded-5 {
+    border-radius: 1.5rem !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+}
+
+.text-success {
+    color: #2d8a4e !important;
+}
+
+.bg-success {
+    background-color: #2d8a4e !important;
+}
+
+.border-success {
+    border-color: #2d8a4e !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #2d8a4e, #4caf50);
+}

@@ -1,0 +1,1166 @@
+﻿@model NewSCG.ViewModels.Admin.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- ══════════════════════════════════════════
+     ADMIN DASHBOARD HEADER
+══════════════════════════════════════════ -->
+<div class="admin-dash-wrapper">
+
+    <!-- Top Header Bar -->
+    <div class="admin-top-bar">
+        <div class="container-fluid px-4">
+            <div class="d-flex justify-content-between
+                align-items-center py-3">
+                <div>
+                    <h4 class="admin-page-title mb-0">
+                        <i class="fas fa-tachometer-alt
+                        me-2"></i>
+                        Admin Dashboard
+                    </h4>
+                    <p class="admin-page-sub mb-0">
+                        NewSCG System Overview —
+                        @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+                    </p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="admin-status-badge">
+                        <span class="status-dot"></span>
+                        System Online
+                    </span>
+                    <a asp-controller="Crop"
+                       asp-action="UploadIssue"
+                       class="btn btn-admin-primary btn-sm">
+                        <i class="fas fa-microscope me-2"></i>
+                        New Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4 py-4">
+
+        <!-- Alert Messages -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success
+                alert-dismissible fade show
+                rounded-3 border-0 mb-4">
+                <i class="fas fa-check-circle me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+        }
+
+        <!-- ══════════════════════════════════
+             QUICK ACTIONS — TOP PROMINENT
+        ══════════════════════════════════ -->
+        <div class="quick-actions-bar mb-4">
+            <div class="qa-label">
+                <i class="fas fa-bolt me-2"></i>
+                Quick Actions
+            </div>
+            <div class="qa-buttons">
+                <a asp-action="ManageCrops"
+                   class="qa-btn qa-btn-green">
+                    <i class="fas fa-seedling"></i>
+                    <span>Manage Crops</span>
+                </a>
+                <a asp-action="ManageDiseases"
+                   class="qa-btn qa-btn-red">
+                    <i class="fas fa-bacteria"></i>
+                    <span>Manage Diseases</span>
+                </a>
+                <a asp-action="ManageSymptoms"
+                   class="qa-btn qa-btn-yellow">
+                    <i class="fas fa-eye"></i>
+                    <span>Manage Symptoms</span>
+                </a>
+                <a asp-action="ManageTreatments"
+                   class="qa-btn qa-btn-blue">
+                    <i class="fas fa-prescription-bottle"></i>
+                    <span>Manage Treatments</span>
+                </a>
+                <a asp-action="ManageUsers"
+                   class="qa-btn qa-btn-purple">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Users</span>
+                </a>
+                <a asp-action="ManageReports"
+                   class="qa-btn qa-btn-teal">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>All Reports</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════
+             STATS CARDS ROW 1
+        ══════════════════════════════════ -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-green">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalUsers
+                        </div>
+                        <div class="stat-label">
+                            Total Users
+                        </div>
+                    </div>
+                    <a asp-action="ManageUsers"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-emerald">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalCrops
+                        </div>
+                        <div class="stat-label">
+                            Total Crops
+                        </div>
+                    </div>
+                    <a asp-action="ManageCrops"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-red">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-bacteria"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalDiseases
+                        </div>
+                        <div class="stat-label">
+                            Diseases
+                        </div>
+                    </div>
+                    <a asp-action="ManageDiseases"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-yellow">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalSymptoms
+                        </div>
+                        <div class="stat-label">
+                            Symptoms
+                        </div>
+                    </div>
+                    <a asp-action="ManageSymptoms"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-blue">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalTreatments
+                        </div>
+                        <div class="stat-label">
+                            Treatments
+                        </div>
+                    </div>
+                    <a asp-action="ManageTreatments"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4 col-xl-2">
+                <div class="stat-card stat-card-purple">
+                    <div class="stat-card-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-card-body">
+                        <div class="stat-val">
+                            @Model.TotalReports
+                        </div>
+                        <div class="stat-label">
+                            Total Reports
+                        </div>
+                    </div>
+                    <a asp-action="ManageReports"
+                       class="stat-card-link">
+                        View →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ══════════════════════════════════
+             STATS ROW 2 — KPI Cards
+        ══════════════════════════════════ -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="kpi-card">
+                    <div class="kpi-icon"
+                         style="background:rgba(
+                        76,175,80,0.1);
+                        color:#2d8a4e">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-val text-success">
+                            @Model.ReportsThisMonth
+                        </div>
+                        <div class="kpi-label">
+                            Reports This Month
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-card">
+                    <div class="kpi-icon"
+                         style="background:rgba(
+                        2,136,209,0.1);
+                        color:#0288d1">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-val text-info">
+                            @Model.AvgConfidence%
+                        </div>
+                        <div class="kpi-label">
+                            Avg. AI Confidence
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-card">
+                    <div class="kpi-icon"
+                         style="background:rgba(
+                        76,175,80,0.1);
+                        color:#2d8a4e">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <div class="kpi-val text-success">
+                            Operational
+                        </div>
+                        <div class="kpi-label">
+                            AI Model Status
+                        </div>
+                    </div>
+                    <span class="kpi-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════
+             MAIN CONTENT GRID
+        ══════════════════════════════════ -->
+        <div class="row g-4">
+
+            <!-- Recent Analyses Table -->
+            <div class="col-xl-8">
+                <div class="admin-card h-100">
+                    <div class="admin-card-header">
+                        <div>
+                            <h6 class="admin-card-title">
+                                <i class="fas fa-history
+                                me-2
+                                text-muted"></i>
+                                Recent Analyses
+                            </h6>
+                            <p class="admin-card-sub">
+                                Latest AI prediction
+                                reports across all users
+                            </p>
+                        </div>
+                        <a asp-action="ManageReports"
+                           class="btn btn-sm
+                            btn-outline-secondary
+                            rounded-3">
+                            View All
+                        </a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table
+                            admin-table
+                            mb-0">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Diagnosis</th>
+                                    <th>Confidence</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!Model.RecentReports
+                                    .Any())
+                                {
+                                    <tr>
+                                        <td colspan="5"
+                                            class="text-center
+                                            text-muted
+                                            py-4">
+                                            <i class="fas
+                                                fa-inbox
+                                                fa-2x
+                                                mb-2
+                                                d-block
+                                                opacity-25">
+                                            </i>
+                                            No reports yet
+                                        </td>
+                                    </tr>
+                                }
+                                @foreach (var r in
+                                    Model.RecentReports)
+                                {
+                                    var isHealthy =
+                                        r.PredictedLabel
+                                            .Contains(
+                                            "healthy",
+                                            StringComparison
+                                            .OrdinalIgnoreCase);
+
+                                    <!-- ✅ DATE FIX:
+                                    Use @r.CreatedAt.ToString()
+                                    inside parentheses,
+                                    never with a dot after -->
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex
+                                                align-items-center
+                                                gap-2">
+                                                <div class="user-chip">
+                                                    @r.User
+                                                    .FullName
+                                                    .Substring(
+                                                    0, 1)
+                                                    .ToUpper()
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold
+                                                        small">
+                                                        @r.User.FullName
+                                                    </div>
+                                                    <div class="text-muted"
+                                                         style="font-size:
+                                                        11px">
+                                                        @r.User.Email
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex
+                                                align-items-center
+                                                gap-2">
+                                                <i class="fas fa-@(isHealthy
+                                                                                                       ? "check-circle"
+                                                                                                       : "exclamation-circle")"
+                                                   style="color:@(isHealthy
+                                                                                                       ? "#2d8a4e"
+                                                                                                       : "#e53935");
+                                                    font-size:0.85rem">
+                                                </i>
+                                                <span class="small
+                                                    fw-medium">
+                                                    @(r.DetectedDisease
+                                                        ?.Name
+                                                        ?? r.PredictedLabel
+                                                            .Replace("_",
+                                                            " "))
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="conf-cell">
+                                                <div class="conf-bar-mini">
+                                                    <div class="conf-fill"
+                                                         style="width:
+                                                        @r.ConfidenceScore%;
+                                                        background:
+                                                        @(r.ConfidenceScore
+                                                           >= 70
+                                                           ? "#2d8a4e"
+                                                           : "#f9a825")">
+                                                    </div>
+                                                </div>
+                                                <span class="conf-text">
+                                                    @r.ConfidenceScore
+                                                    .ToString("F1")%
+                                                </span>
+                                            </div>
+                                        </td>
+
+                                        <!-- ✅ FIXED DATE COLUMN -->
+                                        <td>
+                                            <div class="small
+                                                fw-medium">
+                                                @r.CreatedAt
+                                                .ToString(
+                                                "dd MMM yyyy")
+                                            </div>
+                                            <div class="text-muted"
+                                                 style="font-size:
+                                                11px">
+                                                @r.CreatedAt
+                                                .ToString(
+                                                "HH:mm")
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <span class="status-pill
+                                                status-@(r.Status
+                                                                                                           .ToLower())">
+                                                @r.Status
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-xl-4">
+
+                <!-- Top Diseases -->
+                <div class="admin-card mb-4">
+                    <div class="admin-card-header">
+                        <h6 class="admin-card-title">
+                            <i class="fas fa-chart-bar
+                            me-2 text-danger"></i>
+                            Most Detected Diseases
+                        </h6>
+                    </div>
+                    <div class="p-3">
+                        @if (!Model.TopDiseases.Any())
+                        {
+                            <p class="text-muted small
+                                text-center py-2">
+                                No data yet
+                            </p>
+                        }
+                        @{
+                            int maxCount = Model.TopDiseases
+                                .Any()
+                                ? Model.TopDiseases
+                                    .Max(d => d.Count)
+                                : 1;
+                        }
+                        @foreach (var d in
+                            Model.TopDiseases)
+                        {
+                            var pct = maxCount > 0
+                                ? (d.Count * 100
+                                   / maxCount)
+                                : 0;
+                            <div class="disease-bar-row">
+                                <div class="disease-bar-label">
+                                    @d.DiseaseName
+                                    .Replace("_", " ")
+                                </div>
+                                <div class="disease-bar-wrap">
+                                    <div class="disease-bar-fill"
+                                         style="width:@pct%">
+                                    </div>
+                                </div>
+                                <span class="disease-bar-count">
+                                    @d.Count
+                                </span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Recent Users -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h6 class="admin-card-title">
+                            <i class="fas fa-user-plus
+                            me-2 text-info"></i>
+                            New Users
+                        </h6>
+                        <a asp-action="ManageUsers"
+                           class="btn btn-sm
+                            btn-outline-secondary
+                            rounded-3">
+                            View All
+                        </a>
+                    </div>
+                    <div class="p-3">
+                        @foreach (var u in
+                            Model.RecentUsers)
+                        {
+                            <div class="recent-user-row">
+                                <div class="user-chip user-chip-sm">
+                                    @u.FullName
+                                    .Substring(0, 1)
+                                    .ToUpper()
+                                </div>
+                                <div class="flex-grow-1
+                                    min-w-0">
+                                    <div class="fw-semibold
+                                        small text-truncate">
+                                        @u.FullName
+                                    </div>
+                                    <div class="text-muted"
+                                         style="font-size:
+                                        11px;
+                                        white-space:nowrap;
+                                        overflow:hidden;
+                                        text-overflow:
+                                        ellipsis">
+                                        @u.Email
+                                    </div>
+                                </div>
+                                <!-- ✅ FIXED DATE -->
+                                <div class="text-muted
+                                    small
+                                    flex-shrink-0">
+                                    @u.CreatedAt
+                                    .ToString("dd MMM")
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+
+        /* ── Wrapper ────────────────────────────────── */
+        .admin-dash-wrapper {
+            background: #f4f7f5;
+            min-height: 100vh;
+        }
+
+        /* ── Top Bar ────────────────────────────────── */
+        .admin-top-bar {
+            background: linear-gradient( 135deg,#0d2818,#1a4731);
+            border-bottom: 2px solid rgba(76,175,80,0.2);
+        }
+
+        .admin-page-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.01em;
+        }
+
+        .admin-page-sub {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.55);
+            margin-top: 2px;
+        }
+
+        .admin-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: rgba(76,175,80,0.15);
+            color: #81c784;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid rgba(76,175,80,0.25);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: blink 2s ease-in-out infinite;
+        }
+        @@keyframes blink {
+            0%, 100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.3
+            }
+        }
+
+        .btn-admin-primary {
+            background: linear-gradient( 135deg,#4caf50,#66bb6a);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 7px 16px;
+            border-radius: 9px;
+            transition: all 0.2s;
+        }
+
+            .btn-admin-primary:hover {
+                color: #fff;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 14px rgba(76,175,80,0.35);
+            }
+
+        /* ── Quick Actions Bar ──────────────────────── */
+        .quick-actions-bar {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 16px rgba(13,40,24,0.07);
+            border: 1px solid rgba(76,175,80,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .qa-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #0d2818;
+            white-space: nowrap;
+            letter-spacing: -0.01em;
+        }
+
+        .qa-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .qa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: 1.5px solid transparent;
+            white-space: nowrap;
+        }
+
+            .qa-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            }
+
+        .qa-btn-green {
+            background: rgba(76,175,80,0.08);
+            color: #2d8a4e;
+            border-color: rgba(76,175,80,0.2);
+        }
+
+            .qa-btn-green:hover {
+                background: #2d8a4e;
+                color: #fff;
+            }
+
+        .qa-btn-red {
+            background: rgba(229,57,53,0.07);
+            color: #c62828;
+            border-color: rgba(229,57,53,0.2);
+        }
+
+            .qa-btn-red:hover {
+                background: #c62828;
+                color: #fff;
+            }
+
+        .qa-btn-yellow {
+            background: rgba(249,168,37,0.08);
+            color: #e65100;
+            border-color: rgba(249,168,37,0.25);
+        }
+
+            .qa-btn-yellow:hover {
+                background: #e65100;
+                color: #fff;
+            }
+
+        .qa-btn-blue {
+            background: rgba(2,136,209,0.08);
+            color: #0277bd;
+            border-color: rgba(2,136,209,0.2);
+        }
+
+            .qa-btn-blue:hover {
+                background: #0277bd;
+                color: #fff;
+            }
+
+        .qa-btn-purple {
+            background: rgba(123,31,162,0.07);
+            color: #6a1b9a;
+            border-color: rgba(123,31,162,0.2);
+        }
+
+            .qa-btn-purple:hover {
+                background: #6a1b9a;
+                color: #fff;
+            }
+
+        .qa-btn-teal {
+            background: rgba(0,131,143,0.07);
+            color: #00695c;
+            border-color: rgba(0,131,143,0.2);
+        }
+
+            .qa-btn-teal:hover {
+                background: #00695c;
+                color: #fff;
+            }
+
+        /* ── Stat Cards ─────────────────────────────── */
+        .stat-card {
+            border-radius: 16px;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .stat-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+            }
+
+        .stat-card-icon {
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+
+        .stat-card-body {
+            flex: 1;
+        }
+
+        .stat-val {
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0.75;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-card-link {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+            .stat-card-link:hover {
+                opacity: 1
+            }
+
+        .stat-card-green {
+            background: linear-gradient( 135deg,#e8f5e9,#c8e6c9);
+            color: #1b5e20;
+            border-color: rgba(76,175,80,0.2);
+            box-shadow: 0 4px 14px rgba(76,175,80,0.1);
+        }
+
+        .stat-card-emerald {
+            background: linear-gradient( 135deg,#f0faf3,#d4edda);
+            color: #1a4731;
+            border-color: rgba(45,138,78,0.2);
+            box-shadow: 0 4px 14px rgba(45,138,78,0.08);
+        }
+
+        .stat-card-red {
+            background: linear-gradient( 135deg,#fce4ec,#f8bbd0);
+            color: #b71c1c;
+            border-color: rgba(229,57,53,0.2);
+            box-shadow: 0 4px 14px rgba(229,57,53,0.1);
+        }
+
+        .stat-card-yellow {
+            background: linear-gradient( 135deg,#fff8e1,#ffecb3);
+            color: #e65100;
+            border-color: rgba(249,168,37,0.3);
+            box-shadow: 0 4px 14px rgba(249,168,37,0.1);
+        }
+
+        .stat-card-blue {
+            background: linear-gradient( 135deg,#e3f2fd,#bbdefb);
+            color: #0d47a1;
+            border-color: rgba(33,150,243,0.2);
+            box-shadow: 0 4px 14px rgba(33,150,243,0.1);
+        }
+
+        .stat-card-purple {
+            background: linear-gradient( 135deg,#f3e5f5,#e1bee7);
+            color: #4a148c;
+            border-color: rgba(123,31,162,0.2);
+            box-shadow: 0 4px 14px rgba(123,31,162,0.08);
+        }
+
+        /* ── KPI Cards ──────────────────────────────── */
+        .kpi-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 14px rgba(13,40,24,0.06);
+            border: 1px solid rgba(76,175,80,0.1);
+            position: relative;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .kpi-val {
+            font-size: 1.4rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 3px;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            color: #5a7a62;
+            font-weight: 500;
+        }
+
+        .kpi-dot {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        /* ── Admin Cards ────────────────────────────── */
+        .admin-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(13,40,24,0.07);
+            border: 1px solid rgba(76,175,80,0.08);
+            overflow: hidden;
+        }
+
+        .admin-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(76,175,80,0.08);
+            background: linear-gradient( 135deg,#fafffe,#f8fdf9);
+        }
+
+        .admin-card-title {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #0d2818;
+            margin: 0 0 2px;
+        }
+
+        .admin-card-sub {
+            font-size: 0.75rem;
+            color: #5a7a62;
+            margin: 0;
+        }
+
+        /* ── Admin Table ────────────────────────────── */
+        .admin-table {
+            font-size: 0.875rem;
+        }
+
+            .admin-table thead tr {
+                background: #f8fdf9;
+            }
+
+            .admin-table thead th {
+                font-size: 0.72rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: #5a7a62;
+                padding: 10px 16px;
+                border-bottom: 2px solid rgba(76,175,80,0.12);
+                white-space: nowrap;
+            }
+
+            .admin-table tbody tr {
+                border-bottom: 1px solid rgba(76,175,80,0.07);
+                transition: background 0.15s;
+            }
+
+                .admin-table tbody tr:hover {
+                    background: #f8fdf9;
+                }
+
+            .admin-table tbody td {
+                padding: 12px 16px;
+                vertical-align: middle;
+                color: #2c3e2d;
+            }
+
+        /* ── User Chip ──────────────────────────────── */
+        .user-chip {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient( 135deg,#2d8a4e,#4caf50);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-chip-sm {
+            width: 30px;
+            height: 30px;
+            font-size: 0.75rem;
+        }
+
+        /* ── Confidence Bar ─────────────────────────── */
+        .conf-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .conf-bar-mini {
+            width: 60px;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 99px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .conf-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.6s ease;
+        }
+
+        .conf-text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #2c3e2d;
+            white-space: nowrap;
+        }
+
+        /* ── Status Pill ────────────────────────────── */
+        .status-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        .status-completed {
+            background: rgba(76,175,80,0.1);
+            color: #2d8a4e;
+            border: 1px solid rgba(76,175,80,0.25);
+        }
+
+        .status-pending {
+            background: rgba(249,168,37,0.1);
+            color: #e65100;
+            border: 1px solid rgba(249,168,37,0.3);
+        }
+
+        .status-failed {
+            background: rgba(229,57,53,0.1);
+            color: #c62828;
+            border: 1px solid rgba(229,57,53,0.25);
+        }
+
+        /* ── Disease Bar ────────────────────────────── */
+        .disease-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .disease-bar-label {
+            font-size: 0.8rem;
+            color: #2c3e2d;
+            font-weight: 500;
+            width: 130px;
+            flex-shrink: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-transform: capitalize;
+        }
+
+        .disease-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: #f0faf3;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .disease-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient( 90deg,#2d8a4e,#4caf50);
+            transition: width 1s ease;
+        }
+
+        .disease-bar-count {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2d8a4e;
+            width: 24px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        /* ── Recent Users ───────────────────────────── */
+        .recent-user-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(76,175,80,0.07);
+        }
+
+            .recent-user-row:last-child {
+                border-bottom: none;
+            }
+
+        /* ── Responsive ─────────────────────────────── */
+        @@media (max-width: 768px) {
+            .quick-actions-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .qa-buttons {
+                width: 100%
+            }
+
+            .qa-btn {
+                flex: 1;
+                justify-content: center
+            }
+
+            .admin-top-bar .d-flex {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .qa-btn span {
+                display: none
+            }
+
+            .qa-btn {
+                padding: 10px
+            }
+        }
+    </style>
+
+    <script>
+        // Animate confidence bars on load
+        document.addEventListener('DOMContentLoaded',
+            function () {
+                document.querySelectorAll('.conf-fill')
+                    .forEach(bar => {
+                        const w = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = w;
+                        }, 300);
+                    });
+
+                // Animate disease bars
+                document.querySelectorAll('.disease-bar-fill')
+                    .forEach(bar => {
+                        const w = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = w;
+                        }, 500);
+                    });
+            });
+    </script>
+}

@@ -1,0 +1,285 @@
+﻿@{
+    ViewData["Title"] = "Irrigation Systems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="py-5 text-white"
+         style="background: linear-gradient(
+    135deg, #006064, #00838f, #26c6da);">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a asp-controller="Services"
+                               asp-action="Index"
+                               class="text-white-50
+                                text-decoration-none">
+                                Services
+                            </a>
+                        </li>
+                        <li class="breadcrumb-item
+                            text-white active">
+                            Irrigation Systems
+                        </li>
+                    </ol>
+                </nav>
+                <span class="badge bg-white text-info
+                    rounded-pill px-3 py-2 mb-3">
+                    <i class="fas fa-tint me-1"></i>
+                    Water Smart
+                </span>
+                <h1 class="display-5 fw-bold mb-3">
+                    Modern Irrigation Solutions
+                </h1>
+                <p class="lead opacity-75">
+                    Smart water management systems that
+                    deliver the right amount of water to
+                    your crops at exactly the right time,
+                    saving up to 50% water waste.
+                </p>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div style="font-size:140px;opacity:0.2;">
+                    💧
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- System Types -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Irrigation Systems We Install</h2>
+            <p class="text-muted">
+                Choose the right system for your farm size
+                and crop type
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Drip Irrigation -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4
+                    shadow-sm h-100 overflow-hidden
+                    service-card">
+                    <div class="p-4 text-white text-center"
+                         style="background: linear-gradient(
+                        135deg,#006064,#00838f);">
+                        <i class="fas fa-tint fa-3x
+                        mb-3 opacity-75"></i>
+                        <h5 class="fw-bold mb-0">
+                            Drip Irrigation
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted small mb-3">
+                            Delivers water directly to the root
+                            zone through a network of pipes
+                            and emitters. Most water-efficient
+                            method available.
+                        </p>
+                        <ul class="list-unstyled small mb-3">
+                            @foreach (var f in new[] {
+                                "Up to 50% water savings",
+                                "Reduces weed growth",
+                                "Ideal for vegetables & orchards",
+                                "Fertilizer injection compatible"
+                            })
+                            {
+                                <li class="mb-1">
+                                    <i class="fas fa-check
+                                    text-info me-2"></i>
+                                    @f
+                                </li>
+                            }
+                        </ul>
+                        <div class="badge bg-info bg-opacity-10
+                            text-info border border-info
+                            border-opacity-25 p-2">
+                            Best for: Row crops, vegetables,
+                            fruit trees
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sprinkler System -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4
+                    shadow-sm h-100 overflow-hidden
+                    service-card">
+                    <div class="p-4 text-white text-center"
+                         style="background: linear-gradient(
+                        135deg,#1565c0,#1976d2);">
+                        <i class="fas fa-shower fa-3x
+                        mb-3 opacity-75"></i>
+                        <h5 class="fw-bold mb-0">
+                            Sprinkler Systems
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted small mb-3">
+                            Overhead sprinkler systems that
+                            distribute water evenly across
+                            large field areas, mimicking
+                            natural rainfall.
+                        </p>
+                        <ul class="list-unstyled small mb-3">
+                            @foreach (var f in new[] {
+                                "Even water distribution",
+                                "Suitable for flat terrain",
+                                "Frost protection capability",
+                                "Easy automation"
+                            })
+                            {
+                                <li class="mb-1">
+                                    <i class="fas fa-check
+                                    text-primary me-2"></i>
+                                    @f
+                                </li>
+                            }
+                        </ul>
+                        <div class="badge bg-primary
+                            bg-opacity-10 text-primary
+                            border border-primary
+                            border-opacity-25 p-2">
+                            Best for: Wheat, rice, lawns,
+                            large fields
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Irrigation -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4
+                    shadow-sm h-100 overflow-hidden
+                    service-card">
+                    <div class="p-4 text-white text-center"
+                         style="background: linear-gradient(
+                        135deg,#1b5e20,#2e7d32);">
+                        <i class="fas fa-robot fa-3x
+                        mb-3 opacity-75"></i>
+                        <h5 class="fw-bold mb-0">
+                            Smart IoT Irrigation
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted small mb-3">
+                            Sensor-based automated irrigation
+                            that monitors soil moisture,
+                            weather conditions and crop
+                            water needs in real time.
+                        </p>
+                        <ul class="list-unstyled small mb-3">
+                            @foreach (var f in new[] {
+                                "Soil moisture sensors",
+                                "Mobile app control",
+                                "Weather integration",
+                                "Usage analytics"
+                            })
+                            {
+                                <li class="mb-1">
+                                    <i class="fas fa-check
+                                    text-success me-2"></i>
+                                    @f
+                                </li>
+                            }
+                        </ul>
+                        <div class="badge bg-success
+                            bg-opacity-10 text-success
+                            border border-success
+                            border-opacity-25 p-2">
+                            Best for: High-value crops,
+                            large farms
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Water Savings Stats -->
+<section class="py-5"
+         style="background: linear-gradient(
+    135deg,#006064,#00838f);">
+    <div class="container text-white text-center">
+        <h2 class="fw-bold mb-5">
+            The Impact of Smart Irrigation
+        </h2>
+        <div class="row g-4">
+            @foreach (var stat in new[] {
+                new { Value="50%", Label="Water Saved",
+                      Icon="fa-tint" },
+                new { Value="30%", Label="Cost Reduction",
+                      Icon="fa-money-bill-wave" },
+                new { Value="25%", Label="Yield Increase",
+                      Icon="fa-seedling" },
+                new { Value="200+", Label="Farms Served",
+                      Icon="fa-tractor" }
+            })
+            {
+                <div class="col-6 col-md-3">
+                    <div class="p-4">
+                        <i class="fas @stat.Icon fa-2x
+                        mb-3 opacity-75"></i>
+                        <div class="display-5 fw-bold mb-1">
+                            @stat.Value
+                        </div>
+                        <div class="opacity-75 small">
+                            @stat.Label
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h3 class="fw-bold mb-3">
+            Ready to Upgrade Your Irrigation?
+        </h3>
+        <p class="text-muted mb-4">
+            Our irrigation engineers will design the
+            perfect system for your farm's specific needs.
+        </p>
+        <div class="d-flex gap-3 justify-content-center
+            flex-wrap">
+            <a asp-controller="Services"
+               asp-action="Index"
+               class="btn btn-outline-info btn-lg rounded-3">
+                <i class="fas fa-arrow-left me-2"></i>
+                All Services
+            </a>
+            <a asp-controller="Crop"
+               asp-action="UploadIssue"
+               class="btn btn-success btn-lg rounded-3">
+                <i class="fas fa-microscope me-2"></i>
+                Analyze My Crop
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .service-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .service-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.1) !important;
+            }
+    </style>
+}

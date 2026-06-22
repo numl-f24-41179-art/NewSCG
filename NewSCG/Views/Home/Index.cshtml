@@ -1,0 +1,1321 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int totalDiseases = ViewBag.TotalDiseases ?? 50;
+    int totalCrops = ViewBag.TotalCrops ?? 30;
+    int totalReports = ViewBag.TotalReports ?? 1200;
+}
+
+<!-- ══════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════ -->
+<section class="hero-section position-relative overflow-hidden">
+
+    <!-- Animated background blobs -->
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <div class="container py-5 position-relative"
+         style="z-index:2">
+        <div class="row align-items-center
+            min-vh-85 g-5 py-5">
+
+            <!-- Left: Text -->
+            <div class="col-lg-6"
+                 data-aos="fade-right">
+
+                <div class="hero-badge mb-4">
+                    <i class="fas fa-robot me-2"></i>
+                    AI-Powered Agriculture
+                </div>
+
+                <h1 class="hero-title mb-4">
+                    Protect Your Crops<br />
+                    with <span class="text-gradient">
+                    Smart AI
+                </span><br />
+                Detection
+            </h1>
+
+            <p class="hero-desc mb-5">
+                Upload a photo of your crop and get
+                instant disease diagnosis, treatment
+                recommendations, and farm management
+                insights — powered by deep learning AI
+                trained on the PlantVillage dataset.
+            </p>
+
+            <div class="hero-btns mb-5">
+                <a asp-controller="Crop"
+                   asp-action="UploadIssue"
+                   class="btn btn-hero-primary me-3">
+                    <i class="fas fa-microscope me-2"></i>
+                    Analyze My Crop
+                </a>
+                <a asp-controller="Disease"
+                   asp-action="Index"
+                   class="btn btn-hero-outline">
+                    <i class="fas fa-book me-2"></i>
+                    Disease Library
+                </a>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="hero-stats-row">
+                <div class="hero-stat-item">
+                    <div class="hero-stat-val"
+                         data-count="@totalDiseases">
+                        0
+                    </div>
+                    <div class="hero-stat-label">
+                        Diseases
+                    </div>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-val"
+                         data-count="95">
+                        0
+                    </div>
+                    <div class="hero-stat-label">
+                        % Accuracy
+                    </div>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-val"
+                         data-count="@totalReports">
+                        0
+                    </div>
+                    <div class="hero-stat-label">
+                        Reports Generated
+                    </div>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-val">
+                        &lt;3s
+                    </div>
+                    <div class="hero-stat-label">
+                        Analysis Time
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Visual Card -->
+        <div class="col-lg-6"
+             data-aos="fade-left" data-aos-delay="200">
+            <div class="hero-visual-card">
+
+                <!-- Main illustration -->
+                <div class="hero-illustration">
+                    <div class="hero-icon-ring">
+                        <i class="fas fa-seedling
+                        hero-center-icon"></i>
+                    </div>
+                    <div class="orbit orbit-1">
+                        <div class="orbit-dot"
+                             style="--delay:0s">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="orbit orbit-2">
+                        <div class="orbit-dot"
+                             style="--delay:1.5s">
+                            <i class="fas fa-bacteria"></i>
+                        </div>
+                    </div>
+                    <div class="orbit orbit-3">
+                        <div class="orbit-dot"
+                             style="--delay:3s">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating result card -->
+                <div class="hero-float-card
+                    hero-float-top-right"
+                     data-aos="zoom-in"
+                     data-aos-delay="600">
+                    <div class="float-card-icon
+                        float-card-success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <div class="float-card-title">
+                            Healthy Crop
+                        </div>
+                        <div class="float-card-sub">
+                            Confidence: 94.2%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating AI card -->
+                <div class="hero-float-card
+                    hero-float-bottom-left"
+                     data-aos="zoom-in"
+                     data-aos-delay="800">
+                    <div class="float-card-icon
+                        float-card-primary">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="w-100">
+                        <div class="float-card-title">
+                            AI Analyzing...
+                        </div>
+                        <div class="progress mt-1"
+                             style="height:5px">
+                            <div class="progress-bar
+                                bg-success
+                                progress-animated"
+                                 style="width:78%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wave divider -->
+<div class="hero-wave">
+    <svg viewBox="0 0 1440 80"
+         xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80
+        L0,80 Z" fill="#ffffff" />
+    </svg>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════ -->
+<section class="section-how py-6 bg-white">
+    <div class="container">
+        <div class="text-center mb-5"
+             data-aos="fade-up">
+            <span class="section-tag">Simple Process</span>
+            <h2 class="section-title mt-2">
+                How NewSCG Works
+            </h2>
+            <p class="section-sub">
+                Three simple steps to protect your crops
+                from disease
+            </p>
+        </div>
+
+        <div class="row g-4 position-relative">
+
+            <!-- Connector line (desktop) -->
+            <div class="how-connector
+            d-none d-lg-block"></div>
+
+            @{
+                var steps = new[]
+                {
+                    new {
+                        Icon = "fa-camera",
+                        Color = "success",
+                        Num = "01",
+                        Title = "Upload Photo",
+                        Desc = "Take a clear, well-lit photo of "
+                             + "your affected crop and upload it "
+                             + "through our simple interface."
+                    },
+                    new {
+                        Icon = "fa-robot",
+                        Color = "primary",
+                        Num = "02",
+                        Title = "AI Analyzes",
+                        Desc = "Our deep learning model trained on "
+                             + "50,000+ PlantVillage images analyzes "
+                             + "your crop in under 3 seconds."
+                    },
+                    new {
+                        Icon = "fa-prescription-bottle",
+                        Color = "warning",
+                        Num = "03",
+                        Title = "Get Treatment",
+                        Desc = "Receive instant diagnosis with disease "
+                             + "name, symptoms, recommended treatments "
+                             + "and prevention tips."
+                    }
+                };
+
+                int stepIdx = 0;
+            }
+
+            @foreach (var step in steps)
+            {
+                <div class="col-lg-4"
+                     data-aos="fade-up"
+                     data-aos-delay="@(stepIdx * 150)">
+                    <div class="how-card text-center">
+                        <div class="how-step-num">
+                            @step.Num
+                        </div>
+                        <div class="how-icon-wrap
+                            how-icon-@step.Color">
+                            <i class="fas @step.Icon"></i>
+                        </div>
+                        <h5 class="how-card-title">
+                            @step.Title
+                        </h5>
+                        <p class="how-card-desc">
+                            @step.Desc
+                        </p>
+                    </div>
+                </div>
+
+                stepIdx++;
+            }
+        </div>
+
+        <div class="text-center mt-5"
+             data-aos="fade-up">
+            <a asp-controller="Crop"
+               asp-action="UploadIssue"
+               class="btn btn-hero-primary">
+                <i class="fas fa-microscope me-2"></i>
+                Get Started — It's Free
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════ -->
+<section class="section-features py-6"
+         style="background:#f8fdf9">
+    <div class="container">
+        <div class="text-center mb-5"
+             data-aos="fade-up">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title mt-2">
+                Powerful Features
+            </h2>
+            <p class="section-sub">
+                Everything you need to keep your crops
+                healthy and your farm productive
+            </p>
+        </div>
+
+        <div class="row g-4">
+            @{
+                var features = new[]
+                {
+                    new { Icon="fa-bolt", Color="#f9a825",
+                          Bg="#fff8e1",
+                          Title="Instant Results",
+                          Desc="Disease diagnosis in under 3 "
+                             + "seconds using optimized "
+                             + "ONNX runtime." },
+                    new { Icon="fa-shield-alt", Color="#2d8a4e",
+                          Bg="#f0faf3",
+                          Title="High Accuracy",
+                          Desc="95%+ accuracy trained on the "
+                             + "PlantVillage dataset with "
+                             + "50,000+ images." },
+                    new { Icon="fa-history", Color="#0288d1",
+                          Bg="#e1f5fe",
+                          Title="Report History",
+                          Desc="Every analysis is saved so "
+                             + "you can track your farm's "
+                             + "health over time." },
+                    new { Icon="fa-mobile-alt", Color="#e53935",
+                          Bg="#fce4ec",
+                          Title="Mobile Friendly",
+                          Desc="Fully responsive design. "
+                             + "Use NewSCG on any device "
+                             + "right from the field." },
+                    new { Icon="fa-leaf", Color="#2d8a4e",
+                          Bg="#f0faf3",
+                          Title="Multi-Crop Support",
+                          Desc="Supports wheat, rice, maize, "
+                             + "tomato, potato, cotton "
+                             + "and more." },
+                    new { Icon="fa-lock", Color="#6a1b9a",
+                          Bg="#f3e5f5",
+                          Title="Secure & Private",
+                          Desc="Your farm data is encrypted "
+                             + "and never shared with "
+                             + "third parties." }
+                };
+            }
+
+            @foreach (var feat in features)
+            {
+                <div class="col-sm-6 col-lg-4"
+                     data-aos="fade-up">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon-wrap"
+                             style="background:@feat.Bg">
+                            <i class="fas @feat.Icon"
+                               style="color:@feat.Color">
+                            </i>
+                        </div>
+                        <h5 class="feature-title">
+                            @feat.Title
+                        </h5>
+                        <p class="feature-desc">
+                            @feat.Desc
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SUPPORTED CROPS TICKER
+══════════════════════════════════════════ -->
+<section class="crops-ticker py-4 bg-white">
+    <div class="container">
+        <p class="text-center text-muted small
+            fw-semibold mb-3 text-uppercase
+            letter-spacing">
+            Supported Crops
+        </p>
+    </div>
+    <div class="ticker-wrapper">
+        <div class="ticker-track">
+            @{
+                var crops = new[]
+                {
+                    ("🌾", "Wheat"),   ("🍅", "Tomato"),
+                    ("🍚", "Rice"),    ("🥔", "Potato"),
+                    ("🌽", "Maize"),   ("🍇", "Grape"),
+                    ("🌿", "Cotton"),  ("🍎", "Apple"),
+                    ("🌾", "Wheat"),   ("🍅", "Tomato"),
+                    ("🍚", "Rice"),    ("🥔", "Potato"),
+                    ("🌽", "Maize"),   ("🍇", "Grape"),
+                    ("🌿", "Cotton"),  ("🍎", "Apple"),
+                };
+            }
+            @foreach (var crop in crops)
+            {
+                <div class="ticker-item">
+                    <span class="ticker-emoji">
+                        @crop.Item1
+                    </span>
+                    <span class="ticker-name">
+                        @crop.Item2
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="section-testimonials py-6"
+         style="background:#f8fdf9">
+    <div class="container">
+        <div class="text-center mb-5"
+             data-aos="fade-up">
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title mt-2">
+                Trusted by Farmers
+            </h2>
+        </div>
+
+        <div class="row g-4">
+            @{
+                var testimonials = new[]
+                {
+                    new {
+                        Name = "Muhammad Asad",
+                        Location = "Lahore, Punjab",
+                        Initial = "M",
+                        Stars = 5,
+                        Text = "NewSCG saved my wheat crop! "
+                             + "I uploaded a photo and within "
+                             + "seconds knew it was leaf rust "
+                             + "with exact treatment steps."
+                    },
+                    new {
+                        Name = "Fatima Malik",
+                        Location = "Sindh",
+                        Initial = "F",
+                        Stars = 5,
+                        Text = "The AI accuracy is impressive. "
+                             + "Diagnosed my tomato blight "
+                             + "correctly before it spread to "
+                             + "the whole field. Saved the season."
+                    },
+                    new {
+                        Name = "Abdul Kareem",
+                        Location = "KPK",
+                        Initial = "A",
+                        Stars = 5,
+                        Text = "Easy to use even from my phone "
+                             + "in the field. The treatment "
+                             + "recommendations are practical "
+                             + "and affordable."
+                    }
+                };
+            }
+
+            @foreach (var t in testimonials)
+            {
+                <div class="col-md-4"
+                     data-aos="fade-up">
+                    <div class="testimonial-card h-100">
+                        <div class="testimonial-stars mb-3">
+                            @for (int s = 0; s < t.Stars; s++)
+                            {
+                                <i class="fas fa-star
+                                text-warning"></i>
+                            }
+                        </div>
+                        <p class="testimonial-text">
+                            "@t.Text"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                @t.Initial
+                            </div>
+                            <div>
+                                <div class="testimonial-name">
+                                    @t.Name
+                                </div>
+                                <div class="testimonial-loc">
+                                    <i class="fas
+                                    fa-map-marker-alt
+                                    me-1"></i>
+                                    @t.Location
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CTA BANNER
+══════════════════════════════════════════ -->
+<section class="cta-section position-relative
+    overflow-hidden py-6">
+    <div class="cta-blob cta-blob-1"></div>
+    <div class="cta-blob cta-blob-2"></div>
+
+    <div class="container text-center
+        position-relative" style="z-index:2">
+        <div data-aos="zoom-in">
+            <h2 class="cta-title text-white mb-3">
+                Ready to Protect Your Farm?
+            </h2>
+            <p class="cta-desc text-white
+                opacity-75 mb-5">
+                Join thousands of farmers using AI to
+                detect crop diseases early and save
+                their harvest every season.
+            </p>
+            <div class="cta-btns">
+                <a asp-controller="Account"
+                   asp-action="Register"
+                   class="btn btn-white btn-cta me-3">
+                    <i class="fas fa-user-plus me-2"></i>
+                    Create Free Account
+                </a>
+                <a asp-controller="Crop"
+                   asp-action="UploadIssue"
+                   class="btn btn-cta-outline">
+                    <i class="fas fa-microscope me-2"></i>
+                    Try Without Account
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        /* ── Counter Animation ────────────────────────────── */
+        function animateCounters() {
+            document.querySelectorAll('[data-count]')
+                .forEach(el => {
+                const target = parseInt(el.dataset.count);
+                let current  = 0;
+                const step   = Math.ceil(target / 60);
+
+                const timer = setInterval(() => {
+                    current = Math.min(current + step, target);
+                    el.textContent = current.toLocaleString();
+                    if (current >= target) clearInterval(timer);
+                }, 25);
+            });
+        }
+
+        /* ── Intersection Observer for counters ──────────── */
+        const statsSection = document.querySelector(
+            '.hero-stats-row');
+        if (statsSection) {
+            const obs = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) {
+                    animateCounters();
+                    obs.disconnect();
+                }
+            }, { threshold: 0.5 });
+            obs.observe(statsSection);
+        }
+
+        /* ── AOS (Animate On Scroll) init ────────────────── */
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 700,
+                once: true,
+                easing: 'ease-out-cubic'
+            });
+        }
+    </script>
+
+    <style>
+        /* ── Hero ──────────────────────────────────────── */
+        .hero-section {
+            background: linear-gradient( 145deg,#f0faf3 0%,#e8f5e9 55%,#f9fbe7 100%);
+            padding-top: 2rem;
+        }
+
+        .min-vh-85 {
+            min-height: 85vh
+        }
+
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .hero-blob-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient( circle,rgba(76,175,80,0.3),transparent);
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero-blob-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient( circle,rgba(33,150,243,0.15),transparent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .hero-blob-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient( circle,rgba(249,168,37,0.15),transparent);
+            top: 40%;
+            left: 40%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 18px;
+            border-radius: 99px;
+            background: rgba(76,175,80,0.12);
+            border: 1px solid rgba(76,175,80,0.3);
+            color: #2d8a4e;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #0d2818;
+            letter-spacing: -0.02em;
+        }
+
+        .text-gradient {
+            background: linear-gradient( 135deg,#2d8a4e,#4caf50,#81c784);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            color: #5a7a62;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .btn-hero-primary {
+            padding: 14px 32px;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#2d8a4e,#4caf50);
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            box-shadow: 0 4px 20px rgba(45,138,78,0.35);
+            display: inline-flex;
+            align-items: center;
+        }
+
+            .btn-hero-primary:hover {
+                transform: translateY(-3px);
+                color: #fff;
+                box-shadow: 0 8px 28px rgba(45,138,78,0.45);
+            }
+
+        .btn-hero-outline {
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: 2px solid #2d8a4e;
+            color: #2d8a4e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+        }
+
+            .btn-hero-outline:hover {
+                background: #2d8a4e;
+                color: #fff;
+                transform: translateY(-3px);
+            }
+
+        .hero-stats-row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-item {
+            text-align: center
+        }
+
+        .hero-stat-val {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d8a4e;
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: #5a7a62;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            height: 36px;
+            background: rgba(45,138,78,0.2);
+        }
+
+        /* ── Hero Visual ──────────────────────────────── */
+        .hero-visual-card {
+            background: rgba(255,255,255,0.6);
+            border-radius: 24px;
+            border: 1px solid rgba(76,175,80,0.15);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 8px 40px rgba(13,40,24,0.08);
+        }
+
+        .hero-illustration {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-icon-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#2d8a4e,#4caf50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 16px rgba(76,175,80,0.1), 0 0 0 32px rgba(76,175,80,0.05);
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-center-icon {
+            font-size: 2.5rem;
+            color: #fff;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @@keyframes pulse {
+            0%, 100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.1)
+            }
+        }
+
+        .orbit {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(76,175,80,0.25);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+        }
+
+        .orbit-1 {
+            width: 150px;
+            height: 150px;
+            animation: spin 8s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 200px;
+            height: 200px;
+            animation: spin 12s linear infinite reverse;
+        }
+
+        .orbit-3 {
+            width: 250px;
+            height: 250px;
+            animation: spin 16s linear infinite;
+        }
+        @@keyframes spin {
+            from {
+                transform: translate(-50%,-50%) rotate(0deg)
+            }
+
+            to {
+                transform: translate(-50%,-50%) rotate(360deg)
+            }
+        }
+
+        .orbit-dot {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid rgba(76,175,80,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #2d8a4e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .hero-float-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(76,175,80,0.12);
+            min-width: 180px;
+            font-size: 0.82rem;
+        }
+
+        .hero-float-top-right {
+            top: 20px;
+            right: -20px;
+        }
+
+        .hero-float-bottom-left {
+            bottom: 30px;
+            left: -20px;
+        }
+
+        .float-card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .float-card-success {
+            background: rgba(76,175,80,0.1);
+            color: #2d8a4e;
+        }
+
+        .float-card-primary {
+            background: rgba(33,150,243,0.1);
+            color: #0288d1;
+        }
+
+        .float-card-title {
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: #1a2e1f;
+        }
+
+        .float-card-sub {
+            font-size: 0.75rem;
+            color: #5a7a62;
+        }
+
+        .progress-animated {
+            animation: progress-fill 2s ease-in-out infinite alternate;
+        }
+        @@keyframes progress-fill {
+            from {
+                width: 45%
+            }
+
+            to {
+                width: 90%
+            }
+        }
+
+        /* ── Wave ─────────────────────────────────────── */
+        .hero-wave {
+            position: relative;
+            margin-top: -2px;
+            line-height: 0;
+        }
+
+            .hero-wave svg {
+                display: block;
+                width: 100%
+            }
+
+        /* ── Section Common ───────────────────────────── */
+        .py-6 {
+            padding-top: 5rem;
+            padding-bottom: 5rem
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: rgba(76,175,80,0.1);
+            color: #2d8a4e;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0d2818;
+            letter-spacing: -0.02em;
+        }
+
+        .section-sub {
+            color: #5a7a62;
+            font-size: 1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ── How It Works ─────────────────────────────── */
+        .how-connector {
+            position: absolute;
+            top: 80px;
+            left: calc(16.66% + 60px);
+            right: calc(16.66% + 60px);
+            height: 2px;
+            background: linear-gradient( 90deg,#4caf50,#81c784,#4caf50);
+            background-size: 200% auto;
+            animation: shimmer 2s linear infinite;
+        }
+        @@keyframes shimmer {
+            to {
+                background-position: 200% center
+            }
+        }
+
+        .how-card {
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            background: #fff;
+            border: 1px solid rgba(76,175,80,0.1);
+            box-shadow: 0 4px 24px rgba(13,40,24,0.06);
+            transition: transform 0.25s,box-shadow 0.25s;
+            position: relative;
+        }
+
+            .how-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 40px rgba(13,40,24,0.12);
+            }
+
+        .how-step-num {
+            position: absolute;
+            top: -14px;
+            right: 20px;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(76,175,80,0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .how-icon-wrap {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.8rem;
+            transition: transform 0.25s;
+        }
+
+        .how-card:hover .how-icon-wrap {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .how-icon-success {
+            background: rgba(76,175,80,0.1);
+            color: #2d8a4e;
+        }
+
+        .how-icon-primary {
+            background: rgba(33,150,243,0.1);
+            color: #0288d1;
+        }
+
+        .how-icon-warning {
+            background: rgba(249,168,37,0.1);
+            color: #e65100;
+        }
+
+        .how-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #0d2818;
+        }
+
+        .how-card-desc {
+            color: #5a7a62;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ── Features ─────────────────────────────────── */
+        .feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 1.75rem;
+            border: 1px solid rgba(76,175,80,0.08);
+            box-shadow: 0 4px 20px rgba(13,40,24,0.05);
+            transition: transform 0.25s,box-shadow 0.25s;
+        }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 36px rgba(13,40,24,0.1);
+            }
+
+        .feature-icon-wrap {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            color: #0d2818;
+        }
+
+        .feature-desc {
+            color: #5a7a62;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ── Ticker ───────────────────────────────────── */
+        .ticker-wrapper {
+            overflow: hidden;
+            width: 100%;
+            -webkit-mask-image: linear-gradient( to right,transparent,black 10%, black 90%,transparent);
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 2rem;
+            animation: ticker 30s linear infinite;
+            width: max-content;
+        }
+        @@keyframes ticker {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 99px;
+            background: #fff;
+            border: 1px solid rgba(76,175,80,0.15);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            white-space: nowrap;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #2d8a4e;
+        }
+
+        .ticker-emoji {
+            font-size: 1.2rem
+        }
+
+        /* ── Testimonials ─────────────────────────────── */
+        .testimonial-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(76,175,80,0.1);
+            box-shadow: 0 4px 24px rgba(13,40,24,0.06);
+            transition: transform 0.25s,box-shadow 0.25s;
+            position: relative;
+        }
+
+            .testimonial-card::before {
+                content: '\201C';
+                font-size: 5rem;
+                color: rgba(76,175,80,0.1);
+                position: absolute;
+                top: -10px;
+                left: 20px;
+                line-height: 1;
+                font-family: Georgia,serif;
+            }
+
+            .testimonial-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 36px rgba(13,40,24,0.1);
+            }
+
+        .testimonial-text {
+            color: #5a7a62;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient( 135deg,#2d8a4e,#4caf50);
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #0d2818;
+        }
+
+        .testimonial-loc {
+            font-size: 0.78rem;
+            color: #5a7a62;
+        }
+
+        /* ── CTA ──────────────────────────────────────── */
+        .cta-section {
+            background: linear-gradient( 135deg,#0d2818,#1a4731,#2d8a4e);
+        }
+
+        .cta-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .cta-blob-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(76,175,80,0.2);
+            top: -100px;
+            right: -100px;
+        }
+
+        .cta-blob-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(33,150,243,0.1);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .cta-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-desc {
+            font-size: 1.05rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #2d8a4e;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.25s;
+        }
+
+            .btn-white:hover {
+                background: #f0faf3;
+                color: #1a4731;
+                transform: translateY(-3px);
+            }
+
+        .btn-cta-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.5);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.25s;
+        }
+
+            .btn-cta-outline:hover {
+                background: rgba(255,255,255,0.1);
+                border-color: #fff;
+                color: #fff;
+                transform: translateY(-3px);
+            }
+
+        .letter-spacing {
+            letter-spacing: 0.08em
+        }
+
+        /* ── Responsive ───────────────────────────────── */
+        @@media (max-width:991px) {
+            .hero-title {
+                font-size: 2.2rem
+            }
+
+            .hero-float-card {
+                display: none
+            }
+
+            .how-connector {
+                display: none
+            }
+
+            .cta-title {
+                font-size: 1.8rem
+            }
+        }
+
+        @@media (max-width:576px) {
+            .hero-title {
+                font-size: 1.8rem
+            }
+
+            .hero-stats-row {
+                gap: 1rem
+            }
+
+            .hero-stat-divider {
+                display: none
+            }
+
+            .btn-hero-primary,
+            .btn-hero-outline {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 1rem
+            }
+
+            .hero-btns {
+                display: flex;
+                flex-direction: column
+            }
+
+            .cta-btns .btn-white,
+            .cta-btns .btn-cta-outline {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 1rem;
+                margin-right: 0
+            }
+        }
+    </style>
+}

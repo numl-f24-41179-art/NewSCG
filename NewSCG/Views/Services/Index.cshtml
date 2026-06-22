@@ -1,0 +1,429 @@
+﻿@{
+    ViewData["Title"] = "Our Services";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero -->
+<section class="py-5 text-white"
+         style="background: linear-gradient(
+    135deg, #1a5c32 0%, #2d8a4e 60%,
+    #4caf50 100%);">
+    <div class="container py-4 text-center">
+        <span class="badge bg-white text-success
+            rounded-pill px-3 py-2 mb-3">
+            <i class="fas fa-leaf me-1"></i>
+            What We Offer
+        </span>
+        <h1 class="display-5 fw-bold mb-3">
+            Our Agricultural Services
+        </h1>
+        <p class="lead opacity-75 mb-0">
+            Comprehensive farm solutions powered by
+            AI and modern agricultural science
+        </p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Organic Farming -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm service-card overflow-hidden">
+                    <div class="card-img-top d-flex
+                        align-items-center
+                        justify-content-center"
+                         style="height:160px;
+                        background: linear-gradient(
+                        135deg,#e8f5e9,#c8e6c9);">
+                        <i class="fas fa-leaf text-success"
+                           style="font-size:60px;
+                        opacity:0.5;"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center
+                            gap-3 mb-3">
+                            <div class="service-icon bg-success
+                                bg-opacity-10 rounded-3
+                                d-flex align-items-center
+                                justify-content-center"
+                                 style="width:48px;height:48px;">
+                                <i class="fas fa-leaf
+                                text-success"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">
+                                Organic Farming
+                            </h5>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Sustainable farming practices that
+                            protect the environment while
+                            maximizing yield. Certified organic
+                            methods for healthier produce.
+                        </p>
+                        <ul class="list-unstyled small
+                            text-muted mb-4">
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Natural pest control
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Organic soil enrichment
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Chemical-free cultivation
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent
+                        border-0 px-4 pb-4">
+                        <a asp-controller="Services"
+                           asp-action="OrganicFarming"
+                           class="btn btn-success
+                            w-100 rounded-3">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crop Production -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm service-card overflow-hidden">
+                    <div class="card-img-top d-flex
+                        align-items-center
+                        justify-content-center"
+                         style="height:160px;
+                        background: linear-gradient(
+                        135deg,#fff8e1,#ffecb3);">
+                        <i class="fas fa-seedling text-warning"
+                           style="font-size:60px;
+                        opacity:0.5;"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center
+                            gap-3 mb-3">
+                            <div class="service-icon bg-warning
+                                bg-opacity-10 rounded-3
+                                d-flex align-items-center
+                                justify-content-center"
+                                 style="width:48px;height:48px;">
+                                <i class="fas fa-seedling
+                                text-warning"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">
+                                Crop Production
+                            </h5>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Expert guidance on high-yield crop
+                            cultivation techniques. From seed
+                            selection to harvest optimization.
+                        </p>
+                        <ul class="list-unstyled small
+                            text-muted mb-4">
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Seed selection guidance
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Yield optimization
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Harvest planning
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent
+                        border-0 px-4 pb-4">
+                        <a asp-controller="Services"
+                           asp-action="CropProduction"
+                           class="btn btn-warning text-dark
+                            w-100 rounded-3">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Farm Management -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm service-card overflow-hidden">
+                    <div class="card-img-top d-flex
+                        align-items-center
+                        justify-content-center"
+                         style="height:160px;
+                        background: linear-gradient(
+                        135deg,#e3f2fd,#bbdefb);">
+                        <i class="fas fa-tractor text-primary"
+                           style="font-size:60px;
+                        opacity:0.5;"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center
+                            gap-3 mb-3">
+                            <div class="service-icon bg-primary
+                                bg-opacity-10 rounded-3
+                                d-flex align-items-center
+                                justify-content-center"
+                                 style="width:48px;height:48px;">
+                                <i class="fas fa-tractor
+                                text-primary"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">
+                                Farm Management
+                            </h5>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Complete farm management solutions
+                            including resource planning, worker
+                            coordination and crop scheduling.
+                        </p>
+                        <ul class="list-unstyled small
+                            text-muted mb-4">
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Resource planning
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Crop scheduling
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Cost management
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent
+                        border-0 px-4 pb-4">
+                        <a asp-controller="Services"
+                           asp-action="FarmManagement"
+                           class="btn btn-primary
+                            w-100 rounded-3">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soil Improvement -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm service-card overflow-hidden">
+                    <div class="card-img-top d-flex
+                        align-items-center
+                        justify-content-center"
+                         style="height:160px;
+                        background: linear-gradient(
+                        135deg,#fce4ec,#f8bbd0);">
+                        <i class="fas fa-mountain text-danger"
+                           style="font-size:60px;
+                        opacity:0.5;"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center
+                            gap-3 mb-3">
+                            <div class="service-icon bg-danger
+                                bg-opacity-10 rounded-3
+                                d-flex align-items-center
+                                justify-content-center"
+                                 style="width:48px;height:48px;">
+                                <i class="fas fa-mountain
+                                text-danger"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">
+                                Soil Improvement
+                            </h5>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Scientific soil analysis and
+                            improvement techniques to enhance
+                            fertility and crop productivity.
+                        </p>
+                        <ul class="list-unstyled small
+                            text-muted mb-4">
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Soil pH testing
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Nutrient analysis
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Fertilizer planning
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent
+                        border-0 px-4 pb-4">
+                        <a asp-controller="Services"
+                           asp-action="SoilImprovement"
+                           class="btn btn-danger
+                            w-100 rounded-3">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Irrigation Systems -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm service-card overflow-hidden">
+                    <div class="card-img-top d-flex
+                        align-items-center
+                        justify-content-center"
+                         style="height:160px;
+                        background: linear-gradient(
+                        135deg,#e0f7fa,#b2ebf2);">
+                        <i class="fas fa-tint text-info"
+                           style="font-size:60px;
+                        opacity:0.5;"></i>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center
+                            gap-3 mb-3">
+                            <div class="service-icon bg-info
+                                bg-opacity-10 rounded-3
+                                d-flex align-items-center
+                                justify-content-center"
+                                 style="width:48px;height:48px;">
+                                <i class="fas fa-tint
+                                text-info"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">
+                                Irrigation Systems
+                            </h5>
+                        </div>
+                        <p class="text-muted small mb-4">
+                            Modern water management solutions
+                            including drip irrigation, sprinkler
+                            systems and smart water scheduling.
+                        </p>
+                        <ul class="list-unstyled small
+                            text-muted mb-4">
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Drip irrigation setup
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Water conservation
+                            </li>
+                            <li class="mb-1">
+                                <i class="fas fa-check
+                                text-success me-2"></i>
+                                Smart scheduling
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent
+                        border-0 px-4 pb-4">
+                        <a asp-controller="Services"
+                           asp-action="IrrigationSystems"
+                           class="btn btn-info text-white
+                            w-100 rounded-3">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Disease Detection CTA Card -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 rounded-4
+                    shadow-sm overflow-hidden text-white"
+                     style="background: linear-gradient(
+                    135deg, #1a5c32, #2d8a4e);">
+                    <div class="card-body p-4 d-flex
+                        flex-column justify-content-center
+                        text-center">
+                        <i class="fas fa-robot fa-3x
+                        mb-4 opacity-75"></i>
+                        <h5 class="fw-bold mb-3">
+                            AI Disease Detection
+                        </h5>
+                        <p class="small opacity-75 mb-4">
+                            Upload a crop photo and get instant
+                            AI-powered disease diagnosis with
+                            treatment recommendations.
+                        </p>
+                        <a asp-controller="Crop"
+                           asp-action="UploadIssue"
+                           class="btn btn-white fw-semibold
+                            rounded-3"
+                           style="background:white;
+                            color:#2d8a4e;">
+                            <i class="fas fa-microscope me-2"></i>
+                            Try It Free
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h3 class="fw-bold mb-3">
+            Need a Custom Farm Solution?
+        </h3>
+        <p class="text-muted mb-4">
+            Our agricultural experts are ready to help
+            you build the right plan for your farm.
+        </p>
+        <a asp-controller="Home" asp-action="Index"
+           class="btn btn-success btn-lg rounded-3 px-5">
+            <i class="fas fa-phone me-2"></i>
+            Contact Us Today
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .service-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+            .service-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 16px 40px rgba(0,0,0,0.12) !important;
+            }
+    </style>
+}

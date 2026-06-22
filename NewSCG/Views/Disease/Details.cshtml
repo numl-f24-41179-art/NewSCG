@@ -1,0 +1,442 @@
+﻿@model NewSCG.ViewModels.DiseaseDetailsViewModel
+@{
+    ViewData["Title"] = Model.Disease.Name;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="disease-detail-section py-5">
+    <div class="container">
+
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a asp-action="Index" asp-controller="Disease"
+               class="btn btn-sm btn-outline-secondary rounded-3">
+                <i class="fas fa-arrow-left me-1"></i> Back to Library
+            </a>
+        </div>
+
+        <!-- Disease Header Card -->
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+
+                        <!-- Severity + Name -->
+                        <span class="@Model.SeverityBadgeClass mb-2 d-inline-block">
+                            @(Model.Disease.Severity ?? "Unknown") Severity
+                        </span>
+                        <h2 class="fw-bold mb-1">@Model.Disease.Name</h2>
+
+                        @if (!string.IsNullOrWhiteSpace(
+                            Model.Disease.ScientificName))
+                        {
+                            <p class="text-muted fst-italic mb-3">
+                                <i class="fas fa-flask me-1"></i>
+                                @Model.Disease.ScientificName
+                            </p>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(
+                            Model.Disease.Description))
+                        {
+                            <p class="text-muted">
+                                @Model.Disease.Description
+                            </p>
+                        }
+
+                        <!-- AI Model Label -->
+                        <div class="mt-3">
+                            <span class="badge bg-light text-dark border small">
+                                <i class="fas fa-robot me-1"></i>
+                                AI Label: @Model.Disease.ModelLabel
+                            </span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-4 text-center mt-4 mt-md-0">
+                        @if (!string.IsNullOrWhiteSpace(
+                            Model.Disease.ImagePath))
+                        {
+                            <img src="@Model.Disease.ImagePath"
+                                 alt="@Model.Disease.Name"
+                                 class="img-fluid rounded-4"
+                                 style="max-height: 220px;
+                            object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-danger bg-opacity-10
+                                rounded-4 d-flex
+                                align-items-center
+                                justify-content-center"
+                                 style="height: 180px;">
+                                <i class="fas fa-bacteria
+                                fa-4x text-danger
+                                opacity-50"></i>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prevention Timeline -->
+        <div class="card border-0 rounded-4 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-4">
+                    <i class="fas fa-calendar-alt
+                    text-primary me-2"></i>
+                    Treatment Action Timeline
+                </h6>
+                @{
+                    var timeline = new[]
+                    {
+                new {
+                    Day="Day 1",
+                    Icon="fa-bolt",
+                    Color="#e53935",
+                    Title="Immediate Action",
+                    Desc="Remove and dispose of "
+                       + "heavily infected leaves. "
+                       + "Apply first treatment.",
+                    Urgent=true
+                },
+                new {
+                    Day="Day 3",
+                    Icon="fa-flask",
+                    Color="#e65100",
+                    Title="First Treatment",
+                    Desc="Apply recommended fungicide "
+                       + "or treatment. Check for "
+                       + "spread to neighboring plants.",
+                    Urgent=false
+                },
+                new {
+                    Day="Day 7",
+                    Icon="fa-eye",
+                    Color="#0288d1",
+                    Title="Monitor Progress",
+                    Desc="Inspect treated plants. "
+                       + "Look for new lesions. "
+                       + "Apply second treatment "
+                       + "if needed.",
+                    Urgent=false
+                },
+                new {
+                    Day="Day 14",
+                    Icon="fa-sync",
+                    Color="#7b1fa2",
+                    Title="Follow-up Treatment",
+                    Desc="Apply second round of "
+                       + "treatment. Evaluate recovery "
+                       + "progress of affected plants.",
+                    Urgent=false
+                },
+                new {
+                    Day="Day 21",
+                    Icon="fa-check-circle",
+                    Color="#2d8a4e",
+                    Title="Assessment",
+                    Desc="Full recovery assessment. "
+                       + "Continue preventive measures "
+                       + "for the next growing cycle.",
+                    Urgent=false
+                }
+            };
+                }
+
+                <div class="timeline-container">
+                    @foreach (var item in timeline)
+                    {
+                        <div class="timeline-item">
+                            <div class="timeline-connector"></div>
+                            <div class="timeline-dot"
+                                 style="background:@item.Color;
+                                @(item.Urgent
+                                   ? "animation:dotPulse 1.5s infinite"
+                                   : "")">
+                                <i class="fas @item.Icon
+                                    text-white"
+                                   style="font-size:0.75rem">
+                                </i>
+                            </div>
+                            <div class="timeline-content">
+                                <div class="timeline-day"
+                                     style="color:@item.Color">
+                                    @item.Day
+                                    @if (item.Urgent)
+                                    {
+                                        <span class="badge
+                                            bg-danger
+                                            ms-2
+                                            small">
+                                            URGENT
+                                        </span>
+                                    }
+                                </div>
+                                <div class="timeline-title">
+                                    @item.Title
+                                </div>
+                                <p class="timeline-desc">
+                                    @item.Desc
+                                </p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @section Scripts {
+            <style>
+                        .timeline-container {
+                            position: relative;
+                            padding-left: 2rem;
+                        }
+
+                        .timeline-item {
+                            position: relative;
+                            padding-left: 1.5rem;
+                            padding-bottom: 1.5rem;
+                        }
+
+                            .timeline-item:last-child {
+                                padding-bottom: 0;
+                            }
+
+                        .timeline-connector {
+                            position: absolute;
+                            left: 15px;
+                            top: 24px;
+                            bottom: 0;
+                            width: 2px;
+                            background: linear-gradient( 180deg,#dee2e6,transparent);
+                        }
+
+                        .timeline-item:last-child .timeline-connector {
+                            display: none;
+                        }
+
+                        .timeline-dot {
+                            position: absolute;
+                            left: 0;
+                            top: 4px;
+                            width: 30px;
+                            height: 30px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+                        }
+
+                        @@keyframes dotPulse {
+                            0%, 100% {
+                                box-shadow: 0 2px 8px rgba(229,57,53,0.3)
+                            }
+
+                            50% {
+                                box-shadow: 0 0 0 8px rgba(229,57,53,0.1), 0 2px 8px rgba(229,57,53,0.3)
+                            }
+                        }
+
+                        .timeline-day {
+                            font-weight: 800;
+                            font-size: 0.82rem;
+                            letter-spacing: 0.05em;
+                            text-transform: uppercase;
+                            margin-bottom: 2px;
+                        }
+
+                        .timeline-title {
+                            font-weight: 700;
+                            font-size: 0.95rem;
+                            color: #0d2818;
+                            margin-bottom: 4px;
+                        }
+
+                        .timeline-desc {
+                            color: #5a7a62;
+                            font-size: 0.875rem;
+                            line-height: 1.6;
+                            margin: 0;
+                        }
+            </style>
+        }
+
+        <div class="row g-4">
+
+            <!-- Symptoms -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+                    <div class="card-header bg-warning bg-opacity-10
+                        border-0 rounded-top-4 p-4">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fas fa-eye text-warning me-2"></i>
+                            Symptoms
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        @if (Model.HasSymptoms)
+                        {
+                            <ul class="list-unstyled mb-0">
+                                @foreach (var symptom in Model.Symptoms)
+                                {
+                                    <li class="d-flex gap-3 mb-3 pb-3
+                                        border-bottom last-border-0">
+                                        <div class="flex-shrink-0">
+                                            <span class="badge bg-warning
+                                                bg-opacity-10
+                                                text-warning
+                                                rounded-circle p-2">
+                                                <i class="fas fa-circle-dot"></i>
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <strong class="d-block">
+                                                @symptom.Name
+                                            </strong>
+                                            @if (!string.IsNullOrWhiteSpace(
+                                                symptom.AffectedPart))
+                                            {
+                                                <small class="text-muted">
+                                                    <i class="fas fa-leaf me-1"></i>
+                                                    @symptom.AffectedPart
+                                                </small>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(
+                                                symptom.Description))
+                                            {
+                                                <p class="text-muted small mb-0 mt-1">
+                                                    @symptom.Description
+                                                </p>
+                                            }
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-info-circle me-1"></i>
+                                No symptoms recorded yet.
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatments -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+                    <div class="card-header bg-success bg-opacity-10
+                        border-0 rounded-top-4 p-4">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fas fa-prescription-bottle
+                            text-success me-2"></i>
+                            Recommended Treatments
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        @if (Model.HasTreatments)
+                        {
+                            @foreach (var treatment in Model.Treatments)
+                            {
+                                <div class="treatment-item mb-3 pb-3
+                                    border-bottom last-border-0">
+                                    <div class="d-flex justify-content-between
+                                        align-items-start mb-1">
+                                        <strong>@treatment.Name</strong>
+                                        @if (!string.IsNullOrWhiteSpace(
+                                            treatment.Type))
+                                        {
+                                            <span class="badge bg-success
+                                                bg-opacity-10
+                                                text-success border
+                                                border-success
+                                                border-opacity-25
+                                                small">
+                                                @treatment.Type
+                                            </span>
+                                        }
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        treatment.Description))
+                                    {
+                                        <p class="text-muted small mb-1">
+                                            @treatment.Description
+                                        </p>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(
+                                        treatment.Dosage))
+                                    {
+                                        <small class="text-muted">
+                                            <i class="fas fa-flask me-1"></i>
+                                            <strong>Dosage:</strong>
+                                            @treatment.Dosage
+                                        </small>
+                                    }
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-info-circle me-1"></i>
+                                No treatments recorded yet.
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Affected Crops -->
+            @if (Model.HasCrops)
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-info bg-opacity-10
+                            border-0 rounded-top-4 p-4">
+                            <h5 class="mb-0 fw-bold">
+                                <i class="fas fa-seedling
+                                text-info me-2"></i>
+                                Affected Crops
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var crop in Model.AffectedCrops)
+                                {
+                                    <span class="badge bg-info
+                                        bg-opacity-10
+                                        text-info border
+                                        border-info
+                                        border-opacity-25
+                                        fs-6 py-2 px-3">
+                                        <i class="fas fa-leaf me-1"></i>
+                                        @crop.Name
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5">
+            <p class="text-muted mb-3">
+                Think your crop might have this disease?
+            </p>
+            <a asp-action="UploadIssue" asp-controller="Crop"
+               class="btn btn-success btn-lg rounded-3 px-5">
+                <i class="fas fa-microscope me-2"></i>
+                Analyze My Crop Now
+            </a>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,254 @@
+﻿@model NewSCG.ViewModels.CropIssueViewModel
+@{
+    ViewData["Title"] = "Detect Crop Disease";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="upload-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- Page Header -->
+                <div class="text-center mb-5">
+                    <i class="fas fa-microscope fa-3x text-success mb-3"></i>
+                    <h2 class="fw-bold">AI Crop Disease Detection</h2>
+                    <p class="text-muted lead">
+                        Upload a clear photo of your crop and our AI model
+                        will identify any diseases instantly.
+                    </p>
+                </div>
+
+                <!-- Alert Messages -->
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <!-- Upload Form Card -->
+                <div class="card shadow-sm rounded-4 border-0">
+                    <div class="card-body p-4 p-md-5">
+
+                        <form asp-action="UploadIssue"
+                              asp-controller="Crop"
+                              method="post"
+                              enctype="multipart/form-data"
+                              novalidate
+                              id="uploadForm">
+
+                            @Html.AntiForgeryToken()
+
+                            <!-- Image Upload Drop Zone -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    <i class="fas fa-image text-success me-1"></i>
+                                    Crop Image <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="upload-dropzone rounded-3 border-2
+                                    border-dashed border-success p-4
+                                    text-center position-relative"
+                                     id="dropZone">
+
+                                    <!-- Preview (hidden until image selected) -->
+                                    <div id="previewContainer"
+                                         class="d-none mb-3">
+                                        <img id="imagePreview"
+                                             src="#"
+                                             alt="Preview"
+                                             class="img-fluid rounded-3"
+                                             style="max-height: 300px;" />
+                                    </div>
+
+                                    <!-- Default placeholder -->
+                                    <div id="uploadPlaceholder">
+                                        <i class="fas fa-cloud-upload-alt
+                                        fa-4x text-success mb-3"></i>
+                                        <p class="mb-1 fw-semibold">
+                                            Drag & drop your image here
+                                        </p>
+                                        <p class="text-muted small mb-3">
+                                            or click to browse
+                                        </p>
+                                        <span class="badge bg-light text-muted border">
+                                            JPG, PNG, WEBP • Max 10 MB
+                                        </span>
+                                    </div>
+
+                                    <!-- Hidden actual file input -->
+                                    <input asp-for="ImageFile"
+                                           type="file"
+                                           class="position-absolute top-0
+                                    start-0 w-100 h-100 opacity-0"
+                                           style="cursor: pointer;"
+                                           accept="image/jpeg,image/png,image/webp"
+                                           id="fileInput" />
+                                </div>
+
+                                <span asp-validation-for="ImageFile"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <!-- Optional Context Fields -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label asp-for="CropName"
+                                           class="form-label fw-semibold"></label>
+                                    <select asp-for="CropName"
+                                            asp-items="ViewBag.CropList"
+                                            class="form-select">
+                                        <option value="">-- Select Crop --</option>
+                                    </select>
+                                    <span asp-validation-for="CropName"
+                                          class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="Region"
+                                           class="form-label fw-semibold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="fas fa-map-marker-alt
+                                            text-muted"></i>
+                                        </span>
+                                        <input asp-for="Region"
+                                               class="form-control"
+                                               placeholder="e.g. Lahore, Punjab" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="IssueDescription"
+                                       class="form-label fw-semibold"></label>
+                                <textarea asp-for="IssueDescription"
+                                          class="form-control"
+                                          rows="3"
+                                          placeholder="Describe what you see — yellowing leaves,
+                                spots, wilting, etc."></textarea>
+                                <span asp-validation-for="IssueDescription"
+                                      class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="ObservedDate"
+                                       class="form-label fw-semibold"></label>
+                                <input asp-for="ObservedDate"
+                                       class="form-control"
+                                       type="date"
+                                       max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            </div>
+
+                            <!-- How It Works Info Box -->
+                            <div class="alert alert-info border-0
+                                rounded-3 mb-4">
+                                <div class="d-flex gap-3">
+                                    <i class="fas fa-info-circle
+                                    fa-lg text-info mt-1"></i>
+                                    <div>
+                                        <strong>How it works</strong>
+                                        <ol class="mb-0 mt-1 ps-3 small">
+                                            <li>
+                                                Upload a clear, well-lit photo
+                                                of the affected crop
+                                            </li>
+                                            <li>
+                                                Our AI model analyzes the image
+                                                using deep learning
+                                            </li>
+                                            <li>
+                                                You receive a diagnosis with
+                                                treatment recommendations
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit -->
+                            <div class="d-grid">
+                                <button type="submit"
+                                        class="btn btn-success btn-lg rounded-3"
+                                        id="analyzeBtn">
+                                    <i class="fas fa-search me-2"></i>
+                                    Analyze My Crop
+                                </button>
+                            </div>
+
+                            <!-- Loading State (shown after submit) -->
+                            <div class="text-center mt-3 d-none" id="loadingState">
+                                <div class="spinner-border text-success me-2"
+                                     role="status"></div>
+                                <span class="text-muted">
+                                    Analyzing your crop image, please wait...
+                                </span>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // ── Image preview on file select ──────────────────────────────────────
+        const fileInput = document.getElementById('fileInput');
+        const preview = document.getElementById('imagePreview');
+        const previewCont = document.getElementById('previewContainer');
+        const placeholder = document.getElementById('uploadPlaceholder');
+
+        fileInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                preview.src = e.target.result;
+                previewCont.classList.remove('d-none');
+                placeholder.classList.add('d-none');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // ── Show loading state on form submit ────────────────────────────────
+        document.getElementById('uploadForm').addEventListener('submit', function () {
+            document.getElementById('analyzeBtn').disabled = true;
+            document.getElementById('loadingState').classList.remove('d-none');
+        });
+
+        // ── Drag and drop visual feedback ────────────────────────────────────
+        const dropZone = document.getElementById('dropZone');
+
+        dropZone.addEventListener('dragover', e => {
+            e.preventDefault();
+            dropZone.classList.add('border-success', 'bg-light');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-success', 'bg-light');
+        });
+
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('border-success', 'bg-light');
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+        });
+    </script>
+}

@@ -1,0 +1,8 @@
+﻿@model NewSCG.ViewModels.Admin.SymptomFormViewModel
+@{
+    ViewData["Title"] = "Edit Symptom";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@await Html.PartialAsync(
+    "~/Views/Admin/CreateSymptom.cshtml", Model)

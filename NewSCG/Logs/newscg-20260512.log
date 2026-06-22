@@ -1,0 +1,174 @@
+2026-05-12 21:35:43 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-12 21:35:48 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-12 21:35:48 [INF] No migrations were applied. The database is already up to date.
+2026-05-12 21:35:49 [INF] Database migration and seeding completed.
+2026-05-12 21:35:49 [INF] NewSCG application started successfully.
+2026-05-12 21:35:49 [INF] Now listening on: https://localhost:7246
+2026-05-12 21:35:49 [INF] Now listening on: http://localhost:5297
+2026-05-12 21:35:50 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-12 21:35:50 [INF] Hosting environment: Development
+2026-05-12 21:35:50 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-12 21:35:53 [INF] HTTP GET / responded 200 in 972.8107 ms
+2026-05-12 21:36:01 [INF] HTTP GET /Account/Register responded 200 in 209.8801 ms
+2026-05-12 21:36:04 [INF] HTTP GET /Account/Login responded 200 in 83.1789 ms
+2026-05-12 21:36:08 [INF] User logged in: admin@newscg.com at "2026-05-12T16:36:08.2026388Z"
+2026-05-12 21:36:08 [INF] HTTP POST /Account/Login responded 302 in 551.2989 ms
+2026-05-12 21:36:08 [INF] HTTP GET / responded 200 in 122.9950 ms
+2026-05-12 21:36:12 [INF] HTTP GET /Report/History responded 200 in 509.3237 ms
+2026-05-12 21:36:22 [INF] HTTP GET /Admin/Dashboard responded 200 in 456.0980 ms
+2026-05-12 21:38:08 [INF] HTTP GET /Admin/ManageReports responded 200 in 164.5542 ms
+2026-05-12 21:38:17 [INF] HTTP GET /Report/History responded 200 in 34.4863 ms
+2026-05-12 21:38:26 [INF] HTTP GET /Contact responded 200 in 236.9976 ms
+2026-05-12 21:38:28 [INF] HTTP GET /About responded 200 in 116.0970 ms
+2026-05-12 21:38:32 [INF] HTTP GET /Contact responded 200 in 8.1394 ms
+2026-05-12 21:38:33 [INF] HTTP GET /Report/History responded 200 in 19.0599 ms
+2026-05-12 21:39:13 [INF] HTTP GET /Admin/Dashboard responded 200 in 48.1001 ms
+2026-05-12 21:50:35 [WRN] Sensitive data logging is enabled. Log entries and exception messages may include sensitive application data; this mode should only be enabled during development.
+2026-05-12 21:50:39 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2026-05-12 21:50:39 [INF] No migrations were applied. The database is already up to date.
+2026-05-12 21:50:40 [INF] Database migration and seeding completed.
+2026-05-12 21:50:40 [INF] NewSCG application started successfully.
+2026-05-12 21:50:41 [INF] Now listening on: https://localhost:7246
+2026-05-12 21:50:41 [INF] Now listening on: http://localhost:5297
+2026-05-12 21:50:41 [INF] Application started. Press Ctrl+C to shut down.
+2026-05-12 21:50:41 [INF] Hosting environment: Development
+2026-05-12 21:50:41 [INF] Content root path: C:\Advanced Programming Labs\NewSCG\NewSCG
+2026-05-12 21:50:55 [INF] HTTP GET / responded 200 in 1045.4541 ms
+2026-05-12 21:51:07 [INF] HTTP GET /Account/Login responded 200 in 2742.6077 ms
+2026-05-12 21:51:10 [INF] User logged in: admin@newscg.com at "2026-05-12T16:51:10.6673874Z"
+2026-05-12 21:51:10 [INF] HTTP POST /Account/Login responded 302 in 602.4687 ms
+2026-05-12 21:51:10 [INF] HTTP GET / responded 200 in 100.9254 ms
+2026-05-12 21:51:17 [INF] HTTP GET /Admin/Dashboard responded 200 in 574.2859 ms
+2026-05-12 21:51:35 [INF] HTTP GET /Admin/ManageUsers responded 200 in 98.8045 ms
+2026-05-12 21:51:44 [INF] HTTP GET /Admin/Dashboard responded 200 in 53.3557 ms
+2026-05-12 21:51:48 [INF] HTTP GET /Admin/ManageReports responded 200 in 117.0797 ms
+2026-05-12 21:51:55 [INF] HTTP GET /Report/History responded 200 in 218.0725 ms
+2026-05-12 21:52:05 [INF] HTTP GET /Admin/Dashboard responded 200 in 58.0462 ms
+2026-05-12 21:52:16 [INF] HTTP GET /Admin/ManageDiseases responded 200 in 69.6990 ms
+2026-05-12 21:52:25 [INF] HTTP GET /Admin/Dashboard responded 200 in 47.4850 ms
+2026-05-12 21:52:35 [INF] HTTP GET /Admin/ManageUsers responded 200 in 27.5677 ms
+2026-05-12 21:52:41 [INF] User logged out: admin@newscg.com at "2026-05-12T16:52:41.9122340Z"
+2026-05-12 21:52:41 [INF] HTTP POST /Account/Logout responded 302 in 27.1495 ms
+2026-05-12 21:52:41 [INF] HTTP GET / responded 200 in 18.6534 ms
+2026-05-12 21:52:45 [INF] HTTP GET /Account/Register responded 200 in 76.3254 ms
+2026-05-12 21:54:20 [INF] New user registered: zaki@gmail.com at "2026-05-12T16:54:20.2521716Z"
+2026-05-12 21:54:20 [INF] HTTP POST /Account/Register responded 302 in 557.2789 ms
+2026-05-12 21:54:20 [INF] HTTP GET / responded 200 in 12.1627 ms
+2026-05-12 21:54:28 [INF] HTTP GET /Report/History responded 200 in 41.2593 ms
+2026-05-12 21:54:32 [ERR] The view 'Profile' was not found. Searched locations: ["/Views/Account/Profile.cshtml","/Views/Shared/Profile.cshtml"]
+2026-05-12 21:54:32 [ERR] HTTP GET /Account/Profile responded 500 in 48.9554 ms
+System.InvalidOperationException: The view 'Profile' was not found. The following locations were searched:
+/Views/Account/Profile.cshtml
+/Views/Shared/Profile.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-05-12 21:54:32 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Profile' was not found. The following locations were searched:
+/Views/Account/Profile.cshtml
+/Views/Shared/Profile.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-05-12 21:54:35 [INF] HTTP GET /Report/History responded 200 in 11.9372 ms
+2026-05-12 21:54:39 [INF] HTTP GET /About responded 200 in 33.6358 ms
+2026-05-12 21:54:47 [INF] HTTP GET /Report/History responded 200 in 12.5674 ms
+2026-05-12 21:54:53 [INF] ONNX model loaded. Path: C:\Advanced Programming Labs\NewSCG\NewSCG\AI/Models/crop_disease_model.onnx | Input: input | Output: output
+2026-05-12 21:54:53 [INF] HTTP GET /Crop/UploadIssue responded 200 in 1006.5576 ms
+2026-05-12 21:54:53 [INF] HTTP GET /Crop/UploadIssue responded 200 in 18.6258 ms
+2026-05-12 21:55:26 [INF] Starting crop disease analysis. User: zaki@gmail.com
+2026-05-12 21:55:26 [INF] Running ONNX pipeline for: /uploads/crops/fae7884d483f4384877754ea76cdf0cf.jpg
+2026-05-12 21:55:27 [INF] Inference complete. Label: corn_northern_blight | Confidence: 30.03 % | Threshold met: false
+2026-05-12 21:55:27 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-12 21:55:27 [INF] Report saved. ID: 8 | Label: corn_northern_blight | Confidence: 30.03 %
+2026-05-12 21:55:27 [INF] HTTP POST /Crop/UploadIssue responded 302 in 1379.2787 ms
+2026-05-12 21:55:27 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-05-12 21:55:27 [INF] HTTP GET /Crop/Result/8 responded 200 in 224.4127 ms
+2026-05-12 21:56:21 [INF] HTTP GET /Contact responded 200 in 101.3301 ms
+2026-05-12 21:56:53 [INF] HTTP GET /Projects responded 200 in 55.4148 ms
+2026-05-12 21:57:04 [INF] HTTP GET /Crop/Search responded 200 in 50.6854 ms
+2026-05-12 21:57:12 [INF] HTTP GET /Disease responded 200 in 74.5390 ms
+2026-05-12 21:57:33 [INF] HTTP GET /Disease responded 200 in 19.8452 ms
+2026-05-12 21:57:38 [INF] HTTP GET /Disease responded 200 in 21.9208 ms
+2026-05-12 21:57:46 [INF] HTTP GET /Services/FarmManagement responded 200 in 39.6556 ms
+2026-05-12 21:57:53 [INF] HTTP GET / responded 200 in 24.9402 ms
+2026-05-12 21:57:58 [INF] HTTP GET /Crop/UploadIssue responded 200 in 18.4434 ms
+2026-05-12 21:57:58 [INF] HTTP GET /Crop/UploadIssue responded 200 in 15.8398 ms
+2026-05-12 21:58:03 [INF] HTTP GET / responded 200 in 13.7094 ms
+2026-05-12 21:58:08 [INF] User logged out: zaki@gmail.com at "2026-05-12T16:58:08.4950749Z"
+2026-05-12 21:58:08 [INF] HTTP POST /Account/Logout responded 302 in 5.9866 ms
+2026-05-12 21:58:08 [INF] HTTP GET / responded 200 in 9.1298 ms
+2026-05-12 21:58:10 [INF] HTTP GET /Account/Login responded 200 in 5.2698 ms
+2026-05-12 21:58:15 [INF] User logged in: admin@newscg.com at "2026-05-12T16:58:15.9312296Z"
+2026-05-12 21:58:15 [INF] HTTP POST /Account/Login responded 302 in 160.0623 ms
+2026-05-12 21:58:15 [INF] HTTP GET / responded 200 in 8.5526 ms
+2026-05-12 21:58:20 [INF] HTTP GET /Report/History responded 200 in 44.4323 ms
+2026-05-12 21:58:36 [INF] HTTP GET /Admin/Dashboard responded 200 in 42.6841 ms
+2026-05-12 21:58:59 [INF] HTTP GET /Admin/ManageReports responded 200 in 30.9739 ms
+2026-05-12 21:59:10 [INF] HTTP GET /Report/History responded 200 in 35.3962 ms
+2026-05-12 21:59:12 [INF] HTTP GET /Contact responded 200 in 10.2252 ms
+2026-05-12 21:59:21 [INF] HTTP GET /About responded 200 in 12.3416 ms
+2026-05-12 21:59:46 [INF] HTTP GET /Crop/UploadIssue responded 200 in 13.4524 ms
+2026-05-12 21:59:46 [INF] HTTP GET /Crop/UploadIssue responded 200 in 17.3546 ms
+2026-05-12 21:59:49 [INF] HTTP GET /About responded 200 in 6.8292 ms
+2026-05-12 21:59:51 [INF] HTTP GET /Contact responded 200 in 10.3468 ms
+2026-05-12 22:00:17 [INF] HTTP GET / responded 200 in 24.1872 ms
+2026-05-12 22:00:37 [INF] HTTP GET / responded 200 in 22.6974 ms
+2026-05-12 22:00:41 [INF] HTTP GET /Disease responded 200 in 14.4897 ms
+2026-05-12 22:00:45 [INF] HTTP GET /Crop/Search responded 200 in 11.0571 ms
+2026-05-12 22:00:49 [INF] HTTP GET /Crop/UploadIssue responded 200 in 14.5199 ms
+2026-05-12 22:00:49 [INF] HTTP GET /Crop/UploadIssue responded 200 in 15.6990 ms
+2026-05-12 22:01:03 [INF] HTTP GET / responded 200 in 26.1884 ms
+2026-05-12 22:01:14 [INF] HTTP GET /Services responded 200 in 41.2771 ms
+2026-05-12 22:48:11 [INF] HTTP GET /About responded 200 in 3479.5141 ms
+2026-05-12 22:58:52 [INF] HTTP GET /Admin/Dashboard responded 200 in 155.3065 ms
+2026-05-12 22:58:54 [INF] HTTP GET /Admin/ManageReports responded 200 in 16.3200 ms
+2026-05-12 22:58:57 [INF] HTTP GET /Admin/Dashboard responded 200 in 9.3884 ms
+2026-05-12 22:58:59 [INF] HTTP GET /Admin/ManageUsers responded 200 in 13.0331 ms
+2026-05-12 22:59:03 [INF] HTTP GET /Admin/Dashboard responded 200 in 8.5680 ms
+2026-05-12 22:59:05 [INF] HTTP GET /Admin/ManageTreatments responded 200 in 90.2289 ms
+2026-05-12 22:59:08 [INF] HTTP GET /Admin/Dashboard responded 200 in 12.8191 ms
+2026-05-12 22:59:10 [INF] HTTP GET /Admin/ManageSymptoms responded 200 in 39.2643 ms
+2026-05-12 22:59:12 [INF] HTTP GET /Admin/Dashboard responded 200 in 22.4209 ms
+2026-05-12 22:59:14 [INF] HTTP GET /Admin/ManageTreatments responded 200 in 3.6792 ms
+2026-05-12 22:59:24 [INF] HTTP GET /Admin/CreateTreatment responded 200 in 53.3457 ms
+2026-05-12 22:59:37 [INF] HTTP GET /Admin/ManageTreatments responded 200 in 8.6884 ms
+2026-05-12 22:59:40 [INF] HTTP GET /Admin/Dashboard responded 200 in 19.1374 ms
+2026-05-12 22:59:42 [INF] HTTP GET /Admin/ManageDiseases responded 200 in 9.5891 ms
+2026-05-12 22:59:57 [INF] HTTP GET /Admin/Dashboard responded 200 in 10.2067 ms
+2026-05-12 22:59:59 [INF] HTTP GET /Admin/ManageCrops responded 200 in 51.9938 ms
+2026-05-12 23:00:03 [INF] HTTP GET /Admin/Dashboard responded 200 in 11.4518 ms
+2026-05-12 23:04:39 [INF] HTTP GET /Admin/ManageUsers responded 200 in 101.8942 ms

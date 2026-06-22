@@ -1,0 +1,8 @@
+﻿@model NewSCG.ViewModels.Admin.CropFormViewModel
+@{
+    ViewData["Title"] = "Edit Crop";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@* Reuses the same form as CreateCrop — just with IsEdit = true *@
+@await Html.PartialAsync("~/Views/Admin/CreateCrop.cshtml", Model)
